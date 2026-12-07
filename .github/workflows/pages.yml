@@ -1,0 +1,35 @@
+name: Test site on GitHub Pages
+
+# Builds a copy of the website for review on GitHub Pages. The live site on the VPS is served
+# straight from the committed site/ folder and does not use this.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # The test site links to the GitHub Pages test portal, which has no API, so events come from data/events.json.
+      - run: python3 tools/build_website.py
+        env:
+          PORTAL_URL: https://anuragic2026.github.io/bengaluru-icai-events-draft/
+          PORTAL_API: ''
+          PORTAL_ROUTER: hash
+          INDEX: 'no'
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: site
