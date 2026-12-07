@@ -1,0 +1,399 @@
+// Content admin for the main website. Separate from the event portal: own logins, own database, own server user.
+// Staff edit drafts here. Nothing changes on the public site until someone presses Publish.
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import express from 'express'
+import multer from 'multer'
+import qrcode from 'qrcode-generator'
+import { GROUPS, SECTIONS, byKey, check } from './schema.js'
+import { exportContent, listItems, loadContent, newId } from './db.js'
+import { checkPassword, createLimiter, hashPassword, newSecret, otpauthUrl, passwordProblem, seal, sha, tempPassword, unseal, verifyCode } from './auth.js'
+import { savePdf, savePicture } from './uploads.js'
+import { createPublisher } from './publish.js'
+
+const fail = (status, message, extra) => Object.assign(new Error(message), { status, extra })
+const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next)
+const indiaDay = (ms = Date.now()) => new Date(ms + 5.5 * 3_600_000).toISOString().slice(0, 10)
+const MIN = 60_000
+
+export function createApp(cfg, db, log = console) {
+  const app = express()
+  const pub = createPublisher(cfg)
+  const media = path.join(cfg.dataDir, 'media')
+  const cookie = cfg.prod ? '__Host-icai_site_admin' : 'icai_site_admin'
+  const cookieOpts = { httpOnly: true, secure: cfg.prod, sameSite: 'strict', path: '/' }
+  const wrongTries = createLimiter(5, 15 * MIN) // per login
+  const ipTries = createLimiter(30, 15 * MIN) // per address
+  const builds = createLimiter(30, 10 * MIN)
+  const now = () => new Date().toISOString()
+  const audit = (req, action, detail = '', who = req.user?.email || '') =>
+    db.q('INSERT INTO audit (at, who, ip, action, detail) VALUES (?, ?, ?, ?, ?)').run(now(), who, req.ip || '', action, String(detail).slice(0, 300))
+
+  app.disable('x-powered-by')
+  app.set('trust proxy', 'loopback')
+  app.use((req, res, next) => {
+    res.set({
+      'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+      'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow',
+      'Cross-Origin-Opener-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+      ...(cfg.prod ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}),
+    })
+    next()
+  })
+
+  // ---------- files ----------
+  // Browsers refuse to open PDFs under these page rules, and a PDF cannot use the admin's login anyway.
+  const pdfHeaders = (res, file) => { if (file.endsWith('.pdf')) res.removeHeader('Content-Security-Policy') }
+  // Previews run sandboxed under a secret address, so nothing in them can reach the admin or its login.
+  app.use('/preview/:token', (req, res, next) => {
+    if (!/^\d{17}-[a-f0-9]{32}$/.test(req.params.token)) return res.status(404).send('This preview is gone. Make a new one from the admin.')
+    if (req.path === '/' && !req.originalUrl.split('?')[0].endsWith('/')) return res.redirect(302, `/preview/${req.params.token}/`)
+    res.set({
+      'Content-Security-Policy': `sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox; default-src 'none'; script-src ${cfg.adminUrl}; style-src ${cfg.adminUrl} 'unsafe-inline'; img-src ${cfg.adminUrl} data:; font-src ${cfg.adminUrl}; connect-src https:; frame-src https://www.google.com; frame-ancestors 'none'; base-uri ${cfg.adminUrl}`,
+      'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store',
+    })
+    const opts = { index: 'index.html', extensions: ['html'], redirect: false, dotfiles: 'ignore' }
+    if (req.path.startsWith('/media/')) {
+      req.url = req.url.slice('/media'.length)
+      return express.static(media, { ...opts, setHeaders: pdfHeaders })(req, res, next)
+    }
+    express.static(path.join(pub.previews, req.params.token), opts)(req, res, next)
+  })
+  app.use('/media', express.static(media, { index: false, redirect: false, dotfiles: 'ignore', maxAge: '30d', immutable: true, setHeaders: pdfHeaders }))
+  for (const d of ['img', 'fonts']) app.use(`/${d}`, express.static(path.join(cfg.repo, 'site', d), { index: false, redirect: false, maxAge: '1d' }))
+  app.use(express.static(path.join(cfg.repo, 'admin', 'public'), { redirect: false, setHeaders: (res) => res.set('Cache-Control', 'no-cache') }))
+
+  // ---------- login ----------
+  const api = express.Router()
+  app.use('/api', api)
+  const origin = new URL(cfg.adminUrl).origin
+  api.use((req, res, next) => {
+    res.set('Cache-Control', 'no-store')
+    if (req.method === 'GET' || req.method === 'HEAD') return next()
+    // Blocks forged requests from other websites: they cannot add this header, and the browser tells us where a request began.
+    const from = req.get('origin')
+    if (req.get('x-requested-with') !== 'fetch' || (from && from !== origin)) return next(fail(403, 'This request was blocked. Reload the page and try again.'))
+    next()
+  })
+  api.use(express.json({ limit: '1mb' }))
+
+  const readCookie = (req) => (req.get('cookie') || '').split(/;\s*/).find((c) => c.startsWith(`${cookie}=`))?.slice(cookie.length + 1) || ''
+  const me = (u) => ({ email: u.email, name: u.name, role: u.role, twoStep: !!u.totp, setup: u.must_change ? 'password' : cfg.require2fa && !u.totp ? 'twostep' : '' })
+  const signedIn = (req, _res, next) => {
+    const key = sha(readCookie(req))
+    const s = db.q('SELECT * FROM sessions WHERE token = ?').get(key)
+    const t = Date.now()
+    const u = s && t - s.created < cfg.sessionHours * 60 * MIN && t - s.seen < cfg.idleMinutes * MIN && db.q('SELECT * FROM users WHERE email = ?').get(s.email)
+    if (!u) return next(fail(401, 'Please log in again.'))
+    if (t - s.seen > MIN) db.q('UPDATE sessions SET seen = ? WHERE token = ?').run(t, key)
+    req.user = u
+    req.session = key
+    next()
+  }
+  const ready = (req, _res, next) => (me(req.user).setup ? next(fail(403, 'Finish setting up your login first.')) : next())
+  const admin = (req, _res, next) => (req.user.role === 'admin' ? next() : next(fail(403, 'Only an admin can do this.')))
+
+  const newSession = (req, res, email) => {
+    const token = crypto.randomBytes(32).toString('base64url')
+    db.q('DELETE FROM sessions WHERE created < ?').run(Date.now() - cfg.sessionHours * 60 * MIN)
+    db.q('INSERT INTO sessions (token, email, created, seen) VALUES (?, ?, ?, ?)').run(sha(token), email, Date.now(), Date.now())
+    res.cookie(cookie, token, { ...cookieOpts, maxAge: cfg.sessionHours * 60 * MIN })
+  }
+
+  api.post('/login', wrap(async (req, res) => {
+    const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 200)
+    if (wrongTries.blocked(email) || ipTries.blocked(req.ip)) throw fail(429, 'Too many wrong tries. Please wait 15 minutes.')
+    // Counted before the slow password check, so many tries sent at once cannot slip past the limit.
+    wrongTries.hit(email)
+    ipTries.hit(req.ip)
+    const u = db.q('SELECT * FROM users WHERE email = ?').get(email)
+    if (!(await checkPassword(String(req.body?.password || '').slice(0, 200), u?.password))) {
+      audit(req, 'Login failed', '', email)
+      throw fail(401, 'Email or password is wrong.')
+    }
+    if (u.totp) {
+      if (!req.body.code) {
+        // Only this try is forgiven. Earlier wrong codes still count, so codes cannot be guessed endlessly.
+        wrongTries.undo(email)
+        ipTries.undo(req.ip)
+        return res.json({ needCode: true })
+      }
+      const step = verifyCode(unseal(u.totp, cfg.dataKey), req.body.code)
+      const used = step ? db.q('UPDATE users SET totp_step = ? WHERE email = ? AND totp_step < ?').run(step, email, step).changes : 0
+      if (!used) {
+        audit(req, 'Login failed', 'wrong two-step code', email)
+        throw fail(401, 'That code is wrong or already used. Wait for the next one.')
+      }
+    }
+    wrongTries.clear(email)
+    ipTries.clear(req.ip)
+    db.q('UPDATE users SET last_login = ? WHERE email = ?').run(now(), email)
+    newSession(req, res, email)
+    audit(req, 'Logged in', '', email)
+    res.json({ user: me(u) })
+  }))
+
+  api.post('/logout', signedIn, (req, res) => {
+    db.q('DELETE FROM sessions WHERE token = ?').run(req.session)
+    res.clearCookie(cookie, cookieOpts)
+    audit(req, 'Logged out')
+    res.json({ ok: true })
+  })
+
+  api.use(signedIn)
+  api.get('/me', (req, res) => res.json(me(req.user)))
+
+  api.post('/password', wrap(async (req, res) => {
+    const { email } = req.user
+    if (wrongTries.blocked(email)) throw fail(429, 'Too many wrong tries. Please wait 15 minutes.')
+    wrongTries.hit(email)
+    if (!(await checkPassword(String(req.body?.old || '').slice(0, 200), req.user.password))) throw fail(400, 'The current password is wrong.')
+    wrongTries.clear(email)
+    const pw = String(req.body?.password || '')
+    const problem = passwordProblem(pw, email) || (pw === req.body.old ? 'Choose a new password, not the old one.' : '')
+    if (problem) throw fail(400, problem)
+    db.q('UPDATE users SET password = ?, must_change = 0 WHERE email = ?').run(await hashPassword(pw), email)
+    // Signs out every other device.
+    db.q('DELETE FROM sessions WHERE email = ?').run(email)
+    newSession(req, res, email)
+    audit(req, 'Changed own password')
+    res.json(me(db.q('SELECT * FROM users WHERE email = ?').get(email)))
+  }))
+
+  // The key stays here until a code proves the app has it.
+  const pendingKeys = new Map()
+  api.post('/twostep/start', (req, res) => {
+    if (req.user.must_change) throw fail(403, 'Choose your own password first.')
+    if (req.user.totp) throw fail(400, 'Two-step login is already on. An admin can reset it.')
+    const secret = newSecret()
+    pendingKeys.set(req.session, secret)
+    if (pendingKeys.size > 200) pendingKeys.delete(pendingKeys.keys().next().value)
+    const qr = qrcode(0, 'M')
+    qr.addData(otpauthUrl(secret, req.user.email))
+    qr.make()
+    const n = qr.getModuleCount()
+    res.json({ key: secret.match(/.{4}/g).join(' '), qr: Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => (qr.isDark(r, c) ? 1 : 0)).join('')) })
+  })
+  api.post('/twostep/confirm', (req, res) => {
+    const secret = pendingKeys.get(req.session)
+    if (req.user.totp || !secret) throw fail(400, 'Start again.')
+    const step = verifyCode(secret, req.body?.code)
+    if (!step) throw fail(400, 'That code is wrong. Check the time on your phone and try the next code.')
+    db.q('UPDATE users SET totp = ?, totp_step = ? WHERE email = ?').run(seal(secret, cfg.dataKey), step, req.user.email)
+    pendingKeys.delete(req.session)
+    audit(req, 'Turned on two-step login')
+    res.json(me(db.q('SELECT * FROM users WHERE email = ?').get(req.user.email)))
+  })
+
+  api.use(ready)
+
+  // ---------- content ----------
+  const seed = JSON.parse(fs.readFileSync(path.join(cfg.repo, 'data', 'content.json'), 'utf8'))
+  // Brings any saved content into today's shape, so old versions still build after the fields change.
+  const shape = (content) => Object.fromEntries(SECTIONS.map((s) => {
+    const d = content?.[s.key] ?? seed[s.key]
+    return [s.key, s.kind === 'list' ? d.map((x) => check(s, x).value) : check(s, d).value]
+  }))
+  const drafts = () => shape(exportContent(db))
+  const live = () => db.q('SELECT * FROM releases ORDER BY id DESC LIMIT 1').get()
+  const changed = () => {
+    const a = drafts()
+    const b = shape(JSON.parse(live().content))
+    return SECTIONS.filter((s) => JSON.stringify(a[s.key]) !== JSON.stringify(b[s.key])).map((s) => {
+      const last = db.q('SELECT updated_at, updated_by FROM items WHERE section = ? ORDER BY updated_at DESC LIMIT 1').get(s.key)
+      return { key: s.key, label: s.label, at: last?.updated_at || '', by: last?.updated_by || '' }
+    })
+  }
+  const releaseList = (n) => db.q('SELECT id, at, who, note FROM releases ORDER BY id DESC LIMIT ?').all(n)
+
+  const section = (req) => {
+    const s = Object.hasOwn(byKey, req.params.key) ? byKey[req.params.key] : null
+    if (!s) throw fail(404, 'No such screen.')
+    return s
+  }
+  const valid = (s, body) => {
+    const { value, errs } = check(s, body)
+    if (Object.keys(errs).length) throw fail(400, 'Some boxes need fixing.', { fields: errs })
+    return value
+  }
+  const nameOf = (s, d) => (s.title ? `${s.label}: ${d[s.title]}` : s.label)
+  const one = (s, id) => {
+    const r = db.q('SELECT * FROM items WHERE id = ? AND section = ?').get(id, s.key)
+    if (!r) throw fail(404, 'This was removed by someone else.')
+    return r
+  }
+
+  api.get('/schema', (_req, res) => res.json({ groups: GROUPS, sections: SECTIONS, siteUrl: cfg.siteUrl, maxPdfMb: cfg.maxPdfMb, maxPictureMb: cfg.maxPictureMb }))
+  api.get('/overview', (_req, res) => {
+    const counts = Object.fromEntries(db.q('SELECT section, COUNT(*) AS n FROM items GROUP BY section').all().map((r) => [r.section, r.n]))
+    res.json({ counts, changed: changed(), releases: releaseList(5) })
+  })
+  api.get('/s/:key', (req, res) => res.json(listItems(db, section(req).key)))
+
+  api.post('/s/:key', (req, res) => {
+    const s = section(req)
+    if (s.kind !== 'list') throw fail(400, 'Nothing can be added here.')
+    const d = valid(s, req.body)
+    const id = newId()
+    // New items go to the top.
+    db.q('INSERT INTO items (id, section, pos, data, updated_at, updated_by) VALUES (?, ?, (SELECT COALESCE(MIN(pos), 1) - 1 FROM items WHERE section = ?), ?, ?, ?)').run(id, s.key, s.key, JSON.stringify(d), now(), req.user.email)
+    audit(req, 'Added', nameOf(s, d))
+    res.status(201).json({ id })
+  })
+  api.put('/s/:key/order', (req, res) => {
+    const s = section(req)
+    const ids = Array.isArray(req.body?.ids) ? req.body.ids.map(String) : []
+    const have = listItems(db, s.key).map((x) => x.id)
+    if (s.kind !== 'list' || ids.length !== have.length || new Set(ids).size !== ids.length || !have.every((x) => ids.includes(x))) throw fail(409, 'Someone else changed this list. Reload and try again.')
+    db.tx(() => ids.forEach((id, i) => db.q('UPDATE items SET pos = ? WHERE id = ?').run(i + 1, id)))
+    audit(req, 'Changed the order', s.label)
+    res.json({ ok: true })
+  })
+  api.put('/s/:key/:id', (req, res) => {
+    const s = section(req)
+    one(s, req.params.id)
+    const d = valid(s, req.body?.data)
+    const r = db.q('UPDATE items SET data = ?, version = version + 1, updated_at = ?, updated_by = ? WHERE id = ? AND version = ?').run(JSON.stringify(d), now(), req.user.email, req.params.id, Number(req.body?.version) || 0)
+    if (!r.changes) throw fail(409, 'Someone else saved this while you were editing. Copy your text, reload the page and add it again.')
+    audit(req, 'Edited', nameOf(s, d))
+    res.json({ ok: true })
+  })
+  api.delete('/s/:key/:id', (req, res) => {
+    const s = section(req)
+    const r = one(s, req.params.id)
+    if (s.kind !== 'list') throw fail(400, 'This cannot be removed.')
+    db.q('DELETE FROM items WHERE id = ?').run(r.id)
+    audit(req, 'Removed', nameOf(s, JSON.parse(r.data)))
+    res.json({ ok: true })
+  })
+
+  // ---------- uploads ----------
+  const upload = (mb) => multer({ dest: path.join(cfg.dataDir, 'tmp'), limits: { fileSize: mb * 2 ** 20, files: 1, fields: 0, parts: 2 } }).single('file')
+  const receive = (kind, mb, save) => [upload(mb), wrap(async (req, res) => {
+    if (!req.file) throw fail(400, 'Choose a file.')
+    try {
+      const r = await save(req)
+      db.q('INSERT INTO files (name, original, kind, bytes, at, who) VALUES (?, ?, ?, ?, ?, ?)').run(r.name, String(req.file.originalname).slice(0, 200), kind, r.bytes, now(), req.user.email)
+      audit(req, `Uploaded a ${kind}`, req.file.originalname)
+      res.status(201).json(r)
+    } finally {
+      fs.rm(req.file.path, { force: true }, () => {})
+    }
+  })]
+  api.post('/upload/picture', ...receive('picture', cfg.maxPictureMb, (req) => savePicture(req.file.path, media, Math.min(1600, Math.max(320, Number(req.query.size) || 1400)))))
+  api.post('/upload/pdf', ...receive('PDF', cfg.maxPdfMb, (req) => savePdf(req.file.path, media, cfg.clamscan)))
+
+  // ---------- publish ----------
+  let lastBuildDay = indiaDay()
+  const goLive = async (content) => {
+    await pub.publish(content)
+    lastBuildDay = indiaDay()
+  }
+  const limitBuilds = (req, _res, next) => {
+    if (builds.blocked(req.user.email)) return next(fail(429, 'That is a lot of builds. Please wait 10 minutes.'))
+    builds.hit(req.user.email)
+    next()
+  }
+  api.post('/preview', limitBuilds, wrap(async (_req, res) => res.json({ url: `/preview/${await pub.preview(drafts())}/` })))
+  api.post('/publish', limitBuilds, wrap(async (req, res) => {
+    const what = changed().map((c) => c.label)
+    if (!what.length) throw fail(400, 'There is nothing new to publish.')
+    const content = drafts()
+    await goLive(content)
+    db.q('INSERT INTO releases (at, who, note, content) VALUES (?, ?, ?, ?)').run(now(), req.user.email, what.join(', ').slice(0, 300), JSON.stringify(content))
+    db.q('DELETE FROM releases WHERE id NOT IN (SELECT id FROM releases ORDER BY id DESC LIMIT 60)').run()
+    audit(req, 'Published', what.join(', '))
+    res.json({ ok: true })
+  }))
+  api.get('/releases', (_req, res) => res.json(releaseList(60)))
+  // Loads an older version back into the drafts. It goes live only when someone publishes it.
+  api.post('/releases/:id/restore', (req, res) => {
+    const r = db.q('SELECT * FROM releases WHERE id = ?').get(Number(req.params.id) || 0)
+    if (!r) throw fail(404, 'That version is no longer kept.')
+    loadContent(db, shape(JSON.parse(r.content)), req.user.email)
+    audit(req, 'Brought back a version', r.at)
+    res.json({ ok: true })
+  })
+
+  // ---------- admin only ----------
+  api.get('/activity', admin, (_req, res) => res.json(db.q('SELECT at, who, ip, action, detail FROM audit ORDER BY id DESC LIMIT 400').all()))
+  api.get('/users', admin, (_req, res) => res.json(db.q('SELECT email, name, role, must_change, totp IS NOT NULL AS twoStep, last_login FROM users ORDER BY name').all()))
+  api.post('/users', admin, wrap(async (req, res) => {
+    const email = String(req.body?.email || '').trim().toLowerCase()
+    const name = String(req.body?.name || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+    const role = req.body?.role
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200 || !name || !['admin', 'editor'].includes(role)) throw fail(400, 'Fill in the name, a valid email and the role.')
+    const password = tempPassword()
+    const r = db.q('INSERT OR IGNORE INTO users (email, name, role, password) VALUES (?, ?, ?, ?)').run(email, name, role, await hashPassword(password))
+    if (!r.changes) throw fail(400, 'That email already has a login.')
+    audit(req, 'Added a login', `${email} (${role})`)
+    res.status(201).json({ password })
+  }))
+  const other = (req) => {
+    const email = String(req.params.email).toLowerCase()
+    if (email === req.user.email) throw fail(400, 'Ask another admin to do this for your own login.')
+    if (!db.q('SELECT 1 FROM users WHERE email = ?').get(email)) throw fail(404, 'No such login.')
+    return email
+  }
+  api.post('/users/:email/reset', admin, wrap(async (req, res) => {
+    const email = other(req)
+    const password = tempPassword()
+    db.q('UPDATE users SET password = ?, must_change = 1, totp = NULL, totp_step = 0 WHERE email = ?').run(await hashPassword(password), email)
+    db.q('DELETE FROM sessions WHERE email = ?').run(email)
+    audit(req, 'Reset a login', email)
+    res.json({ password })
+  }))
+  api.delete('/users/:email', admin, (req, res) => {
+    const email = other(req)
+    db.q('DELETE FROM users WHERE email = ?').run(email)
+    audit(req, 'Removed a login', email)
+    res.json({ ok: true })
+  })
+
+  api.use((_req, _res, next) => next(fail(404, 'Not found.')))
+  app.use((_req, res) => res.status(404).type('text').send('Not found'))
+  app.use((err, _req, res, _next) => {
+    let { status, message } = err
+    if (err.code === 'LIMIT_FILE_SIZE') [status, message] = [413, 'That file is too big.']
+    else if (err instanceof multer.MulterError) [status, message] = [400, 'The upload did not work. Try again.']
+    else if (err.type === 'entity.too.large') [status, message] = [413, 'That is too much text for one save.']
+    else if (err.type?.startsWith('entity.') || err instanceof SyntaxError || err instanceof URIError) [status, message] = [400, 'That request could not be read.']
+    if (!status || status >= 500) log.error(err.cause || err)
+    if (!status) [status, message] = [500, 'Something went wrong. Please try again.']
+    res.status(status).json({ error: message, ...err.extra })
+  })
+
+  // Takes items off the site after their "last day to show". Only the live version is rebuilt, never the drafts.
+  app.locals.dayCheck = async () => {
+    const today = indiaDay()
+    if (today === lastBuildDay) return false
+    const content = shape(JSON.parse(live().content))
+    const due = SECTIONS.some((s) => s.kind === 'list' && content[s.key].some((x) => x.until && x.until < today && x.until >= lastBuildDay))
+    lastBuildDay = today
+    if (due) await goLive(content)
+    return due
+  }
+
+  // First start: fills the drafts from data/content.json. Every start: rebuilds the live version, which picks up design changes.
+  app.locals.start = async () => {
+    const missing = SECTIONS.filter((s) => !db.q('SELECT 1 FROM items WHERE section = ? LIMIT 1').get(s.key))
+    const first = !live()
+    if (first) {
+      loadContent(db, shape(seed), 'setup')
+      db.q('INSERT INTO releases (at, who, note, content) VALUES (?, ?, ?, ?)').run(now(), 'setup', 'First version', JSON.stringify(shape(seed)))
+    } else {
+      const add = missing.filter((s) => s.kind === 'single')
+      if (add.length) loadContent(db, Object.fromEntries(add.map((s) => [s.key, shape(seed)[s.key]])), 'setup')
+    }
+    try {
+      await goLive(shape(JSON.parse(live().content)))
+    } catch (e) {
+      log.error('The live site could not be rebuilt, the last version stays up.', e.cause || e)
+      if (!(await pub.isLive())) throw e
+    }
+    setInterval(() => app.locals.dayCheck().catch((e) => log.error(e.cause || e)), 5 * MIN).unref()
+  }
+  app.locals.setLastBuildDay = (d) => { lastBuildDay = d }
+  return app
+}

@@ -887,3 +887,9 @@ dialog.lb::backdrop { background: rgba(10,12,34,.88); backdrop-filter: blur(6px)
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Committee member without a photo, and Live TV while a session is on */
+.ph-none { width: 100%; height: 100%; display: grid; place-items: center; font-size: 56px; font-weight: 800; color: var(--blue); }
+.live-card.on .live-dot { background: #FF4D5E; box-shadow: 0 0 0 6px rgba(255,77,94,.28); }
+/* Photos of any shape stay inside the round frame */
+.p-av.has-photo img { position: absolute; inset: 0; }

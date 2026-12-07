@@ -7,17 +7,19 @@ Settings (environment variables, defaults are for the live server):
   PORTAL_URL     address of the event registration portal
   PORTAL_API     where the portal's API answers (empty: no live events, the fallback file only)
   PORTAL_ROUTER  browser (clean addresses, VPS) or hash (GitHub Pages test portal)
+  SITE_CONTENT   content file to build from (default data/content.json). The admin passes its own copy
+  SITE_OUT       folder to build into (default site/). The admin builds each published version in a new folder
 All content is taken from bangaloreicai.org, bengaluru.icai.org and the branch's own material. Nothing is made up.
 """
+import datetime
 import html
 import json
+import os
 import re
 from pathlib import Path
 
-import os
-
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'site'
+OUT = Path(os.environ.get('SITE_OUT') or ROOT / 'site')
 BRANCH = 'ICAI Bengaluru Branch (SIRC)'
 INST = 'The Institute of Chartered Accountants of India'
 # The subdomain is not final yet (event. or events.). Change it here, or set PORTAL_URL when building.
@@ -31,6 +33,46 @@ INDEX = os.environ.get('INDEX', 'yes').lower() not in ('no', '0', 'false')
 # switches to the new server, set OLD_SITE (for example https://old.bangaloreicai.org) and every old link follows.
 OLD = os.environ.get('OLD_SITE', 'https://bangaloreicai.org').rstrip('/')
 e = html.escape
+
+# ---------- editable content ----------
+EN, EM = chr(0x2013), chr(0x2014)
+MONTHS = 'January February March April May June July August September October November December'.split()
+
+
+def no_dash(t):
+    """No long dashes anywhere: number ranges become 'to', the rest a plain hyphen. In links they are percent encoded."""
+    if re.match(r'(https?:|mailto:|tel:|media/|img/)', t):
+        return t.replace(EN, '%E2%80%93').replace(EM, '%E2%80%94')
+    t = re.sub(r'(\d)[ \t]*[' + EN + EM + r'][ \t]*(\d)', r'\1 to \2', t)
+    return re.sub(r'[ \t]*[' + EN + EM + r'][ \t]*', ' - ', t)
+
+
+def tidy(v):
+    """Cleans every piece of text and leaves out items that are hidden or past their last day."""
+    if isinstance(v, str):
+        return no_dash(v)
+    if isinstance(v, list):
+        return [tidy(x) for x in v if not (isinstance(x, dict) and (x.get('hidden') or (x.get('until') and x['until'] < TODAY)))]
+    if isinstance(v, dict):
+        return {k: tidy(x) for k, x in v.items()}
+    return v
+
+
+# The branch works on Indian time, whatever the server clock says.
+TODAY = os.environ.get('SITE_TODAY') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
+D = tidy(json.loads(Path(os.environ.get('SITE_CONTENT') or ROOT / 'data' / 'content.json').read_text(encoding='utf-8')))
+
+
+def url(h):
+    """Only normal links get through. Anything else, such as javascript:, becomes a dead link."""
+    h = str(h or '').strip()
+    return h if re.match(r'(https?://|mailto:|tel:|#|[a-z0-9-]+\.html(#[\w-]*)?$|(media|img)/[\w./-]+$)', h) else '#'
+
+
+def nice_date(iso, short=False):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{d} {MONTHS[m - 1][:3] if short else MONTHS[m - 1]} {y}'
+
 
 # ---------- icons (Lucide shapes, inlined) ----------
 P = {
@@ -103,21 +145,11 @@ MENU = [
     ('Contact', 'contact', [('Contact us', 'contact.html'), ('Branch contacts', 'branch-contacts.html')], False),
 ]
 
-NOTICES = [
-    ('Investiture ceremony of the 2026-27 office bearers', 'Watch the ceremony on the branch YouTube channel', 'https://www.youtube.com/watch?v=8fpXksWP5gw', True),
-    ('Career counsellors wanted', 'Promote the CA course in schools and colleges. Rs 3,000 per session, plus conveyance for outstation sessions', 'mailto:blrcareercounseling@gmail.com', True),
-    ('CABF benefits for members', 'What the Chartered Accountants Benevolent Fund offers', 'https://drive.google.com/file/d/1jGiaZcdqSg_3xN2Ja7RLI0paQnqDtjs7/view?usp=sharing', True),
-    ('Write for the branch newsletter', 'Send original articles on industries such as banking, IT and healthcare', 'mailto:blrprogrammes@icai.org', False),
-    ('Certificate courses: register your interest', 'Tell us which courses you would like the branch to run', 'https://docs.google.com/forms/d/e/1FAIpQLSfDfdOUY5twVwtuw6By__wwOaw-p04emt8w12ooTSfpwCjTMg/viewform', False),
-    ('Student scholarship application form', 'Download the form and apply', 'https://drive.google.com/file/d/1kmAKT5NsVRseviVF3BhYnzDDTZZiXkv8/view?usp=sharing', False),
-    ('Faculty for Orientation and MCS courses', 'The branch is recruiting faculty', 'https://drive.google.com/file/d/1aWW_aWWtNo8oZu-r5AcBathqLOWhphPp/view?usp=sharing', False),
-]
-
 COURSES = [
-    ('IT Training (ITT)', '₹6,500', 'The 100 hour ICITSS IT course with module tests', 'itt.html'),
-    ('Advanced ITT', '₹7,500', 'ERP audit, IT controls, Excel for audit, databases', 'advanced-itt.html'),
-    ('Orientation Course', '₹7,000', 'Soft skills and orientation before articleship', 'orientation.html'),
-    ('GMCS I and II', '₹7,000', 'Management and communication skills before qualifying', 'gmcs.html'),
+    ('IT Training (ITT)', f'₹{e(D["fees"]["itt"])}', 'The 100 hour ICITSS IT course with module tests', 'itt.html'),
+    ('Advanced ITT', f'₹{e(D["fees"]["ait"])}', 'ERP audit, IT controls, Excel for audit, databases', 'advanced-itt.html'),
+    ('Orientation Course', f'₹{e(D["fees"]["orientation"])}', 'Soft skills and orientation before articleship', 'orientation.html'),
+    ('GMCS I and II', f'₹{e(D["fees"]["gmcs"])}', 'Management and communication skills before qualifying', 'gmcs.html'),
 ]
 
 HELP = {
@@ -131,10 +163,10 @@ HELP = {
     ]),
     'student': ("I'm a student", [
         ('cap', 'SICASA events', 'Seminars and programmes for students', 'student-events.html'),
-        ('laptop', 'IT Training (ITT)', '15 days, ₹6,500', 'itt.html'),
-        ('cpu', 'Advanced ITT', '15 days, ₹7,500', 'advanced-itt.html'),
-        ('compass', 'Orientation Course', '15 days, ₹7,000', 'orientation.html'),
-        ('mic', 'GMCS I and II', '15 days, ₹7,000', 'gmcs.html'),
+        ('laptop', 'IT Training (ITT)', f'15 days, ₹{D["fees"]["itt"]}', 'itt.html'),
+        ('cpu', 'Advanced ITT', f'15 days, ₹{D["fees"]["ait"]}', 'advanced-itt.html'),
+        ('compass', 'Orientation Course', f'15 days, ₹{D["fees"]["orientation"]}', 'orientation.html'),
+        ('mic', 'GMCS I and II', f'15 days, ₹{D["fees"]["gmcs"]}', 'gmcs.html'),
         ('heart', 'Find a mentor', 'Guidance from experienced CAs', 'http://mentors.bangaloreicai.org/'),
     ]),
     'other': ('Everyone else', [
@@ -152,11 +184,6 @@ QUICK = [('globe', 'ICAI', 'https://www.icai.org/'), ('headset', 'ICAI Call Saha
          ('layers', 'eServices', 'https://www.icai.org/eservices.shtml'), ('badge', 'UDIN', 'https://udin.icai.org/'),
          ('file', 'CDS', 'https://cds.icai.org/#/'), ('help', 'eSahaayataa', 'https://help.icai.org/'), ('tv', 'ICAI TV', 'https://icaitv.com/')]
 
-# Office bearers and members, as listed on bengaluru.icai.org (names and roles only)
-BEARERS = [('Kavitha Paramesh', 'Chairperson'), ('Tuppad Virupakshappa Muppanna', 'Vice-Chairman'), ('Shripad Hulgol Narayan', 'Secretary'),
-           ('Nischal Reniguntla Badarinath', 'Treasurer'), ('Vinod Garg', 'Chairman, SICASA')]
-MEMBERS = [('Shree Raksha', 'Member'), ('Chandra Prakash Jain T G T', 'Member'), ('Raghavendra Hegde', 'Member')]
-
 CENTRES = [
     ('Vasanth Nagar (ICAI Bhawan)', 'ICAI Bhawan, 16/O Millers Tank Bed Area, Vasanth Nagar, Bengaluru 560052', '',
      'https://www.google.com/maps/search/?api=1&query=ICAI%20Bhawan%2C%2016%20Millers%20Tank%20Bed%20Area%2C%20Vasanth%20Nagar%2C%20Bengaluru%20560052'),
@@ -166,26 +193,20 @@ CENTRES = [
      'https://www.google.com/maps/search/?api=1&query=29/1%20Race%20Course%20Road%2C%20Gandhi%20Nagar%2C%20Bengaluru%20560002'),
 ]
 
-ABOUT = [
-    'The Bengaluru Branch of the Institute of Chartered Accountants of India (ICAI) was established on 1 April 1962, by Notification No. 1-CA (24/61) dated 19 March 1962. It has grown steadily in stature and influence and is the largest branch of ICAI.',
-    'From an initial membership of 110, it has grown into a community of over 20,000 members and more than 40,000 Chartered Accountancy students. The branch works under the Southern India Regional Council (SIRC), Chennai.',
-    'Through conferences, seminars, workshops, teleconferences and study circle meetings, the branch gives members a place to learn, discuss and keep up with new areas of practice. Its focus on knowledge, ethics and professional responsibility has earned it recognition as the Best Branch in the country many times.',
-]
+def avatar(m):
+    if m.get('photo'):
+        return f'<div class="p-av has-photo" aria-hidden="true">{small_photo(m["photo"])}</div>'
+    return f'<div class="p-av" aria-hidden="true">{e(initials(m["name"]))}</div>'
 
 
-PHOTOS = {'Kavitha Paramesh': 'img/kavitha-paramesh-sq.jpg', 'Tuppad Virupakshappa Muppanna': 'img/people/chatgpt-image-jun-30-2026-03_46_18-pm.jpg',
-          'Shripad Hulgol Narayan': 'img/people/chatgpt-image-jun-30-2026-03_48_02-pm.jpg', 'Nischal Reniguntla Badarinath': 'img/people/chatgpt-image-jun-30-2026-03_50_29-pm.jpg',
-          'Vinod Garg': 'img/people/chatgpt-image-jun-30-2026-03_59_07-pm.jpg'}
-
-
-def avatar(name):
-    if name in PHOTOS:
-        return f'<div class="p-av has-photo" aria-hidden="true"><img src="{PHOTOS[name]}" alt="" width="320" height="320" loading="lazy"></div>'
-    return f'<div class="p-av" aria-hidden="true">{initials(name)}</div>'
+def small_photo(im):
+    return f'<img src="{e(im["src"])}" alt="" width="{int(im["w"])}" height="{int(im["h"])}" loading="lazy">'
 
 
 def initials(name):
     parts = [p for p in name.replace('.', ' ').split() if p[0].isalpha()]
+    if not parts:
+        return 'CA'
     return (parts[0][0] + parts[-1][0]).upper() if len(parts) > 1 else parts[0][:2].upper()
 
 
@@ -274,7 +295,7 @@ def footer():
         <p class="nl-msg" role="status"></p>
       </div>
     </div>
-    <div class="foot-bottom"><span>&copy; 2026 {BRANCH}</span><span>Under the Southern India Regional Council of {INST}</span></div>
+    <div class="foot-bottom"><span>&copy; {TODAY[:4]} {BRANCH}</span><span>Under the Southern India Regional Council of {INST}</span></div>
   </div>
 </footer>'''
 
@@ -287,22 +308,114 @@ def page(name, title, desc, active, body, events=False):
         rest = re.sub(r'https?://(?:www\.)?bangaloreicai\.org(?=[/"#?])', OLD, rest)
     doc = head(title, desc, name) + rest + f'\n{data}<script src="site.js" defer></script>\n</body>\n</html>\n'
     assert chr(0x2014) not in doc and chr(0x2013) not in doc, 'long dash found'
-    (OUT / name).write_text(doc)
+    (OUT / name).write_text(doc, encoding='utf-8')
 
 
 # ---------- home ----------
+def digits(t):
+    return re.sub(r'\D', '', str(t)) or '0'
+
+
+BLOBS = '<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>'
+
+
+def home_slides(H, team, chair):
+    """Slides after the welcome one: the latest newsletter, the banners from the admin, and the office bearers."""
+    out, tabs, news_card = [], ['Welcome'], ''
+    news = D['newsletters']
+    if news:
+        def cover(n, k):
+            month, _, year = n['title'].rpartition(' ')
+            return f'<div class="cover cover-{k} glass"><small>Branch newsletter</small><b>{e(month or year)}</b><i>{e(year if month else "")}</i><div class="bars"><span></span><span></span><span></span></div></div>'
+        link = e(url(news[0]['link']))
+        covers = (cover(news[1], 1) if len(news) > 1 else '') + '\n          ' + cover(news[0], 2)
+        tabs.append('Newsletter')
+        out.append(('s-news', f'''        <div>
+          <span class="s-kick">Branch newsletter</span>
+          <p class="s-title">The {e(news[0]["title"])} issue is out</p>
+          <p class="s-text">Read the latest branch newsletter, or browse past issues.</p>
+          <div class="s-btns"><a class="btn btn-grad" href="{link}">Read the newsletter</a><a class="btn btn-glass" href="newsletters.html">Past issues</a></div>
+        </div>
+        <div class="art" aria-hidden="true">
+          {covers}
+        </div>'''))
+        news_card = f'<div class="newsl"><div><small>Branch newsletter</small><h3>The {e(news[0]["title"])} issue is out</h3><p>Read the latest branch newsletter.</p></div><a class="btn btn-primary" href="{link}">Read it</a></div>'
+    for b in D['banners']:
+        btn = f'<div class="s-btns"><a class="btn btn-grad" href="{e(url(b["link"]))}">{e(b["button"] or "Know more")}</a></div>' if b.get('link') else ''
+        im = b.get('image')
+        art = f'<div class="art"><figure class="banner glass"><img src="{e(im["src"])}" alt="{e(b.get("alt") or b["title"])}" width="{int(im["w"])}" height="{int(im["h"])}" loading="lazy"></figure></div>' if im else ''
+        tabs.append(b['tab'])
+        out.append(('s-wofa', f'''        <div>
+          {f'<span class="s-kick">{e(b["kick"])}</span>' if b.get("kick") else ""}
+          <p class="s-title">{e(b["title"])}</p>
+          <p class="s-text">{e(b["text"])}</p>
+          {btn}
+        </div>
+        {art}'''))
+    if chair:
+        rest = [m for m in team if m is not chair and m.get('photo')][:4]
+        av = [f'<span class="av av-sm av-{k} has-photo">{small_photo(m["photo"])}</span>' for k, m in enumerate(rest, 1)]
+        if chair.get('photo'):
+            av.insert(2, f'<span class="av av-lg has-photo">{small_photo(chair["photo"])}</span>')
+        video = f'<a class="btn btn-glass" href="{e(url(H["teamVideo"]))}">Watch the investiture</a>' if H.get('teamVideo') else ''
+        tabs.append('Office bearers')
+        out.append(('s-team', f'''        <div>
+          <span class="s-kick">Managing Committee, {e(H["term"])}</span>
+          <p class="s-title">Meet your office bearers</p>
+          <p class="s-text">CA. {e(chair["name"])} is the {e(chair["role"])} of the branch for {e(H["term"])}.</p>
+          <div class="s-btns"><a class="btn btn-grad" href="committee.html">Meet the committee</a>{video}</div>
+        </div>
+        <div class="art" aria-hidden="true"><div class="team">
+          {"".join(av)}
+        </div></div>'''))
+    slides = ''.join(f'''    <div class="slide {cls}" aria-roledescription="slide" aria-label="{k} of {len(tabs)}, {e(tabs[k - 1])}">
+      {BLOBS}
+      <div class="wrap">
+{inner}
+      </div>
+    </div>
+''' for k, (cls, inner) in enumerate(out, 2))
+    return slides, ''.join(f'<button type="button" aria-selected="{str(k == 0).lower()}">{e(t)}</button>' for k, t in enumerate(tabs)), news_card
+
+
+def chair_section(H, chair):
+    if not chair or not H.get('chairQuote'):
+        return ''
+    photo = f'<div class="chair-av has-photo" aria-hidden="true">{small_photo(chair["photo"])}</div>' if chair.get('photo') else f'<div class="chair-av" aria-hidden="true">{e(initials(chair["name"]))}</div>'
+    return f'''<section class="chair" aria-labelledby="chair-h">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    {photo}
+    <div class="chair-card glass">
+      <small id="chair-h">From the {e(chair["role"])}</small>
+      <blockquote>{e(H["chairQuote"])}</blockquote>
+      <p class="who"><b>CA. {e(chair["name"])}</b>, {e(chair["role"])}, {e(H["term"])}</p>
+      <div class="s-btns"><a class="btn btn-light" href="chairperson.html">{e(chair["role"])}'s message</a><a class="btn btn-outline-light" href="committee.html">Meet the committee</a></div>
+    </div>
+  </div>
+</section>
+
+'''
+
+
 def home():
-    ticker = ''.join(f'<a href="{e(h)}">{e(t)}</a>' for t, _, h, _ in NOTICES[:5])
+    H = D['home']
+    term = e(H['term'])
+    ticker = ''.join(f'<a href="{e(url(n["link"]))}">{e(n["title"])}</a>' for n in D['notices'][:5])
     tasks = []
     tabs = []
     for i, (key, (label, items)) in enumerate(HELP.items()):
         tabs.append(f'<button role="tab" id="t-{key}" aria-controls="p-{key}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{e(label)}</button>')
         cards = ''.join(f'<a class="task{" student" if key == "student" else ""}" href="{e(h)}"><span class="ic">{ic(icon)}</span><span><b>{e(t)}</b><small>{e(s)}</small></span></a>' for icon, t, s, h in items)
         tasks.append(f'<div class="tasks" role="tabpanel" id="p-{key}" aria-labelledby="t-{key}"{"" if i == 0 else " hidden"}>{cards}</div>')
-    notices = ''.join(f'<li><a href="{e(h)}"><span class="ic">{ic("mega")}</span><span><b>{e(t)}</b>{"<span class=new>New</span>" if new else ""}<small>{e(s)}</small></span>{ic("right", "chev")}</a></li>' for t, s, h, new in NOTICES)
+    notices = ''.join(f'<li><a href="{e(url(n["link"]))}"><span class="ic">{ic("mega")}</span><span><b>{e(n["title"])}</b>{"<span class=new>New</span>" if n.get("isNew") else ""}<small>{e(n["text"])}</small></span>{ic("right", "chev")}</a></li>' for n in D['notices'])
     courses = ''.join(f'<li><a href="{e(h)}"><b>{e(t)}</b><span class="fee">{f}</span><small>{e(s)}</small><small class="dur">15 days</small></a></li>' for t, f, s, h in COURSES)
     quick = ''.join(f'<a href="{e(h)}"><span class="ic">{ic(icon)}</span>{e(t)}</a>' for icon, t, h in QUICK)
-    people = ''.join(f'<div class="person">{avatar(n)}<b>CA. {e(n)}</b><span>{e(r)}</span></div>' for n, r in BEARERS)
+    team = [m for m in D['committee'] if m.get('onHome')]
+    people = ''.join(f'<div class="person">{avatar(m)}<b>CA. {e(m["name"])}</b><span>{e(m["role"])}</span></div>' for m in team)
+    chair = next((m for m in D['committee'] if m['group'] == 'bearer'), None)
+    slides, slide_tabs, news_card = home_slides(H, team, chair)
+    welcome = ''.join(f'<p>{e(x.strip())}</p>' for x in H['welcome'].split('\n') if x.strip())
     centres = ''.join(f'<div class="centre"><span class="pin">{ic("pin")}</span><h3>{e(n)}</h3><p>{e(a)}</p><a class="more" href="{e(m)}">Get directions {ic("right")}</a></div>' for n, a, _, m in CENTRES)
     body = f'''
 <div class="ticker"><div class="wrap">
@@ -313,7 +426,7 @@ def home():
 
 <section class="slider" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides">
-    <div class="slide s-welcome on" aria-roledescription="slide" aria-label="1 of 4, Welcome">
+    <div class="slide s-welcome on" aria-roledescription="slide" aria-label="1 of {slide_tabs.count("<button")}, Welcome">
       <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
       <div class="wrap">
         <div>
@@ -325,51 +438,10 @@ def home():
         <div class="art"><div class="orbit" aria-hidden="true"></div><div class="week glass"><h2>Coming up</h2><ul id="week-list"></ul></div></div>
       </div>
     </div>
-    <div class="slide s-news" aria-roledescription="slide" aria-label="2 of 4, Newsletter">
-      <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
-      <div class="wrap">
-        <div>
-          <span class="s-kick">Branch newsletter</span>
-          <p class="s-title">The November 2026 issue is out</p>
-          <p class="s-text">Read this month's branch newsletter, or browse past issues.</p>
-          <div class="s-btns"><a class="btn btn-grad" href="{OLD}/home/newsLetterDetails?id=12088">Read the newsletter</a><a class="btn btn-glass" href="newsletters.html">Past issues</a></div>
-        </div>
-        <div class="art" aria-hidden="true">
-          <div class="cover cover-1 glass"><small>Branch newsletter</small><b>October</b><i>2026</i><div class="bars"><span></span><span></span><span></span></div></div>
-          <div class="cover cover-2 glass"><small>Branch newsletter</small><b>November</b><i>2026</i><div class="bars"><span></span><span></span><span></span></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="slide s-wofa" aria-roledescription="slide" aria-label="3 of 4, WOFA 2026">
-      <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
-      <div class="wrap">
-        <div>
-          <span class="s-kick">World Forum of Accountants</span>
-          <p class="s-title">WOFA 2026 in Visakhapatnam</p>
-          <p class="s-text">16 to 18 December 2026 at the ICAI Convention Arena, Rushikonda, Visakhapatnam. Passes are on ICAI's WOFA website.</p>
-          <div class="s-btns"><a class="btn btn-grad" href="https://wofa.icai.org/register/pass">Get your pass</a></div>
-        </div>
-        <div class="art"><figure class="banner glass"><img src="img/wofa-2026-banner.jpg" alt="WOFA 2026 banner: World Forum of Accountants, 16 to 18 December 2026, ICAI Convention Arena, Visakhapatnam" width="1400" height="594" loading="lazy"></figure></div>
-      </div>
-    </div>
-    <div class="slide s-team" aria-roledescription="slide" aria-label="4 of 4, Office bearers">
-      <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
-      <div class="wrap">
-        <div>
-          <span class="s-kick">Managing Committee, 2026-27</span>
-          <p class="s-title">Meet your new office bearers</p>
-          <p class="s-text">CA. Kavitha Paramesh is the Chairperson of the branch for 2026-27.</p>
-          <div class="s-btns"><a class="btn btn-grad" href="committee.html">Meet the committee</a><a class="btn btn-glass" href="https://www.youtube.com/watch?v=8fpXksWP5gw">Watch the investiture</a></div>
-        </div>
-        <div class="art" aria-hidden="true"><div class="team">
-          <span class="av av-sm av-1 has-photo"><img src="img/people/chatgpt-image-jun-30-2026-03_46_18-pm.jpg" alt="" width="720" height="588" loading="lazy"></span><span class="av av-sm av-2 has-photo"><img src="img/people/chatgpt-image-jun-30-2026-03_48_02-pm.jpg" alt="" width="720" height="588" loading="lazy"></span><span class="av av-lg has-photo"><img src="img/kavitha-paramesh-sq.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="av av-sm av-3 has-photo"><img src="img/people/chatgpt-image-jun-30-2026-03_50_29-pm.jpg" alt="" width="720" height="588" loading="lazy"></span><span class="av av-sm av-4 has-photo"><img src="img/people/chatgpt-image-jun-30-2026-03_59_07-pm.jpg" alt="" width="720" height="588" loading="lazy"></span>
-        </div></div>
-      </div>
-    </div>
-  </div>
+{slides}  </div>
   <div class="s-bar"><div class="wrap"><div class="s-bar-in glass">
     <div class="s-tabs" aria-label="Choose a highlight">
-      <button type="button" aria-selected="true">Welcome</button><button type="button" aria-selected="false">Newsletter</button><button type="button" aria-selected="false">WOFA 2026</button><button type="button" aria-selected="false">Office bearers</button>
+      {slide_tabs}
     </div>
     <div class="s-ctrl">
       <button class="prev" type="button" aria-label="Previous slide">{ic("left")}</button>
@@ -399,8 +471,7 @@ def home():
     </div>
     <div class="prose">
       <span class="rule" aria-hidden="true"></span><h2 id="wl-h">Welcome to ICAI Bengaluru Branch (SIRC)</h2>
-      <p>The Bengaluru Branch of the Institute of Chartered Accountants of India was set up on 1 April 1962. From an initial membership of 110, it has grown into the largest branch of ICAI, with over 20,000 members and more than 40,000 Chartered Accountancy students.</p>
-      <p>The branch works under the Southern India Regional Council (SIRC), Chennai, and runs conferences, seminars, workshops and study circle meetings all year round.</p>
+      {welcome}
       <div class="s-btns"><a class="btn btn-primary" href="about.html">Know more about the branch</a><a class="btn btn-ghost" href="roll-of-honour.html">Roll of Honour</a></div>
     </div>
   </div>
@@ -431,24 +502,11 @@ def home():
   </div>
 </section>
 
-<section class="chair" aria-labelledby="chair-h">
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap">
-    <div class="chair-av has-photo" aria-hidden="true"><img src="img/kavitha-paramesh.jpg" alt="" width="560" height="700" loading="lazy"></div>
-    <div class="chair-card glass">
-      <small id="chair-h">From the Chairperson</small>
-      <blockquote>Work is accomplished through effort, not by wishing alone.</blockquote>
-      <p class="who"><b>CA. Kavitha Paramesh</b>, Chairperson, 2026-27</p>
-      <div class="s-btns"><a class="btn btn-light" href="chairperson.html">Chairperson's message</a><a class="btn btn-outline-light" href="committee.html">Meet the committee</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="stats" aria-label="The branch in numbers">
+{chair_section(H, chair)}<section class="stats" aria-label="The branch in numbers">
   <div class="wrap">
     <div class="stat"><b data-to="1962" data-plain>1962</b><span>Year the branch was founded</span></div>
-    <div class="stat"><b data-to="20000" data-suffix="+">20,000+</b><span>Members</span></div>
-    <div class="stat"><b data-to="40000" data-suffix="+">40,000+</b><span>CA students</span></div>
+    <div class="stat"><b data-to="{digits(H["members"])}" data-suffix="+">{e(H["members"])}+</b><span>Members</span></div>
+    <div class="stat"><b data-to="{digits(H["students"])}" data-suffix="+">{e(H["students"])}+</b><span>CA students</span></div>
     <div class="stat"><b data-to="3">3</b><span>Centres across the city</span></div>
   </div>
 </section>
@@ -458,7 +516,7 @@ def home():
     <div class="sec-head"><div><span class="rule" aria-hidden="true"></span><h2 id="nb-h">News and notices</h2><p>Announcements, calls for applications, forms and the branch newsletter.</p></div></div>
     <div class="nc">
       <div>
-        <div class="newsl"><div><small>Branch newsletter</small><h3>The November 2026 issue is out</h3><p>Read this month's branch newsletter.</p></div><a class="btn btn-primary" href="{OLD}/home/newsLetterDetails?id=12088">Read it</a></div>
+        {news_card}
         <ul class="notices">{notices}</ul>
       </div>
       <div class="courses">
@@ -473,7 +531,7 @@ def home():
 
 <section class="people-sec" aria-labelledby="ob-h">
   <div class="wrap">
-    <div class="sec-head"><div><span class="rule" aria-hidden="true"></span><h2 id="ob-h">Office bearers, 2026-27</h2><p>The Managing Committee leads the branch's programmes and services.</p></div><a class="more" href="committee.html">Full Managing Committee {ic("right")}</a></div>
+    <div class="sec-head"><div><span class="rule" aria-hidden="true"></span><h2 id="ob-h">Office bearers, {term}</h2><p>The Managing Committee leads the branch's programmes and services.</p></div><a class="more" href="committee.html">Full Managing Committee {ic("right")}</a></div>
     <div class="people">{people}</div>
   </div>
 </section>
@@ -488,17 +546,17 @@ def home():
 
 
 # Inner pages live in website_pages.py and share the helpers above.
-exec((Path(__file__).with_name('website_pages.py')).read_text())
+exec((Path(__file__).with_name('website_pages.py')).read_text(encoding='utf-8'))
 
 def write_data_files():
     """config.js: where the portal is. events.js: fallback events, shown until the live list arrives."""
     cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER}
-    (OUT / 'js-on.js').write_text("// Marks the page as scripted before it paints, so animated parts start hidden.\ndocument.documentElement.classList.add('js')\n")
-    (OUT / 'config.js').write_text('// Made by tools/build_website.py. Do not edit by hand.\n' + ''.join(f'window.{k} = {json.dumps(v)}\n' for k, v in cfg.items()))
+    (OUT / 'js-on.js').write_text("// Marks the page as scripted before it paints, so animated parts start hidden.\ndocument.documentElement.classList.add('js')\n", encoding='utf-8')
+    (OUT / 'config.js').write_text('// Made by tools/build_website.py. Do not edit by hand.\n' + ''.join(f'window.{k} = {json.dumps(v)}\n' for k, v in cfg.items()), encoding='utf-8')
     evs = json.loads((ROOT / 'data' / 'events.json').read_text())
     keep = ['id', 'title', 'startDate', 'endDate', 'startTime', 'endTime', 'venue', 'categories', 'cpeHours', 'status', 'closesAt']
     slim = [{k: ev.get(k) for k in keep if ev.get(k) not in (None, '')} for ev in evs]
-    (OUT / 'events.js').write_text('// Fallback copy of the portal events, made by tools/build_website.py. The live list replaces it.\nwindow.SITE_EVENTS = ' + json.dumps(slim, ensure_ascii=False) + '\n')
+    (OUT / 'events.js').write_text('// Fallback copy of the portal events, made by tools/build_website.py. The live list replaces it.\nwindow.SITE_EVENTS = ' + json.dumps(slim, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def not_found():
@@ -513,19 +571,19 @@ def not_found():
     t = p.read_text().replace('<head>', '<head>\n<base href="/">', 1)
     t = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', t)
     t = re.sub(r'<link rel="canonical"[^>]*>\n', '', t)
-    p.write_text(t)
+    p.write_text(t, encoding='utf-8')
 
 
 def search_files():
     """robots.txt and sitemap.xml. Test copies (INDEX=no) tell search engines to stay away."""
     if not INDEX:
-        (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+        (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
         (OUT / 'sitemap.xml').unlink(missing_ok=True)
         return
     pages = sorted(p.name for p in OUT.glob('*.html') if p.name != '404.html')
     urls = ''.join(f'  <url><loc>{SITE_URL}/{"" if n == "index.html" else n[:-5]}</loc></url>\n' for n in pages)
-    (OUT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
-    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+    (OUT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
+    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

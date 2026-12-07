@@ -1,0 +1,21 @@
+{
+  "name": "bengaluru-icai-website-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Content admin for the ICAI Bengaluru Branch (SIRC) main website",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "user": "node --disable-warning=ExperimentalWarning src/cli.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0",
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6"
+  }
+}

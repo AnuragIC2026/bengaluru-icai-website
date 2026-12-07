@@ -1,0 +1,44 @@
+[Unit]
+Description=ICAI Bengaluru Branch (SIRC) website admin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=icaisite
+Group=icaisite
+WorkingDirectory=/var/www/bangaloreicai/admin
+EnvironmentFile=/etc/bengaluru-icai-website.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/index.js
+Restart=on-failure
+RestartSec=3
+UMask=0022
+
+# Locked down: its own user, and the only folder it can write to is its data folder.
+# It cannot see the event portal's files.
+ReadWritePaths=/var/lib/bengaluru-icai-website
+InaccessiblePaths=-/opt/icai-events -/var/lib/bengaluru-icai-events -/var/backups
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+MemoryMax=1G
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

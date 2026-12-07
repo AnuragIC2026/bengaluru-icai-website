@@ -1,6 +1,6 @@
 # ICAI Bengaluru Branch (SIRC) main website
 
-The new main website for **bangaloreicai.org**. Plain HTML pages with one CSS file and one small JavaScript file. No framework, no CMS and no database, so there is nothing on the server for an attacker to log in to or run.
+The new main website for **bangaloreicai.org**. Plain HTML pages with one CSS file and one small JavaScript file. The branch updates the content in a separate [website admin](admin/README.md), which builds the pages. The public address serves files only: there is nothing on it to log in to or run.
 
 Built by IC Solutions. The event registration portal is a separate project: [bengaluru-icai-events-draft](https://github.com/AnuragIC2026/bengaluru-icai-events-draft).
 
@@ -31,20 +31,20 @@ PUBLIC_EVENTS_ORIGINS=https://bangaloreicai.org,https://www.bangaloreicai.org
 ## Folders
 
 ```
-site/                     what the server serves (built pages, site.css, site.js, images, fonts)
+site/                     built pages, plus site.css, site.js, images and fonts
+admin/                    website admin: server, screens and tests
 tools/build_website.py    builds the pages: shared parts, home page, settings
 tools/website_pages.py    the inner pages
-tools/website_content.json  page text
-tools/itt_course.txt      ITT course text
+data/content.json         starting content for the admin, and what the test copy shows
 data/events.json          fallback copy of the portal events
-deploy/nginx/             Nginx site for the VPS
+deploy/                   Nginx, systemd, backup and fail2ban files for the VPS
 ```
 
 `site.css`, `site.js`, `img/` and `fonts/` in `site/` are edited by hand. The `.html` files, `config.js`, `events.js`, `js-on.js`, `robots.txt` and `sitemap.xml` are made by the build, so change the build files, not the output.
 
 ## Build
 
-Needs Python 3.10 or newer, nothing else.
+Needs Python 3.12 or newer, nothing else.
 
 ```bash
 python3 tools/build_website.py
@@ -59,10 +59,13 @@ Settings, all optional. The defaults are for the live server:
 | `PORTAL_ROUTER` | `browser` | `browser` for clean portal addresses (`/event/123`), `hash` for the GitHub Pages test portal (`/#/event/123`) |
 | `SITE_URL` | `https://bangaloreicai.org` | used for canonical links and the sitemap |
 | `INDEX` | `yes` | `no` keeps a test copy out of Google |
+| `OLD_SITE` | `https://bangaloreicai.org` | where links to old pages and PDFs go |
+| `SITE_CONTENT` | `data/content.json` | content file to build from. The admin passes its own |
+| `SITE_OUT` | `site/` | folder to build into |
 
-**The portal subdomain is not final yet.** If it ends up as `event.bangaloreicai.org`, change the default `PORTAL_URL` at the top of `tools/build_website.py` and the `connect-src` address in `deploy/nginx/bangaloreicai.conf`, then rebuild.
+**The portal subdomain is not final yet.** If it ends up as `event.bangaloreicai.org`, change `PORTAL_URL` at the top of `tools/build_website.py` and in `/etc/bengaluru-icai-website.env`, and the `connect-src` address in `deploy/nginx/bangaloreicai.conf`. Then rebuild and restart the admin.
 
-Commit the built `site/` folder. The VPS serves it straight from the repository, so it needs no Python.
+Commit the built `site/` folder after a change. On the VPS the admin runs this build itself.
 
 ## Test copy on GitHub Pages
 
@@ -70,26 +73,50 @@ Every push to `main` builds a copy with `.github/workflows/pages.yml` and publis
 
 ## Put it live on the VPS
 
-The VPS is set up by `deploy/setup-ubuntu.sh` in the portal repository (firewall, fail2ban, automatic updates, Nginx). Then:
+The VPS is set up by `deploy/setup-ubuntu.sh` in the portal repository (firewall, fail2ban, automatic updates, Nginx, Node 22). Choose the admin's address first and put it in `deploy/nginx/website-admin.conf` and the env file. `webadmin.bangaloreicai.org` is a placeholder. Point its DNS at the VPS.
 
 ```bash
+# 1. Code, owned by root so the admin cannot change it
 sudo git clone https://github.com/AnuragIC2026/bengaluru-icai-website.git /var/www/bangaloreicai
+cd /var/www/bangaloreicai/admin && sudo npm ci --omit=dev
 sudo chown -R root:root /var/www/bangaloreicai && sudo chmod -R a+rX,go-w /var/www/bangaloreicai
+
+# 2. The admin's own user, data folder and settings
+sudo useradd --system --home /var/lib/bengaluru-icai-website --shell /usr/sbin/nologin icaisite
+sudo install -d -o icaisite -g icaisite -m 755 /var/lib/bengaluru-icai-website
+sudo install -m 600 ../deploy/website-admin.env.example /etc/bengaluru-icai-website.env
+sudo nano /etc/bengaluru-icai-website.env      # set DATA_KEY and ADMIN_URL
+
+# 3. Start it. This also builds the public site for the first time
+sudo cp ../deploy/systemd/icai-website-admin.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now icai-website-admin
+
+# 4. First login (prints a temporary password)
+sudo systemd-run --pipe --wait -q -p User=icaisite -p EnvironmentFile=/etc/bengaluru-icai-website.env -p WorkingDirectory=/var/www/bangaloreicai/admin \
+  node --disable-warning=ExperimentalWarning src/cli.js add you@example.com "Your Name" admin
+
+# 5. Certificates and Nginx
 sudo certbot certonly --standalone -d bangaloreicai.org -d www.bangaloreicai.org --pre-hook 'systemctl stop nginx' --post-hook 'systemctl start nginx'
-sudo cp /var/www/bangaloreicai/deploy/nginx/bangaloreicai.conf /etc/nginx/sites-available/
-sudo ln -s /etc/nginx/sites-available/bangaloreicai.conf /etc/nginx/sites-enabled/
+sudo certbot certonly --standalone -d webadmin.bangaloreicai.org --pre-hook 'systemctl stop nginx' --post-hook 'systemctl start nginx'
+sudo cp ../deploy/nginx/bangaloreicai.conf ../deploy/nginx/website-admin.conf /etc/nginx/sites-available/
+sudo ln -s /etc/nginx/sites-available/bangaloreicai.conf /etc/nginx/sites-available/website-admin.conf /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-To update: `cd /var/www/bangaloreicai && sudo git pull`. Nothing to restart.
+Then set up the nightly backup (`deploy/backup-website.sh`) and the login ban (`deploy/fail2ban/icai-website-admin.conf`). Each file says how.
 
-The Nginx site only answers GET and HEAD, serves nothing outside `site/`, blocks scanner paths like `.env`, `.git` and `.php`, and sends strict security headers. Scripts can only come from this site, and only Google Maps may load inside a frame.
+To update the design or code: `cd /var/www/bangaloreicai && sudo git pull && cd admin && sudo npm ci --omit=dev && sudo systemctl restart icai-website-admin`. The restart rebuilds the live pages from the content already published.
+
+The Nginx site only answers GET and HEAD, serves only the published pages and uploads, blocks scanner paths like `.env`, `.git` and `.php`, and sends strict security headers. Scripts can only come from this site, and only Google Maps may load inside a frame.
 
 ## Before the domain moves to the new server
 
-About 70 links still point to pages and PDFs on the **old** bangaloreicai.org: the grievance form, about 50 newsletters, the activity reports, the tax clinic and a few others. Once bangaloreicai.org points to the new VPS, those links break. Choose one before the switch:
+70 links still point to the **old** bangaloreicai.org and break once the domain points to the new VPS: 28 files, 29 newsletter pages, 8 video albums, 4 forms (grievance, tax clinic, branch membership, career counselling) and 1 old event link.
 
-1. Copy the PDFs and newsletters from the old server into `site/` and point the links at them, or
-2. Keep the old site running on a subdomain such as `old.bangaloreicai.org` and change `OLD` at the top of `tools/build_website.py` to match.
+- **Files and newsletters:** take the PDFs from the backup of the old site, scan them, and upload them in the admin.
+- **Video albums:** put the YouTube playlist links in the admin.
+- **Forms:** need a new home (phase 2).
 
-The grievance form and the tax clinic are forms on the old site, so they need a new home either way.
+Do not keep the old site running on a subdomain: a backdoor was found on that hosting account in November 2026.
+
+The job portal stays on the old server with its own agency. This site only links to it. Keep its DNS record when the domain moves.
