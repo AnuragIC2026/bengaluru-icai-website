@@ -8,10 +8,13 @@ Settings (environment variables, defaults are for the live server):
   PORTAL_API     where the portal's API answers (empty: no live events, the fallback file only)
   PORTAL_ROUTER  browser (clean addresses, VPS) or hash (GitHub Pages test portal)
   SITE_CONTENT   content file to build from (default data/content.json). The admin passes its own copy
+  SITE_EVENTS    copy of the portal's event list (default data/events.json). The admin keeps a fresh one
+  SITE_LASTMOD   file that remembers when each page last changed, for the sitemap (optional)
   SITE_OUT       folder to build into (default site/). The admin builds each published version in a new folder
 All content is taken from bangaloreicai.org, bengaluru.icai.org and the branch's own material. Nothing is made up.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -210,17 +213,38 @@ def initials(name):
     return (parts[0][0] + parts[-1][0]).upper() if len(parts) > 1 else parts[0][:2].upper()
 
 
+def digits(t):
+    return re.sub(r'\D', '', str(t)) or '0'
+
+
+# Search titles, structured data and event rows
+exec(Path(__file__).with_name('seo.py').read_text(encoding='utf-8'))
+exec(Path(__file__).with_name('events_html.py').read_text(encoding='utf-8'))
+
+
+def asset(f):
+    """Adds a version to a file's address, so browsers can keep it for a year and still get changes at once."""
+    src = OUT / f if f in ('config.js', 'events.js', 'js-on.js') else ROOT / 'site' / f
+    return f'{f}?v={hashlib.sha256(src.read_bytes()).hexdigest()[:10]}'
+
+
 # ---------- shared page parts ----------
-def head(title, desc, name='index.html'):
-    url = SITE_URL + '/' + ('' if name == 'index.html' else name[:-5])
+CRUMBS = []
+PAGES = {}
+
+
+def head(name):
+    title, desc = SEO[name]
+    url = page_url(name)
+    index = INDEX and name not in NOINDEX
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="{'index, follow' if INDEX else 'noindex, nofollow'}">
+<meta name="robots" content="{'index, follow, max-image-preview:large' if index else 'noindex, follow' if INDEX else 'noindex, nofollow'}">
 <link rel="canonical" href="{e(url)}">
 <meta name="theme-color" content="#2C3A92">
 <meta property="og:type" content="website">
@@ -228,11 +252,19 @@ def head(title, desc, name='index.html'):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:site_name" content="{BRANCH}">
-<link rel="icon" href="favicon.ico">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{e(SITE_URL)}/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{BRANCH}, {INST}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script src="js-on.js"></script>
-</head>
+<link rel="stylesheet" href="{asset("site.css")}">
+<script src="{asset("js-on.js")}"></script>
+{json_ld(name, CRUMBS)}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>'''
 
@@ -288,9 +320,9 @@ def footer():
         <a href="tel:+918043944868">080 4394 4868</a> / 876<br><a href="mailto:bengaluru@icai.org">bengaluru@icai.org</a></address>
         <div class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a><a href="https://play.google.com/store/apps/details?id=com.bangaloreicai.app" aria-label="Android app">{ic("android")}</a></div>
       </div>
-      <div><h3>Quick links</h3><ul>{li(quick)}</ul></div>
-      <div><h3>More</h3><ul>{li(more)}</ul></div>
-      <div><h3>Branch newsletter</h3><p>Monthly news and upcoming programmes, by email.</p>
+      <div><h2>Quick links</h2><ul>{li(quick)}</ul></div>
+      <div><h2>More</h2><ul>{li(more)}</ul></div>
+      <div><h2>Branch newsletter</h2><p>Monthly news and upcoming programmes, by email.</p>
         <form class="nl-form" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" name="email" type="email" placeholder="Your email address" autocomplete="email"><button class="btn btn-primary" type="submit">Sign up</button></form>
         <p class="nl-msg" role="status"></p>
       </div>
@@ -300,22 +332,27 @@ def footer():
 </footer>'''
 
 
+def clean_links(t):
+    """Links inside the site use the same short addresses Google is given: about, not about.html."""
+    return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'href="{"./" if m[1] == "index" else m[1]}{m[2] or ""}"', t)
+
+
 def page(name, title, desc, active, body, events=False):
-    # No inline scripts, so the server can forbid them (blocks injected code).
-    data = '<script src="config.js" defer></script>\n<script src="events.js" defer></script>\n'
-    rest = topbar(active) + f'\n<main id="main">\n{body}\n</main>' + footer()
+    # No inline scripts that run, so the server can forbid them (blocks injected code). Titles come from seo.py.
+    data = f'<script src="{asset("config.js")}" defer></script>\n<script src="{asset("events.js")}" defer></script>\n'
+    main = f'\n<main id="main">\n{body}\n</main>'
+    rest = topbar(active) + main + footer()
+    rest = re.sub(r'http://(?:www\.)?bangaloreicai\.org(?=[/"#?])', 'https://bangaloreicai.org', rest)
     if OLD != 'https://bangaloreicai.org':
-        rest = re.sub(r'https?://(?:www\.)?bangaloreicai\.org(?=[/"#?])', OLD, rest)
-    doc = head(title, desc, name) + rest + f'\n{data}<script src="site.js" defer></script>\n</body>\n</html>\n'
+        rest = re.sub(r'https://(?:www\.)?bangaloreicai\.org(?=[/"#?])', OLD, rest)
+    doc = clean_links(head(name) + rest) + f'\n{data}<script src="{asset("site.js")}" defer></script>\n</body>\n</html>\n'
     assert chr(0x2014) not in doc and chr(0x2013) not in doc, 'long dash found'
     (OUT / name).write_text(doc, encoding='utf-8')
+    PAGES[name] = main
+    CRUMBS.clear()
 
 
 # ---------- home ----------
-def digits(t):
-    return re.sub(r'\D', '', str(t)) or '0'
-
-
 BLOBS = '<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>'
 
 
@@ -375,7 +412,7 @@ def home_slides(H, team, chair):
       </div>
     </div>
 ''' for k, (cls, inner) in enumerate(out, 2))
-    return slides, ''.join(f'<button type="button" aria-selected="{str(k == 0).lower()}">{e(t)}</button>' for k, t in enumerate(tabs)), news_card
+    return slides, ''.join(f'<button type="button" aria-pressed="{str(k == 0).lower()}">{e(t)}</button>' for k, t in enumerate(tabs)), news_card
 
 
 def chair_section(H, chair):
@@ -435,12 +472,12 @@ def home():
           <p class="s-text">Seminars, study circles, CPE and student courses from ICAI Bengaluru Branch (SIRC).</p>
           <div class="s-btns"><a class="btn btn-grad" href="#events">See upcoming events</a><a class="btn btn-glass" href="https://cpe.icai.org/">Check your CPE hours</a></div>
         </div>
-        <div class="art"><div class="orbit" aria-hidden="true"></div><div class="week glass"><h2>Coming up</h2><ul id="week-list"></ul></div></div>
+        <div class="art"><div class="orbit" aria-hidden="true"></div><div class="week glass"><h2>Coming up</h2><ul id="week-list">{event_week()}</ul></div></div>
       </div>
     </div>
 {slides}  </div>
   <div class="s-bar"><div class="wrap"><div class="s-bar-in glass">
-    <div class="s-tabs" aria-label="Choose a highlight">
+    <div class="s-tabs" role="group" aria-label="Choose a highlight">
       {slide_tabs}
     </div>
     <div class="s-ctrl">
@@ -466,8 +503,8 @@ def home():
 <section class="welcome" aria-labelledby="wl-h">
   <div class="wrap story">
     <div class="story-photos">
-      <figure class="ph-a"><img src="img/branch-office-bearers.jpg" alt="Office bearers of the branch outside the branch building" width="1000" height="890" loading="lazy"><figcaption>Office bearers outside the branch building</figcaption></figure>
-      <figure class="ph-b"><img src="img/icai-bhawan.jpg" alt="ICAI Bhawan, the branch building in Vasanth Nagar" width="760" height="741" loading="lazy"></figure>
+      <figure class="ph-a"><img src="img/branch-office-bearers.webp" alt="Office bearers of the branch outside the branch building" width="1000" height="890" loading="lazy"><figcaption>Office bearers outside the branch building</figcaption></figure>
+      <figure class="ph-b"><img src="img/icai-bhawan.webp" alt="ICAI Bhawan, the branch building in Vasanth Nagar" width="760" height="741" loading="lazy"></figure>
     </div>
     <div class="prose">
       <span class="rule" aria-hidden="true"></span><h2 id="wl-h">Welcome to ICAI Bengaluru Branch (SIRC)</h2>
@@ -483,12 +520,12 @@ def home():
       <div class="sec-head">
         <div><span class="rule" aria-hidden="true"></span><h2 id="ev-h">Upcoming events</h2><p>Fees, CPE hours and seats are on each event page.</p></div>
         <div class="seg" role="tablist" aria-label="Events for" data-tabs>
-          <button role="tab" id="et-m" aria-controls="ev-members" aria-selected="true">Members <span class="cnt" data-count="members">0</span></button>
-          <button role="tab" id="et-s" aria-controls="ev-students" aria-selected="false" tabindex="-1">Students <span class="cnt" data-count="students">0</span></button>
+          <button role="tab" id="et-m" aria-controls="evp-m" aria-selected="true">Members <span class="cnt" data-count="members">0</span></button>
+          <button role="tab" id="et-s" aria-controls="evp-s" aria-selected="false" tabindex="-1">Students <span class="cnt" data-count="students">0</span></button>
         </div>
       </div>
-      <ul class="ev-list" id="ev-members" role="tabpanel" aria-labelledby="et-m"></ul>
-      <ul class="ev-list" id="ev-students" role="tabpanel" aria-labelledby="et-s" hidden></ul>
+      <div id="evp-m" role="tabpanel" aria-labelledby="et-m"><ul class="ev-list" id="ev-members">{event_list(False)}</ul></div>
+      <div id="evp-s" role="tabpanel" aria-labelledby="et-s" hidden><ul class="ev-list" id="ev-students">{event_list(True)}</ul></div>
       <p class="ev-note"><span>Register up to 5 people in one go, with your firm's GST details on the invoice.</span><a class="more" href="{PORTAL}">All events {ic("right")}</a></p>
     </div>
     <aside class="side">
@@ -553,9 +590,7 @@ def write_data_files():
     cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER}
     (OUT / 'js-on.js').write_text("// Marks the page as scripted before it paints, so animated parts start hidden.\ndocument.documentElement.classList.add('js')\n", encoding='utf-8')
     (OUT / 'config.js').write_text('// Made by tools/build_website.py. Do not edit by hand.\n' + ''.join(f'window.{k} = {json.dumps(v)}\n' for k, v in cfg.items()), encoding='utf-8')
-    evs = json.loads((ROOT / 'data' / 'events.json').read_text())
-    keep = ['id', 'title', 'startDate', 'endDate', 'startTime', 'endTime', 'venue', 'categories', 'cpeHours', 'status', 'closesAt']
-    slim = [{k: ev.get(k) for k in keep if ev.get(k) not in (None, '')} for ev in evs]
+    slim = [{k: v for k, v in x.items() if k[0] != '_'} for x in EVENTS]
     (OUT / 'events.js').write_text('// Fallback copy of the portal events, made by tools/build_website.py. The live list replaces it.\nwindow.SITE_EVENTS = ' + json.dumps(slim, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
@@ -569,7 +604,6 @@ def not_found():
     page('404.html', f'Page not found | {BRANCH}', 'This page is not on the new website.', '', body)
     p = OUT / '404.html'
     t = p.read_text().replace('<head>', '<head>\n<base href="/">', 1)
-    t = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', t)
     t = re.sub(r'<link rel="canonical"[^>]*>\n', '', t)
     p.write_text(t, encoding='utf-8')
 
@@ -580,9 +614,22 @@ def search_files():
         (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
         (OUT / 'sitemap.xml').unlink(missing_ok=True)
         return
-    pages = sorted(p.name for p in OUT.glob('*.html') if p.name != '404.html')
-    urls = ''.join(f'  <url><loc>{SITE_URL}/{"" if n == "index.html" else n[:-5]}</loc></url>\n' for n in pages)
-    (OUT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
+    book = os.environ.get('SITE_LASTMOD')
+    seen = json.loads(Path(book).read_text()) if book and Path(book).exists() else {}
+    urls = ''
+    for n in sorted(PAGES):
+        if n in NOINDEX:
+            continue
+        # A page counts as changed only when its own text or pictures change, not when the event list moves on.
+        text = re.sub(r'<ul class="ev-list".*?</ul>|<ul id="week-list">.*?</ul>|<div class="ev-months".*?(?=<div class="act-row")', '', PAGES[n], flags=re.S)
+        h = hashlib.sha256(text.encode()).hexdigest()[:16]
+        if seen.get(n, [''])[0] != h:
+            seen[n] = [h, TODAY]
+        pics = dict.fromkeys(x for x in re.findall(r'<img [^>]*?src="([^"]+)"', PAGES[n]) if not x.startswith('img/people/chatgpt'))
+        urls += f'  <url><loc>{page_url(n)}</loc>' + (f'<lastmod>{seen[n][1]}</lastmod>' if book else '') + ''.join(f'<image:image><image:loc>{SITE_URL}/{x}</image:loc></image:image>' for x in pics) + '</url>\n'
+    if book:
+        Path(book).write_text(json.dumps(seen))
+    (OUT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n', encoding='utf-8')
     (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n', encoding='utf-8')
 
 

@@ -60,7 +60,7 @@
    "button": "Get your pass",
    "link": "https://wofa.icai.org/register/pass",
    "image": {
-    "src": "img/wofa-2026-banner.jpg",
+    "src": "img/wofa-2026-banner.webp",
     "w": 1400,
     "h": 594
    },
@@ -72,7 +72,7 @@
   {
    "title": "November 2026",
    "cover": {
-    "src": "img/covers/d57f931e-f418-42f6-abfb-e423c38c70cd.jpg",
+    "src": "img/covers/d57f931e-f418-42f6-abfb-e423c38c70cd.webp",
     "w": 560,
     "h": 741
    },
@@ -81,7 +81,7 @@
   {
    "title": "October 2026",
    "cover": {
-    "src": "img/covers/1c4d9b4a-6442-4368-ba9c-f96be6828557.jpg",
+    "src": "img/covers/1c4d9b4a-6442-4368-ba9c-f96be6828557.webp",
     "w": 560,
     "h": 741
    },
@@ -90,7 +90,7 @@
   {
    "title": "September 2026",
    "cover": {
-    "src": "img/covers/ac63af5b-05e2-4c1b-b577-5d540eb1f09a.jpg",
+    "src": "img/covers/ac63af5b-05e2-4c1b-b577-5d540eb1f09a.webp",
     "w": 560,
     "h": 747
    },
@@ -99,7 +99,7 @@
   {
    "title": "August 2026",
    "cover": {
-    "src": "img/covers/d048c5fb-4cf7-40f1-9a94-41d667bb6d1e.jpg",
+    "src": "img/covers/d048c5fb-4cf7-40f1-9a94-41d667bb6d1e.webp",
     "w": 560,
     "h": 747
    },
@@ -108,7 +108,7 @@
   {
    "title": "July 2026",
    "cover": {
-    "src": "img/covers/2015676a-0621-4d68-8ed5-2c56421e0671.jpg",
+    "src": "img/covers/2015676a-0621-4d68-8ed5-2c56421e0671.webp",
     "w": 560,
     "h": 750
    },
@@ -117,7 +117,7 @@
   {
    "title": "June 2026",
    "cover": {
-    "src": "img/covers/3ff63b2e-23da-43d2-8b74-5e5bd26745fc.jpg",
+    "src": "img/covers/3ff63b2e-23da-43d2-8b74-5e5bd26745fc.webp",
     "w": 560,
     "h": 747
    },
@@ -126,7 +126,7 @@
   {
    "title": "May 2026",
    "cover": {
-    "src": "img/covers/f4f01121-4786-4135-92fe-5eed028bf5e6.jpg",
+    "src": "img/covers/f4f01121-4786-4135-92fe-5eed028bf5e6.webp",
     "w": 560,
     "h": 747
    },
@@ -144,7 +144,7 @@
   {
    "title": "March 2026",
    "cover": {
-    "src": "img/covers/d0cdbe3b-20ec-4b63-b67a-04c0832fc654.jpg",
+    "src": "img/covers/d0cdbe3b-20ec-4b63-b67a-04c0832fc654.webp",
     "w": 560,
     "h": 746
    },
@@ -153,7 +153,7 @@
   {
    "title": "February 2026",
    "cover": {
-    "src": "img/covers/06c21f1c-3ae9-4b40-8eb4-fadab5e95f15.jpg",
+    "src": "img/covers/06c21f1c-3ae9-4b40-8eb4-fadab5e95f15.webp",
     "w": 506,
     "h": 674
    },
@@ -164,7 +164,7 @@
   {
    "title": "May 2026",
    "cover": {
-    "src": "img/covers/5c6e4d7e-2c22-419f-9a6a-8037bf39b096.jpg",
+    "src": "img/covers/5c6e4d7e-2c22-419f-9a6a-8037bf39b096.webp",
     "w": 560,
     "h": 725
    },
@@ -173,7 +173,7 @@
   {
    "title": "April 2026",
    "cover": {
-    "src": "img/covers/babd34e0-f9b8-4d63-889e-f477061ceb44.jpg",
+    "src": "img/covers/babd34e0-f9b8-4d63-889e-f477061ceb44.webp",
     "w": 560,
     "h": 792
    },
@@ -182,7 +182,7 @@
   {
    "title": "September 2025",
    "cover": {
-    "src": "img/covers/d5825663-bfe3-4039-9f82-5601870f4d64.jpg",
+    "src": "img/covers/d5825663-bfe3-4039-9f82-5601870f4d64.webp",
     "w": 560,
     "h": 792
    },
@@ -191,7 +191,7 @@
   {
    "title": "August 2025",
    "cover": {
-    "src": "img/covers/6292e91c-9000-4951-8ab1-f7a5630b7a6b.jpg",
+    "src": "img/covers/6292e91c-9000-4951-8ab1-f7a5630b7a6b.webp",
     "w": 560,
     "h": 794
    },
@@ -200,7 +200,7 @@
   {
    "title": "July 2025",
    "cover": {
-    "src": "img/covers/819b953c-2b49-4cd0-9067-a106b36a4644.jpg",
+    "src": "img/covers/819b953c-2b49-4cd0-9067-a106b36a4644.webp",
     "w": 560,
     "h": 794
    },
@@ -209,7 +209,7 @@
   {
    "title": "June 2025",
    "cover": {
-    "src": "img/covers/6e3332ae-273e-4ba0-ba13-c69a02c06b24.jpg",
+    "src": "img/covers/6e3332ae-273e-4ba0-ba13-c69a02c06b24.webp",
     "w": 560,
     "h": 794
    },
@@ -218,7 +218,7 @@
   {
    "title": "May 2025",
    "cover": {
-    "src": "img/covers/21430536-df7e-40c4-9cda-3c5ce9a3a6e9.jpg",
+    "src": "img/covers/21430536-df7e-40c4-9cda-3c5ce9a3a6e9.webp",
     "w": 560,
     "h": 794
    },
@@ -227,7 +227,7 @@
   {
    "title": "April 2025",
    "cover": {
-    "src": "img/covers/54e1702b-814c-439f-943f-e7a9742a7d1c.jpg",
+    "src": "img/covers/54e1702b-814c-439f-943f-e7a9742a7d1c.webp",
     "w": 560,
     "h": 792
    },
@@ -236,7 +236,7 @@
   {
    "title": "March 2025",
    "cover": {
-    "src": "img/covers/9d4ad0b5-dc61-4ad2-a90b-cacc8c337e7e.jpg",
+    "src": "img/covers/9d4ad0b5-dc61-4ad2-a90b-cacc8c337e7e.webp",
     "w": 560,
     "h": 792
    },
@@ -245,7 +245,7 @@
   {
    "title": "February 2025",
    "cover": {
-    "src": "img/covers/f2c4fa24-e120-4d3b-a105-d4fd9a642b06.jpg",
+    "src": "img/covers/f2c4fa24-e120-4d3b-a105-d4fd9a642b06.webp",
     "w": 560,
     "h": 792
    },
@@ -308,7 +308,7 @@
   {
    "title": "2026",
    "cover": {
-    "src": "img/covers/8ba7a964-727a-46b0-9816-d69612935af3.jpg",
+    "src": "img/covers/8ba7a964-727a-46b0-9816-d69612935af3.webp",
     "w": 560,
     "h": 747
    },
@@ -317,7 +317,7 @@
   {
    "title": "2024",
    "cover": {
-    "src": "img/covers/02df6973-1ca8-47b9-a38f-5f56ecfd778f.jpg",
+    "src": "img/covers/02df6973-1ca8-47b9-a38f-5f56ecfd778f.webp",
     "w": 560,
     "h": 749
    },
@@ -326,7 +326,7 @@
   {
    "title": "2023",
    "cover": {
-    "src": "img/covers/c63e8888-63da-4fcf-8a8a-8a0fa933c117.jpg",
+    "src": "img/covers/c63e8888-63da-4fcf-8a8a-8a0fa933c117.webp",
     "w": 560,
     "h": 743
    },
@@ -335,7 +335,7 @@
   {
    "title": "2022",
    "cover": {
-    "src": "img/covers/56213d7e-ef86-4d6e-a9b9-33712529825c.jpg",
+    "src": "img/covers/56213d7e-ef86-4d6e-a9b9-33712529825c.webp",
     "w": 560,
     "h": 724
    },
@@ -344,7 +344,7 @@
   {
    "title": "2021",
    "cover": {
-    "src": "img/covers/99b1680d-e574-4198-a69a-1b7ada4ce4b1.jpg",
+    "src": "img/covers/99b1680d-e574-4198-a69a-1b7ada4ce4b1.webp",
     "w": 450,
     "h": 579
    },
@@ -361,7 +361,7 @@
   {
    "title": "2016",
    "cover": {
-    "src": "img/covers/activity-report-2016.jpg",
+    "src": "img/covers/activity-report-2016.webp",
     "w": 560,
     "h": 747
    },
@@ -370,7 +370,7 @@
   {
    "title": "2015",
    "cover": {
-    "src": "img/covers/activity-report-2015_c.jpg",
+    "src": "img/covers/activity-report-2015_c.webp",
     "w": 560,
     "h": 747
    },
@@ -379,7 +379,7 @@
   {
    "title": "2014",
    "cover": {
-    "src": "img/covers/activity-report-2014.jpg",
+    "src": "img/covers/activity-report-2014.webp",
     "w": 560,
     "h": 748
    },
@@ -388,7 +388,7 @@
   {
    "title": "2013",
    "cover": {
-    "src": "img/covers/activity-report-2013.jpg",
+    "src": "img/covers/activity-report-2013.webp",
     "w": 560,
     "h": 747
    },
@@ -397,7 +397,7 @@
   {
    "title": "2012",
    "cover": {
-    "src": "img/covers/activity-report-2012.jpg",
+    "src": "img/covers/activity-report-2012.webp",
     "w": 560,
     "h": 747
    },
@@ -406,7 +406,7 @@
   {
    "title": "2011",
    "cover": {
-    "src": "img/covers/activity-report-2011.jpg",
+    "src": "img/covers/activity-report-2011.webp",
     "w": 560,
     "h": 747
    },
@@ -424,7 +424,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=8",
    "count": 667,
    "image": {
-    "src": "img/tube/fd580e91-7d45-4fbb-a4bc-74c8d15cd2d4.jpg",
+    "src": "img/tube/fd580e91-7d45-4fbb-a4bc-74c8d15cd2d4.webp",
     "w": 277,
     "h": 182
    }
@@ -434,7 +434,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=9",
    "count": 182,
    "image": {
-    "src": "img/tube/d2ab4418-1090-41a9-a1a6-9b9c72c45f29.jpg",
+    "src": "img/tube/d2ab4418-1090-41a9-a1a6-9b9c72c45f29.webp",
     "w": 180,
     "h": 180
    }
@@ -444,7 +444,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=10",
    "count": 133,
    "image": {
-    "src": "img/tube/b3eca551-0eff-4c16-8391-6424bc97d3db.jpg",
+    "src": "img/tube/b3eca551-0eff-4c16-8391-6424bc97d3db.webp",
     "w": 225,
     "h": 225
    }
@@ -454,7 +454,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=11",
    "count": 239,
    "image": {
-    "src": "img/tube/2c0ab6e6-fe09-4097-89d9-efef57c4bfe8.jpg",
+    "src": "img/tube/2c0ab6e6-fe09-4097-89d9-efef57c4bfe8.webp",
     "w": 640,
     "h": 499
    }
@@ -464,7 +464,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=12",
    "count": 495,
    "image": {
-    "src": "img/tube/a32d6f28-d460-40ab-802e-7504a4daaff1.jpg",
+    "src": "img/tube/a32d6f28-d460-40ab-802e-7504a4daaff1.webp",
     "w": 481,
     "h": 480
    }
@@ -474,7 +474,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=15",
    "count": 16,
    "image": {
-    "src": "img/tube/6d1666ca-df99-4f9a-84a2-9294b76f71f1.jpg",
+    "src": "img/tube/6d1666ca-df99-4f9a-84a2-9294b76f71f1.webp",
     "w": 560,
     "h": 315
    }
@@ -484,7 +484,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=16",
    "count": 21,
    "image": {
-    "src": "img/tube/1f7ef347-7947-412f-bec0-6ac8e959bf07.jpg",
+    "src": "img/tube/1f7ef347-7947-412f-bec0-6ac8e959bf07.webp",
     "w": 614,
     "h": 346
    }
@@ -494,7 +494,7 @@
    "link": "https://bangaloreicai.org/home/icaiTube?albumId=17",
    "count": 7,
    "image": {
-    "src": "img/tube/50cd2ca8-5a5f-4036-8bd1-4530b4763991.jpg",
+    "src": "img/tube/50cd2ca8-5a5f-4036-8bd1-4530b4763991.webp",
     "w": 600,
     "h": 379
    }
@@ -504,7 +504,7 @@
   {
    "caption": "Ms. Nirmala Sitharaman, Minister of Finance and Minister of Corporate Affairs. Visit at Bengaluru Branch (SIRC)",
    "image": {
-    "src": "img/gallery/98061d4e-861a-4772-afd8-72fa22d7e7f3.jpg",
+    "src": "img/gallery/98061d4e-861a-4772-afd8-72fa22d7e7f3.webp",
     "w": 448,
     "h": 298
    }
@@ -512,7 +512,7 @@
   {
    "caption": "Ms. Nirmala Sitharaman, Minister of Finance and Minister of Corporate Affairs. Visit at Bengaluru Branch (SIRC)",
    "image": {
-    "src": "img/gallery/763e331f-45a3-414d-af2d-f5a158b77f1f.jpg",
+    "src": "img/gallery/763e331f-45a3-414d-af2d-f5a158b77f1f.webp",
     "w": 448,
     "h": 298
    }
@@ -520,7 +520,7 @@
   {
    "caption": "ICAI President, CA. Ranjeet Kumar Agarwal, Press conference on Startup Sphere Meet in Bengaluru Branch",
    "image": {
-    "src": "img/gallery/8d0681c3-d530-4f77-9f5e-c27575d439a2.jpg",
+    "src": "img/gallery/8d0681c3-d530-4f77-9f5e-c27575d439a2.webp",
     "w": 448,
     "h": 298
    }
@@ -528,7 +528,7 @@
   {
    "caption": "CFO Meet Panel Discussion on Financial Metric for new age companies - Beyond revenue and profits",
    "image": {
-    "src": "img/gallery/bb2ac194-ef93-4ed6-b783-740d55658a56.jpg",
+    "src": "img/gallery/bb2ac194-ef93-4ed6-b783-740d55658a56.webp",
     "w": 448,
     "h": 299
    }
@@ -536,7 +536,7 @@
   {
    "caption": "One Day Seminar on Complexities and Challenges (Real Estate) Under the Insolvency and Bankruptcy Code, 2016",
    "image": {
-    "src": "img/gallery/2f2b454e-a3d4-42fb-a1b1-4812a1359518.jpg",
+    "src": "img/gallery/2f2b454e-a3d4-42fb-a1b1-4812a1359518.webp",
     "w": 448,
     "h": 299
    }
@@ -544,7 +544,7 @@
   {
    "caption": "Bank Branch Audit",
    "image": {
-    "src": "img/gallery/8a7e483f-368a-47a3-b9bc-4c400de451db.jpg",
+    "src": "img/gallery/8a7e483f-368a-47a3-b9bc-4c400de451db.webp",
     "w": 448,
     "h": 298
    }
@@ -552,7 +552,7 @@
   {
    "caption": "Women CAs Conference 2024",
    "image": {
-    "src": "img/gallery/fc92eb0f-53c1-48d9-addb-fa97ce9d5a69.jpg",
+    "src": "img/gallery/fc92eb0f-53c1-48d9-addb-fa97ce9d5a69.webp",
     "w": 448,
     "h": 336
    }
@@ -560,7 +560,7 @@
   {
    "caption": "New Managing Committee 2024-25",
    "image": {
-    "src": "img/gallery/a762d22f-35ca-45d8-9742-6d4cb1891f2c.jpg",
+    "src": "img/gallery/a762d22f-35ca-45d8-9742-6d4cb1891f2c.webp",
     "w": 448,
     "h": 299
    }
@@ -568,7 +568,7 @@
   {
    "caption": "Branch award 2024",
    "image": {
-    "src": "img/gallery/bd9d41e3-fcf8-4e23-982b-e87fdb714ce7.jpg",
+    "src": "img/gallery/bd9d41e3-fcf8-4e23-982b-e87fdb714ce7.webp",
     "w": 448,
     "h": 336
    }
@@ -576,7 +576,7 @@
   {
    "caption": "Ayudha pooja",
    "image": {
-    "src": "img/gallery/db2a4b1f-1455-4ee0-a1d0-e3da8c7cdb27.jpg",
+    "src": "img/gallery/db2a4b1f-1455-4ee0-a1d0-e3da8c7cdb27.webp",
     "w": 448,
     "h": 336
    }
@@ -584,7 +584,7 @@
   {
    "caption": "Internal Auditors Interactive Meet 2023",
    "image": {
-    "src": "img/gallery/8d86b261-f837-47d3-b0ea-ca72c572e4d9.jpg",
+    "src": "img/gallery/8d86b261-f837-47d3-b0ea-ca72c572e4d9.webp",
     "w": 448,
     "h": 336
    }
@@ -592,7 +592,7 @@
   {
    "caption": "One Day Seminar on Search, Survey & Seizure under Income Tax Act & GST",
    "image": {
-    "src": "img/gallery/8938abea-3592-4eca-9470-a23a9073e8e3.jpg",
+    "src": "img/gallery/8938abea-3592-4eca-9470-a23a9073e8e3.webp",
     "w": 448,
     "h": 336
    }
@@ -600,7 +600,7 @@
   {
    "caption": "Round Table Interactive CFO Meet",
    "image": {
-    "src": "img/gallery/4b856976-e72c-48ae-9712-bdc9df9ce017.jpg",
+    "src": "img/gallery/4b856976-e72c-48ae-9712-bdc9df9ce017.webp",
     "w": 448,
     "h": 299
    }
@@ -608,7 +608,7 @@
   {
    "caption": "New Committe 2022-23",
    "image": {
-    "src": "img/gallery/5e533632-99ef-434a-8cc0-f47110a7dea8.jpg",
+    "src": "img/gallery/5e533632-99ef-434a-8cc0-f47110a7dea8.webp",
     "w": 448,
     "h": 299
    }
@@ -616,7 +616,7 @@
   {
    "caption": "Convocation 2023",
    "image": {
-    "src": "img/gallery/dfa24649-fd64-4777-8012-0a011c01a9b7.jpg",
+    "src": "img/gallery/dfa24649-fd64-4777-8012-0a011c01a9b7.webp",
     "w": 448,
     "h": 299
    }
@@ -632,7 +632,7 @@
   {
    "caption": "18th Karnataka State Level CAs' Conference",
    "image": {
-    "src": "img/gallery/11d6ef0b-f1fa-42fa-b4cd-d3df39f8a598.jpg",
+    "src": "img/gallery/11d6ef0b-f1fa-42fa-b4cd-d3df39f8a598.webp",
     "w": 448,
     "h": 299
    }
@@ -640,7 +640,7 @@
   {
    "caption": "National Biggest Financial & Tax Literacy Drive by ICAI",
    "image": {
-    "src": "img/gallery/d5757e95-943f-423f-bd7c-b7ed375bc333.jpg",
+    "src": "img/gallery/d5757e95-943f-423f-bd7c-b7ed375bc333.webp",
     "w": 448,
     "h": 188
    }
@@ -648,7 +648,7 @@
   {
    "caption": "Ministry of Corporate Affairs Celebrates AZADI KA AMRIT MAHOTSAV ON 07.06.2022",
    "image": {
-    "src": "img/gallery/8c3e239f-a446-49b5-89e6-1e775e75bc2c.jpg",
+    "src": "img/gallery/8c3e239f-a446-49b5-89e6-1e775e75bc2c.webp",
     "w": 448,
     "h": 220
    }
@@ -656,7 +656,7 @@
   {
    "caption": "Yoga Day 2022.",
    "image": {
-    "src": "img/gallery/865be499-c1d3-4382-87cd-a3b18eb92879.jpg",
+    "src": "img/gallery/865be499-c1d3-4382-87cd-a3b18eb92879.webp",
     "w": 448,
     "h": 318
    }
@@ -664,7 +664,7 @@
   {
    "caption": "MSME Day 2022",
    "image": {
-    "src": "img/gallery/f6499cc0-f407-4800-ad0d-b37ba2a4f168.jpg",
+    "src": "img/gallery/f6499cc0-f407-4800-ad0d-b37ba2a4f168.webp",
     "w": 448,
     "h": 230
    }
@@ -672,7 +672,7 @@
   {
    "caption": "Two Day's Conference on Updates on Companies Act.",
    "image": {
-    "src": "img/gallery/67349eca-cb9e-434d-bdff-b49bebd348ef.jpg",
+    "src": "img/gallery/67349eca-cb9e-434d-bdff-b49bebd348ef.webp",
     "w": 448,
     "h": 240
    }
@@ -680,7 +680,7 @@
   {
    "caption": "3 DAY Residential Refresher Course in Madikeri",
    "image": {
-    "src": "img/gallery/0b7839fc-6a05-4a84-b303-d9dae1994a56.jpg",
+    "src": "img/gallery/0b7839fc-6a05-4a84-b303-d9dae1994a56.webp",
     "w": 448,
     "h": 264
    }
@@ -696,7 +696,7 @@
   {
    "caption": "ICAI Badminton 2022",
    "image": {
-    "src": "img/gallery/c146582d-9fc6-486c-b336-53864e1ed30a.jpg",
+    "src": "img/gallery/c146582d-9fc6-486c-b336-53864e1ed30a.webp",
     "w": 448,
     "h": 229
    }
@@ -704,7 +704,7 @@
   {
    "caption": "Dr. Murugesh Rudrappa Nirani - the Minister of Large and Medium Industries of Karnataka",
    "image": {
-    "src": "img/gallery/3e516283-5a3d-49a9-bdac-80fc13b81696.jpg",
+    "src": "img/gallery/3e516283-5a3d-49a9-bdac-80fc13b81696.webp",
     "w": 448,
     "h": 336
    }
@@ -712,7 +712,7 @@
   {
    "caption": "3 DAY Residential Refresher Course in Madikeri",
    "image": {
-    "src": "img/gallery/46981d2a-e027-476d-a27f-9497c1e7f94f.jpg",
+    "src": "img/gallery/46981d2a-e027-476d-a27f-9497c1e7f94f.webp",
     "w": 448,
     "h": 264
    }
@@ -720,7 +720,7 @@
   {
    "caption": "Shuttle Badminton Tournament CAs Jointly with Income Tax Department",
    "image": {
-    "src": "img/gallery/a8618dfd-622c-48c0-bb44-03db8acc0118.jpg",
+    "src": "img/gallery/a8618dfd-622c-48c0-bb44-03db8acc0118.webp",
     "w": 448,
     "h": 323
    }
@@ -728,7 +728,7 @@
   {
    "caption": "Meet with the Rankers",
    "image": {
-    "src": "img/gallery/4ce958e2-62e2-4125-bd35-15d10435ca28.jpg",
+    "src": "img/gallery/4ce958e2-62e2-4125-bd35-15d10435ca28.webp",
     "w": 448,
     "h": 260
    }
@@ -736,7 +736,7 @@
   {
    "caption": "One Day Seminar on Complications & Issues Related to Virtual Digital Assets-23/4",
    "image": {
-    "src": "img/gallery/fcf81209-d151-4623-aa6b-c1b08bde312a.jpg",
+    "src": "img/gallery/fcf81209-d151-4623-aa6b-c1b08bde312a.webp",
     "w": 448,
     "h": 312
    }
@@ -744,7 +744,7 @@
   {
    "caption": "One Day Seminar on Bank Branch Audit for Members",
    "image": {
-    "src": "img/gallery/1276d9b6-b25a-4e02-848c-62bd5127d00e.jpg",
+    "src": "img/gallery/1276d9b6-b25a-4e02-848c-62bd5127d00e.webp",
     "w": 448,
     "h": 232
    }
@@ -760,7 +760,7 @@
   {
    "caption": "Half Day Seminar on Companies Act, 2013",
    "image": {
-    "src": "img/gallery/7427c8a2-7865-4e0a-b1db-f4847aaa8b85.jpg",
+    "src": "img/gallery/7427c8a2-7865-4e0a-b1db-f4847aaa8b85.webp",
     "w": 448,
     "h": 249
    }
@@ -768,7 +768,7 @@
   {
    "caption": "-Half a Day Seminar on Indirect Tax proposals - Union Budget 2022",
    "image": {
-    "src": "img/gallery/b0b98b67-7cbf-4179-999c-9681a8df6aa4.jpg",
+    "src": "img/gallery/b0b98b67-7cbf-4179-999c-9681a8df6aa4.webp",
     "w": 448,
     "h": 336
    }
@@ -776,7 +776,7 @@
   {
    "caption": "Convocation Ceremony 2022",
    "image": {
-    "src": "img/gallery/df4dd70e-9243-454c-8c4f-5ef905fe0ed5.jpg",
+    "src": "img/gallery/df4dd70e-9243-454c-8c4f-5ef905fe0ed5.webp",
     "w": 448,
     "h": 299
    }
@@ -784,7 +784,7 @@
   {
    "caption": "Clause by Clause Discussion on Union Budget 2022 - DIRECT TAXES on Friday, 11th February 2022",
    "image": {
-    "src": "img/gallery/1c1ac678-4275-4386-a537-ff824a42fc21.jpg",
+    "src": "img/gallery/1c1ac678-4275-4386-a537-ff824a42fc21.webp",
     "w": 448,
     "h": 263
    }
@@ -800,7 +800,7 @@
   {
    "caption": "GST Conference - News coverage for 10 & 11th Dec",
    "image": {
-    "src": "img/gallery/a748b5f1-51a8-4dbe-859f-e9ca97992962.jpg",
+    "src": "img/gallery/a748b5f1-51a8-4dbe-859f-e9ca97992962.webp",
     "w": 310,
     "h": 448
    }
@@ -840,7 +840,7 @@
   {
    "caption": "17th karnataka state level conference on 23.1.2021",
    "image": {
-    "src": "img/gallery/4f145f7f-c303-42bd-b6a0-1d11fe7bc40c.jpg",
+    "src": "img/gallery/4f145f7f-c303-42bd-b6a0-1d11fe7bc40c.webp",
     "w": 960,
     "h": 640
    }
@@ -872,7 +872,7 @@
   {
    "caption": "Campus Placement Orientation Programme for Newly Qualified Chartered Accountants",
    "image": {
-    "src": "img/gallery/1d5ff4ed-b27e-4deb-bc6b-639ef1df3364.jpg",
+    "src": "img/gallery/1d5ff4ed-b27e-4deb-bc6b-639ef1df3364.webp",
     "w": 448,
     "h": 264
    }
@@ -880,7 +880,7 @@
   {
    "caption": "One Day Seminar on Bank Branch Audit",
    "image": {
-    "src": "img/gallery/29242f97-47b7-481b-b037-941770b27db0.jpg",
+    "src": "img/gallery/29242f97-47b7-481b-b037-941770b27db0.webp",
     "w": 448,
     "h": 204
    }
@@ -888,7 +888,7 @@
   {
    "caption": "Vaccination Drive for Senior CA Members at Vikram Hospital",
    "image": {
-    "src": "img/gallery/c9b5ce80-a17b-4e4c-8bbf-b38531d24354.jpg",
+    "src": "img/gallery/c9b5ce80-a17b-4e4c-8bbf-b38531d24354.webp",
     "w": 432,
     "h": 336
    }
@@ -936,7 +936,7 @@
   {
    "caption": "VISHARADA Three Day Workshop on Transfer Pricing - Case Studies & Practical Issues",
    "image": {
-    "src": "img/gallery/d1b7508f-97c0-4a83-9e17-6565cc7f6fdc.jpg",
+    "src": "img/gallery/d1b7508f-97c0-4a83-9e17-6565cc7f6fdc.webp",
     "w": 448,
     "h": 336
    }
@@ -944,7 +944,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on Search, Survey & Settlement Commission",
    "image": {
-    "src": "img/gallery/fbe0dc94-ed38-4042-b6ff-a41237acf0ee.jpg",
+    "src": "img/gallery/fbe0dc94-ed38-4042-b6ff-a41237acf0ee.webp",
     "w": 448,
     "h": 336
    }
@@ -952,7 +952,7 @@
   {
    "caption": "Teachers Day & Centenary Meet Celebration - 2019",
    "image": {
-    "src": "img/gallery/93d66fcc-45de-447b-b321-dd493455c1eb.jpg",
+    "src": "img/gallery/93d66fcc-45de-447b-b321-dd493455c1eb.webp",
     "w": 448,
     "h": 336
    }
@@ -960,7 +960,7 @@
   {
    "caption": "VISHARADA Half Day Workshop on New simplified GST Returns Formats under the GST Law..",
    "image": {
-    "src": "img/gallery/59ee5809-4613-4842-80b6-f0be964827f7.jpg",
+    "src": "img/gallery/59ee5809-4613-4842-80b6-f0be964827f7.webp",
     "w": 448,
     "h": 336
    }
@@ -968,7 +968,7 @@
   {
    "caption": "VISHARADA Half Day Workshop on New simplified GST Returns Formats under the GST Law",
    "image": {
-    "src": "img/gallery/9c0a3441-c22a-46de-a1b1-5a0fdaa3a595.jpg",
+    "src": "img/gallery/9c0a3441-c22a-46de-a1b1-5a0fdaa3a595.webp",
     "w": 448,
     "h": 336
    }
@@ -976,7 +976,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on ICDS and Changes in Tax Audit Reporting",
    "image": {
-    "src": "img/gallery/acdfd0a4-1934-4bdb-a411-ce9e7844c043.jpg",
+    "src": "img/gallery/acdfd0a4-1934-4bdb-a411-ce9e7844c043.webp",
     "w": 448,
     "h": 299
    }
@@ -984,7 +984,7 @@
   {
    "caption": "VIDWATH SABHA Half Day Seminar on Practical Issues in Capital Gains Loss Cases & Tips for Planning",
    "image": {
-    "src": "img/gallery/18ea8c59-1708-4ebb-a169-509e922f4d92.jpg",
+    "src": "img/gallery/18ea8c59-1708-4ebb-a169-509e922f4d92.webp",
     "w": 448,
     "h": 336
    }
@@ -992,7 +992,7 @@
   {
    "caption": "Cricket Tournament for Chartered Accountants On the occasion of 73rd Independence Day Celebration dt. 11th August 2019 BEL Ground, Vidyaranyapura Road",
    "image": {
-    "src": "img/gallery/0472be58-e280-4d88-bf84-7a59614b5c1b.jpg",
+    "src": "img/gallery/0472be58-e280-4d88-bf84-7a59614b5c1b.webp",
     "w": 448,
     "h": 299
    }
@@ -1000,7 +1000,7 @@
   {
    "caption": "73rd Independence Day Celebration & VIDWATH SABHA Half Day Seminar on CA Practice Development",
    "image": {
-    "src": "img/gallery/2598430a-aa64-49b5-b7d8-61a49d747cf6.jpg",
+    "src": "img/gallery/2598430a-aa64-49b5-b7d8-61a49d747cf6.webp",
     "w": 448,
     "h": 336
    }
@@ -1008,7 +1008,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on Labour Law",
    "image": {
-    "src": "img/gallery/f27b69de-71e7-475f-b8fc-2c195c98e802.jpg",
+    "src": "img/gallery/f27b69de-71e7-475f-b8fc-2c195c98e802.webp",
     "w": 448,
     "h": 299
    }
@@ -1016,7 +1016,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on Audit & Taxation of Charitable or Religious Trusts, NGOs, NPO's",
    "image": {
-    "src": "img/gallery/4c038b27-c8b2-41b4-a096-bcd4c179c49b.jpg",
+    "src": "img/gallery/4c038b27-c8b2-41b4-a096-bcd4c179c49b.webp",
     "w": 448,
     "h": 336
    }
@@ -1024,7 +1024,7 @@
   {
    "caption": "One Day Seminar on Union Financial Budget and Audit under GST ACT",
    "image": {
-    "src": "img/gallery/a8bb35e8-739f-48d2-bd94-3249550ae9ce.jpg",
+    "src": "img/gallery/a8bb35e8-739f-48d2-bd94-3249550ae9ce.webp",
     "w": 448,
     "h": 336
    }
@@ -1032,7 +1032,7 @@
   {
    "caption": "CHARCHA GOSHTI Clause by Clause Discussion on Union Budget 2019 - INDIRECT TAXES & DIRECT TAXES",
    "image": {
-    "src": "img/gallery/b8cc3424-547c-4eb8-9d35-12034a9466e5.jpg",
+    "src": "img/gallery/b8cc3424-547c-4eb8-9d35-12034a9466e5.webp",
     "w": 448,
     "h": 299
    }
@@ -1040,7 +1040,7 @@
   {
    "caption": "An Awareness Programme on Analysis of Union Budget 2019",
    "image": {
-    "src": "img/gallery/e28f065e-7e5d-4eb2-93f9-4741f91f7df6.jpg",
+    "src": "img/gallery/e28f065e-7e5d-4eb2-93f9-4741f91f7df6.webp",
     "w": 448,
     "h": 299
    }
@@ -1048,7 +1048,7 @@
   {
    "caption": "VISHARADA Two Days' Workshop on Co-operative Societies",
    "image": {
-    "src": "img/gallery/653c5e85-dcf2-4024-8a25-46f68eeb7f33.jpg",
+    "src": "img/gallery/653c5e85-dcf2-4024-8a25-46f68eeb7f33.webp",
     "w": 448,
     "h": 336
    }
@@ -1056,7 +1056,7 @@
   {
    "caption": "TARKA SABHA One Day Seminar on International Taxation",
    "image": {
-    "src": "img/gallery/269ef1f5-20da-48a2-9178-6e779a672943.jpg",
+    "src": "img/gallery/269ef1f5-20da-48a2-9178-6e779a672943.webp",
     "w": 448,
     "h": 336
    }
@@ -1064,7 +1064,7 @@
   {
    "caption": "TARKA SABHA One Day Seminar on Annual Returns & GST Audit",
    "image": {
-    "src": "img/gallery/4e39acd8-c52c-4b76-b33a-da3fec4fb3db.jpg",
+    "src": "img/gallery/4e39acd8-c52c-4b76-b33a-da3fec4fb3db.webp",
     "w": 448,
     "h": 336
    }
@@ -1072,7 +1072,7 @@
   {
    "caption": "INTERNATIONAL YOGA DAY",
    "image": {
-    "src": "img/gallery/a52336d6-8e14-4d16-aad1-e9a293fa151a.jpg",
+    "src": "img/gallery/a52336d6-8e14-4d16-aad1-e9a293fa151a.webp",
     "w": 448,
     "h": 336
    }
@@ -1080,7 +1080,7 @@
   {
    "caption": "Chartered Accountants' Day Celebration",
    "image": {
-    "src": "img/gallery/5a43e312-3704-4bf1-8c03-256a224459f0.jpg",
+    "src": "img/gallery/5a43e312-3704-4bf1-8c03-256a224459f0.webp",
     "w": 448,
     "h": 336
    }
@@ -1088,7 +1088,7 @@
   {
    "caption": "Samartha SLC 2019",
    "image": {
-    "src": "img/gallery/a794409b-ec22-4b99-b1fe-6836b524c715.jpg",
+    "src": "img/gallery/a794409b-ec22-4b99-b1fe-6836b524c715.webp",
     "w": 448,
     "h": 299
    }
@@ -1096,7 +1096,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on Changes in Audit Report and Companies Act.",
    "image": {
-    "src": "img/gallery/dc093b5f-851e-4d82-9089-12ac1a2ea2c2.jpg",
+    "src": "img/gallery/dc093b5f-851e-4d82-9089-12ac1a2ea2c2.webp",
     "w": 448,
     "h": 336
    }
@@ -1104,7 +1104,7 @@
   {
    "caption": "VIDWATH SABHA - One Day Seminar on Annual Returns GSTR 9 & Annual Audit 9C",
    "image": {
-    "src": "img/gallery/53269f95-ce2b-4d5b-9690-4799ad76b804.jpg",
+    "src": "img/gallery/53269f95-ce2b-4d5b-9690-4799ad76b804.webp",
     "w": 448,
     "h": 336
    }
@@ -1112,7 +1112,7 @@
   {
    "caption": "Half a day Awareness Programme on UDIN.",
    "image": {
-    "src": "img/gallery/7015e7e1-c32e-4dbc-853f-7ccc1944a9a7.jpg",
+    "src": "img/gallery/7015e7e1-c32e-4dbc-853f-7ccc1944a9a7.webp",
     "w": 448,
     "h": 336
    }
@@ -1120,7 +1120,7 @@
   {
    "caption": "5th Annual Regional Residential Course on International Taxation.",
    "image": {
-    "src": "img/gallery/9776a78c-4378-4d02-b16f-f810c96e9a59.jpg",
+    "src": "img/gallery/9776a78c-4378-4d02-b16f-f810c96e9a59.webp",
     "w": 448,
     "h": 336
    }
@@ -1128,7 +1128,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on Recent Changes in GST impacting Real Estate Industry",
    "image": {
-    "src": "img/gallery/6dfb658f-48e2-4fe3-b75a-9ce9b1ce73b3.jpg",
+    "src": "img/gallery/6dfb658f-48e2-4fe3-b75a-9ce9b1ce73b3.webp",
     "w": 448,
     "h": 299
    }
@@ -1136,7 +1136,7 @@
   {
    "caption": "VIDWATH SABHA One Day Seminar on Labour Law.",
    "image": {
-    "src": "img/gallery/23e020c3-8b5c-4f5e-94d7-5af2b9e3403d.jpg",
+    "src": "img/gallery/23e020c3-8b5c-4f5e-94d7-5af2b9e3403d.webp",
     "w": 448,
     "h": 299
    }
@@ -1144,7 +1144,7 @@
   {
    "caption": "VIDWATH SABHA - One Day Seminar on Annual Returns GSTR 9 & Annual Audit 9C",
    "image": {
-    "src": "img/gallery/dfbbb2f7-aeb0-474f-abb8-85cdb66874b5.jpg",
+    "src": "img/gallery/dfbbb2f7-aeb0-474f-abb8-85cdb66874b5.webp",
     "w": 448,
     "h": 336
    }
@@ -1152,7 +1152,7 @@
   {
    "caption": "MANTHANA - Half day Seminar on Audit Quality Issues and Indicators.",
    "image": {
-    "src": "img/gallery/d81d7c9e-6316-4b59-ad5b-ef07c68f06fc.jpg",
+    "src": "img/gallery/d81d7c9e-6316-4b59-ad5b-ef07c68f06fc.webp",
     "w": 448,
     "h": 336
    }
@@ -1160,7 +1160,7 @@
   {
    "caption": "Inaugration Additional ITT Classrooms.",
    "image": {
-    "src": "img/gallery/eb8d4c21-307a-4de9-92ab-dba0c0d67cdf.jpg",
+    "src": "img/gallery/eb8d4c21-307a-4de9-92ab-dba0c0d67cdf.webp",
     "w": 448,
     "h": 336
    }
@@ -1168,7 +1168,7 @@
   {
    "caption": "Half day Seminar on Income Tax aspects relating to Co-operative Society at TDCAA Premises",
    "image": {
-    "src": "img/gallery/b0fda44c-4a3f-4a86-af63-adba7075b57d.jpg",
+    "src": "img/gallery/b0fda44c-4a3f-4a86-af63-adba7075b57d.webp",
     "w": 412,
     "h": 336
    }
@@ -1176,7 +1176,7 @@
   {
    "caption": "One Day Seminar on Investor Awareness Programme",
    "image": {
-    "src": "img/gallery/1f8e77f7-eeae-412b-9f73-ff71acdc413f.jpg",
+    "src": "img/gallery/1f8e77f7-eeae-412b-9f73-ff71acdc413f.webp",
     "w": 448,
     "h": 336
    }
@@ -1184,7 +1184,7 @@
   {
    "caption": "One Day Seminar on Bank Branch Audit.",
    "image": {
-    "src": "img/gallery/74522343-79fa-428f-a9ec-5e2469a70564.jpg",
+    "src": "img/gallery/74522343-79fa-428f-a9ec-5e2469a70564.webp",
     "w": 448,
     "h": 299
    }
@@ -1192,7 +1192,7 @@
   {
    "caption": "Manthana - Half day Seminar on TDS & Interaction with TDS Officials",
    "image": {
-    "src": "img/gallery/b468459b-5e02-453a-b8dd-93d7e8947c8e.jpg",
+    "src": "img/gallery/b468459b-5e02-453a-b8dd-93d7e8947c8e.webp",
     "w": 448,
     "h": 336
    }
@@ -1200,7 +1200,7 @@
   {
    "caption": "Half Day Seminar on \"How to Face CA Exams\"",
    "image": {
-    "src": "img/gallery/bfac0f38-f3e8-4016-99b3-74c187e635f6.jpg",
+    "src": "img/gallery/bfac0f38-f3e8-4016-99b3-74c187e635f6.webp",
     "w": 448,
     "h": 336
    }
@@ -1208,7 +1208,7 @@
   {
    "caption": "Five Days Workshop on Bank Branch Audit",
    "image": {
-    "src": "img/gallery/2d3d042a-a3a4-4d20-a69d-6756db350d6d.jpg",
+    "src": "img/gallery/2d3d042a-a3a4-4d20-a69d-6756db350d6d.webp",
     "w": 448,
     "h": 336
    }
@@ -1216,7 +1216,7 @@
   {
    "caption": "Career Counseling Program",
    "image": {
-    "src": "img/gallery/61ac13e3-5092-440e-9eeb-7afe103d76a2.jpg",
+    "src": "img/gallery/61ac13e3-5092-440e-9eeb-7afe103d76a2.webp",
     "w": 1152,
     "h": 528
    }
@@ -1227,7 +1227,7 @@
    "paper": "Deccan Herald",
    "date": "2024-05-23",
    "image": {
-    "src": "img/media/a59fce1c-1635-4cb9-a07c-4ce86fd47f39.jpg",
+    "src": "img/media/a59fce1c-1635-4cb9-a07c-4ce86fd47f39.webp",
     "w": 420,
     "h": 926
    }
@@ -1236,7 +1236,7 @@
    "paper": "Deccan Herald",
    "date": "2024-05-23",
    "image": {
-    "src": "img/media/cf9a5959-04d3-432b-8b6c-b19f90cf7f72.jpg",
+    "src": "img/media/cf9a5959-04d3-432b-8b6c-b19f90cf7f72.webp",
     "w": 720,
     "h": 1440
    }
@@ -1245,7 +1245,7 @@
    "paper": "Deccan Herald",
    "date": "2024-05-23",
    "image": {
-    "src": "img/media/63d2455a-bd7b-49f6-9a9e-40954bc4c994.jpg",
+    "src": "img/media/63d2455a-bd7b-49f6-9a9e-40954bc4c994.webp",
     "w": 1079,
     "h": 1125
    }
@@ -1254,7 +1254,7 @@
    "paper": "Deccan Herald",
    "date": "2024-05-23",
    "image": {
-    "src": "img/media/5d9da66d-7d6d-4f5d-8af1-a332b1214cc6.jpg",
+    "src": "img/media/5d9da66d-7d6d-4f5d-8af1-a332b1214cc6.webp",
     "w": 932,
     "h": 617
    }
@@ -1263,7 +1263,7 @@
    "paper": "Deccan Herald",
    "date": "2024-05-22",
    "image": {
-    "src": "img/media/cc262571-9d1d-463a-bc39-c5c03890f343.jpg",
+    "src": "img/media/cc262571-9d1d-463a-bc39-c5c03890f343.webp",
     "w": 813,
     "h": 1600
    }
@@ -1272,7 +1272,7 @@
    "paper": "Deccan Herald",
    "date": "2024-04-22",
    "image": {
-    "src": "img/media/22b843c9-589e-4b25-98b7-477fbc7d0024.jpg",
+    "src": "img/media/22b843c9-589e-4b25-98b7-477fbc7d0024.webp",
     "w": 724,
     "h": 1024
    }
@@ -1308,7 +1308,7 @@
    "paper": "Times of India",
    "date": "2023-02-27",
    "image": {
-    "src": "img/media/efb7f29c-c0df-442c-8f44-7cc035e0ff27.jpg",
+    "src": "img/media/efb7f29c-c0df-442c-8f44-7cc035e0ff27.webp",
     "w": 408,
     "h": 336
    }
@@ -1320,7 +1320,7 @@
    "role": "Chairperson",
    "group": "bearer",
    "photo": {
-    "src": "img/kavitha-paramesh.jpg",
+    "src": "img/kavitha-paramesh.webp",
     "w": 560,
     "h": 700
    },
@@ -1331,7 +1331,7 @@
    "role": "Vice-Chairman",
    "group": "bearer",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-03_46_18-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-03_46_18-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1342,7 +1342,7 @@
    "role": "Secretary",
    "group": "bearer",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-03_48_02-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-03_48_02-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1353,7 +1353,7 @@
    "role": "Treasurer",
    "group": "bearer",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-03_50_29-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-03_50_29-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1364,7 +1364,7 @@
    "role": "Chairman, SICASA",
    "group": "sicasa",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-03_59_07-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-03_59_07-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1375,7 +1375,7 @@
    "role": "Member",
    "group": "committee",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-03_44_04-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-03_44_04-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1386,7 +1386,7 @@
    "role": "Member",
    "group": "committee",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-04_20_40-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-04_20_40-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1397,7 +1397,7 @@
    "role": "Member",
    "group": "committee",
    "photo": {
-    "src": "img/people/chatgpt-image-jun-30-2026-04_35_28-pm.jpg",
+    "src": "img/people/chatgpt-image-jun-30-2026-04_35_28-pm.webp",
     "w": 720,
     "h": 588
    },
@@ -1409,7 +1409,7 @@
    "name": "Kavya Shree M R",
    "role": "Vice Chairperson",
    "photo": {
-    "src": "img/sicasa/kavya.jpg",
+    "src": "img/sicasa/kavya.webp",
     "w": 520,
     "h": 780
    }
@@ -1418,7 +1418,7 @@
    "name": "Sumant M Desai",
    "role": "Secretary",
    "photo": {
-    "src": "img/sicasa/sumant.jpg",
+    "src": "img/sicasa/sumant.webp",
     "w": 520,
     "h": 780
    }
@@ -1427,7 +1427,7 @@
    "name": "Srivatsa R Bhat",
    "role": "Treasurer",
    "photo": {
-    "src": "img/sicasa/srivatsa.jpg",
+    "src": "img/sicasa/srivatsa.webp",
     "w": 520,
     "h": 780
    }
@@ -1436,7 +1436,7 @@
    "name": "Hemanth M S",
    "role": "Special and Innovation Head",
    "photo": {
-    "src": "img/sicasa/hemanth.jpg",
+    "src": "img/sicasa/hemanth.webp",
     "w": 520,
     "h": 736
    }
@@ -1445,7 +1445,7 @@
    "name": "Shriraksha M A",
    "role": "Seminar Co-ordinator",
    "photo": {
-    "src": "img/sicasa/shriraksha.jpg",
+    "src": "img/sicasa/shriraksha.webp",
     "w": 520,
     "h": 779
    }
@@ -1454,7 +1454,7 @@
    "name": "Nitisha Das",
    "role": "CGT Secretary",
    "photo": {
-    "src": "img/sicasa/nitisha.jpg",
+    "src": "img/sicasa/nitisha.webp",
     "w": 168,
     "h": 222
    }
@@ -1472,7 +1472,7 @@
    "name": "Gowtham V",
    "role": "Sports Co-ordinator",
    "photo": {
-    "src": "img/sicasa/gowtham.jpg",
+    "src": "img/sicasa/gowtham.webp",
     "w": 520,
     "h": 780
    }
@@ -1481,7 +1481,7 @@
    "name": "Varakala Manavi Sai",
    "role": "Seminar Co-ordinator",
    "photo": {
-    "src": "img/sicasa/varakala.jpg",
+    "src": "img/sicasa/varakala.webp",
     "w": 520,
     "h": 780
    }
@@ -1490,7 +1490,7 @@
    "name": "Bharath S",
    "role": "Executive Member",
    "photo": {
-    "src": "img/sicasa/bharath.jpg",
+    "src": "img/sicasa/bharath.webp",
     "w": 520,
     "h": 736
    }
@@ -1499,7 +1499,7 @@
    "name": "Suman S K",
    "role": "Executive Member",
    "photo": {
-    "src": "img/sicasa/suman.jpg",
+    "src": "img/sicasa/suman.webp",
     "w": 520,
     "h": 736
    }
@@ -1508,7 +1508,7 @@
    "name": "Chaya Ranganath",
    "role": "Executive Member",
    "photo": {
-    "src": "img/sicasa/chaya.jpg",
+    "src": "img/sicasa/chaya.webp",
     "w": 520,
     "h": 735
    }
@@ -1517,7 +1517,7 @@
    "name": "Chandan Srinivas",
    "role": "Executive Member",
    "photo": {
-    "src": "img/sicasa/chandan-srinivas.jpg",
+    "src": "img/sicasa/chandan-srinivas.webp",
     "w": 520,
     "h": 735
    }
@@ -1526,7 +1526,7 @@
    "name": "Harshini T Singh",
    "role": "Executive Member",
    "photo": {
-    "src": "img/sicasa/harshini.jpg",
+    "src": "img/sicasa/harshini.webp",
     "w": 520,
     "h": 735
    }
@@ -1535,7 +1535,7 @@
    "name": "Chinmaya S Alli",
    "role": "Executive Member",
    "photo": {
-    "src": "img/sicasa/chinmaya.jpg",
+    "src": "img/sicasa/chinmaya.webp",
     "w": 424,
     "h": 633
    }
@@ -1832,7 +1832,7 @@
   "name": "Kavitha Paramesh",
   "role": "Chairperson, 2026-27",
   "photo": {
-   "src": "img/people/297135df-b6f1-4dc0-bf49-5d9c88db4d77.jpg",
+   "src": "img/people/297135df-b6f1-4dc0-bf49-5d9c88db4d77.webp",
    "w": 720,
    "h": 840
   },
@@ -1844,7 +1844,7 @@
  "sicasaChairman": {
   "name": "Vinod Garg",
   "photo": {
-   "src": "img/people/dcfa55ed-7f64-4107-9e3e-34f41bac75af.jpg",
+   "src": "img/people/dcfa55ed-7f64-4107-9e3e-34f41bac75af.webp",
    "w": 720,
    "h": 800
   },

@@ -81,7 +81,7 @@
         s.inert = !on
         s.setAttribute('aria-hidden', String(!on))
       })
-      tabBtns.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)))
+      tabBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
     }
     const bar = $('.s-progress i', slider)
     const run = () => {

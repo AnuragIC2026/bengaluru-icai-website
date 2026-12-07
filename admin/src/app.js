@@ -364,15 +364,14 @@ export function createApp(cfg, db, log = console) {
     res.status(status).json({ error: message, ...err.extra })
   })
 
-  // Takes items off the site after their "last day to show". Only the live version is rebuilt, never the drafts.
-  app.locals.dayCheck = async () => {
-    const today = indiaDay()
-    if (today === lastBuildDay) return false
-    const content = shape(JSON.parse(live().content))
-    const due = SECTIONS.some((s) => s.kind === 'list' && content[s.key].some((x) => x.until && x.until < today && x.until >= lastBuildDay))
-    lastBuildDay = today
-    if (due) await goLive(content)
-    return due
+  // Rebuilds the live version when a new day starts (ended notices and past events come off) or when the portal's
+  // events changed, so Google sees the current list. Drafts are never published by this.
+  app.locals.freshen = async () => {
+    const changed = await pub.refreshEvents()
+    if (!changed && indiaDay() === lastBuildDay) return false
+    lastBuildDay = '' // a failed build is tried again next time
+    await goLive(shape(JSON.parse(live().content)))
+    return true
   }
 
   // First start: fills the drafts from data/content.json. Every start: rebuilds the live version, which picks up design changes.
@@ -386,13 +385,14 @@ export function createApp(cfg, db, log = console) {
       const add = missing.filter((s) => s.kind === 'single')
       if (add.length) loadContent(db, Object.fromEntries(add.map((s) => [s.key, shape(seed)[s.key]])), 'setup')
     }
+    await pub.refreshEvents()
     try {
       await goLive(shape(JSON.parse(live().content)))
     } catch (e) {
       log.error('The live site could not be rebuilt, the last version stays up.', e.cause || e)
       if (!(await pub.isLive())) throw e
     }
-    setInterval(() => app.locals.dayCheck().catch((e) => log.error(e.cause || e)), 5 * MIN).unref()
+    setInterval(() => app.locals.freshen().catch((e) => log.error(e.cause || e)), 10 * MIN).unref()
   }
   app.locals.setLastBuildDay = (d) => { lastBuildDay = d }
   return app

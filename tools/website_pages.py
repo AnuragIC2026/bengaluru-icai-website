@@ -102,6 +102,7 @@ def subnav(group, current):
 
 
 def hero(title, crumbs, intro, kick='', ctas=(), tone='indigo', art=''):
+    CRUMBS[:] = crumbs
     trail = '<a href="index.html">Home</a>' + ''.join(
         f'<span aria-hidden="true">/</span>' + (f'<a href="{h}">{e(t)}</a>' if h else f'<span>{e(t)}</span>') for t, h in crumbs)
     btns = ''.join(f'<a class="btn {"btn-grad" if i == 0 else "btn-glass"}" href="{e(h)}">{e(t)}</a>' for i, (t, h) in enumerate(ctas))
@@ -165,8 +166,8 @@ def about():
                 kick='Southern India Regional Council, since 1962', ctas=[('Read our story', '#story'), ('What we do', '#do')]) + f'''
 <section id="story" aria-labelledby="st-h"><div class="wrap story">
   <div class="story-photos">
-    <figure class="ph-a">{figimg({'src': 'img/branch-office-bearers.jpg', 'w': 1000, 'h': 890}, 'Office bearers of the branch outside the branch building')}<figcaption>Office bearers outside the branch building</figcaption></figure>
-    <figure class="ph-b">{figimg({'src': 'img/icai-bhawan.jpg', 'w': 760, 'h': 741}, 'ICAI Bhawan, the branch building in Vasanth Nagar')}</figure>
+    <figure class="ph-a">{figimg({'src': 'img/branch-office-bearers.webp', 'w': 1000, 'h': 890}, 'Office bearers of the branch outside the branch building')}<figcaption>Office bearers outside the branch building</figcaption></figure>
+    <figure class="ph-b">{figimg({'src': 'img/icai-bhawan.webp', 'w': 760, 'h': 741}, 'ICAI Bhawan, the branch building in Vasanth Nagar')}</figure>
   </div>
   <div><span class="rule" aria-hidden="true"></span><h2 id="st-h">Welcome to ICAI Bengaluru Branch (SIRC)</h2><ol class="timeline">{tl}</ol></div>
 </div></section>
@@ -259,7 +260,7 @@ def media():
 
 
 def gallery():
-    items = ''.join(f'<a class="gi" href="{e(g["image"]["src"])}" data-lb data-cap="{e(g["caption"])}" data-text="{e(g["caption"].lower())}">{figimg(g["image"], g["caption"])}<span>{e(g["caption"])}</span></a>' for g in D['gallery'])
+    items = ''.join(f'<a class="gi" href="{e(g["image"]["src"])}" data-lb data-cap="{e(g["caption"])}" data-text="{e(g["caption"].lower())}">{figimg(g["image"], "Photo: " + g["caption"])}<span aria-hidden="true">{e(g["caption"])}</span></a>' for g in D['gallery'])
     body = hero('Branch gallery', [('About', 'about.html'), ('Gallery', None)], 'Seminars, conferences, celebrations and milestones: the branch in pictures.',
                 kick='Photo albums', tone='violet') + f'''
 <section aria-label="Photos"><div class="wrap">
@@ -274,7 +275,7 @@ def gallery():
 def events_page(kind):
     is_m = kind == 'members'
     main = f'''<div class="sec-head flat"><div><h2>{"Seminars, study circles and CPE" if is_m else "SICASA and student programmes"}</h2><p>Open events, grouped by month. Fees, CPE hours and seats are on each event page.</p></div></div>
-<div class="ev-months" data-events-page="{kind}"></div>
+<div class="ev-months" data-events-page="{kind}">{event_months(not is_m)}</div>
 {ctas(("Open the event portal", PORTAL), ("Contact the branch", "branch-contacts.html"))}'''
     if is_m:
         body = hero('Members events', [('Members', None), ('Events', None)], 'Seminars, study circles and CPE programmes for members of the branch.',
@@ -492,7 +493,7 @@ def lib_page(fname, kind, items, title, intro, kick, label):
     grid = f'<div class="docs">{"".join(cards)}</div>' if kind == 'background' else f'<div class="books">{"".join(cards)}</div>'
     main = f'''<div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search</span><input type="search" placeholder="Search by keyword" data-search="#lib > *"></label><span class="muted count">{len(items)} items</span></div>
 <div id="lib">{grid}</div><p class="empty-msg" hidden>Nothing matches your search.</p>
-{note("Showing the latest items. Older issues are on the <a href='https://bangaloreicai.org/home/newsLetters?category=0'>branch library</a>.")}'''
+{note('Looking for an older issue? <a href="branch-contacts.html">Ask the branch office</a>.')}'''
     crumbs = [('Students', None), ('SICASA', 'sicasa.html'), (title, None)] if kind == 'sicasa' else [('Resources', None), (title, None)]
     body = hero(title, crumbs, intro, kick=kick, tone='violet') + layout(main, 'library' if kind != 'sicasa' else 'sicasa', fname)
     page(fname, f'{title} | {BRANCH}', intro, 'resources' if kind != 'sicasa' else 'students', body)

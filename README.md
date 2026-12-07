@@ -35,6 +35,8 @@ site/                     built pages, plus site.css, site.js, images and fonts
 admin/                    website admin: server, screens and tests
 tools/build_website.py    builds the pages: shared parts, home page, settings
 tools/website_pages.py    the inner pages
+tools/seo.py              search titles, descriptions and structured data
+tools/events_html.py      writes the event list into the pages
 data/content.json         starting content for the admin, and what the test copy shows
 data/events.json          fallback copy of the portal events
 deploy/                   Nginx, systemd, backup and fail2ban files for the VPS
@@ -109,11 +111,21 @@ To update the design or code: `cd /var/www/bangaloreicai && sudo git pull && cd 
 
 The Nginx site only answers GET and HEAD, serves only the published pages and uploads, blocks scanner paths like `.env`, `.git` and `.php`, and sends strict security headers. Scripts can only come from this site, and only Google Maps may load inside a frame.
 
+## Search engines
+
+- **Old addresses:** `deploy/nginx/bangaloreicai.conf` sends every page in the old menu to its new page. When the new forms are ready, update the `$moved_for_now` list in that file.
+- **One address per page:** `/about`, never `/about.html`.
+- **Titles and descriptions:** `tools/seo.py`. Every page must be listed there.
+- **Events:** the admin copies the portal's public list into the pages and rebuilds them when it changes (checked every 10 minutes).
+- **Kept out of Google:** ITT results, because they show students' names and marks, and the SICASA Chairman's message while it is empty.
+
+On launch day: add bangaloreicai.org to Google Search Console and Bing Webmaster Tools as a domain (DNS check), submit `https://bangaloreicai.org/sitemap.xml`, and watch the "Not found (404)" report for a month. Add any old address that shows up there to the Nginx list.
+
 ## Before the domain moves to the new server
 
 70 links still point to the **old** bangaloreicai.org and break once the domain points to the new VPS: 28 files, 29 newsletter pages, 8 video albums, 4 forms (grievance, tax clinic, branch membership, career counselling) and 1 old event link.
 
-- **Files and newsletters:** take the PDFs from the backup of the old site, scan them, and upload them in the admin.
+- **Files and newsletters:** take the `assets/uploads`, `images/icons` and `downloads` folders from the backup of the old site, scan them, and copy the PDFs into `/var/lib/bengaluru-icai-website/old` with the same paths. The old links and Google results then keep working. The 29 newsletter pages need their PDF links set in the admin.
 - **Video albums:** put the YouTube playlist links in the admin.
 - **Forms:** need a new home (phase 2).
 

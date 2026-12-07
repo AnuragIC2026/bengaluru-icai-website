@@ -1,6 +1,7 @@
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -36,11 +37,17 @@ const login = async (email) => {
   assert.equal((await c('POST', '/api/login', { email, password: PW })).status, 200)
   return c
 }
+// Stands in for the event portal.
+let portalEvents = null
+let portal
+const fakePortal = () => new Promise((ok) => {
+  portal = http.createServer((_q, r) => { r.statusCode = portalEvents ? 200 : 500; r.end(JSON.stringify(portalEvents)) }).listen(0, '127.0.0.1', () => ok(`http://127.0.0.1:${portal.address().port}`))
+})
 const livePage = (f) => fs.readFileSync(path.join(dir, 'current', f), 'utf8')
 const addUser = async (email, role, must = 0) => db.q('INSERT INTO users (email, name, role, password, must_change) VALUES (?, ?, ?, ?, ?)').run(email, email, role, await hashPassword(PW), must)
 
 before(async () => {
-  const cfg = loadConfig({ DATA_DIR: dir, PORT: '0', ADMIN_URL: 'http://admin.test' })
+  const cfg = loadConfig({ DATA_DIR: dir, PORT: '0', ADMIN_URL: 'http://admin.test', PORTAL_API: await fakePortal() })
   db = openDb(path.join(dir, 'site.db'))
   app = createApp(cfg, db, quiet)
   await app.locals.start()
@@ -49,7 +56,7 @@ before(async () => {
   await addUser('boss@example.com', 'admin')
   await addUser('editor@example.com', 'editor')
 })
-after(() => { server.close(); db.close(); fs.rmSync(dir, { recursive: true, force: true }) })
+after(() => { server.close(); portal.close(); db.close(); fs.rmSync(dir, { recursive: true, force: true }) })
 
 test('starting content passes its own checks', () => {
   const seed = JSON.parse(fs.readFileSync(new URL('../../data/content.json', import.meta.url)))
@@ -59,7 +66,7 @@ test('starting content passes its own checks', () => {
 
 test('first start puts the site live, same as a build from the repository', () => {
   const out = path.join(dir, 'plain')
-  execFileSync('python3', [fileURLToPath(new URL('../../tools/build_website.py', import.meta.url))], { env: { ...process.env, SITE_OUT: out } })
+  execFileSync('python3', [fileURLToPath(new URL('../../tools/build_website.py', import.meta.url))], { env: { ...process.env, SITE_OUT: out, PORTAL_API: `http://127.0.0.1:${portal.address().port}` } })
   const pages = fs.readdirSync(out).filter((f) => f.endsWith('.html'))
   assert.equal(pages.length, 39)
   for (const f of pages) assert.equal(livePage(f), fs.readFileSync(path.join(out, f), 'utf8'), f)
@@ -234,7 +241,7 @@ test('an item comes off the website after its last day, drafts stay drafts', asy
   db.q('UPDATE releases SET content = ? WHERE id = ?').run(r.content.replaceAll(day(0), day(-1)), r.id)
   await c('POST', '/api/s/notices', { title: 'Unpublished draft', link: 'contact.html' })
   app.locals.setLastBuildDay(day(-2))
-  assert.equal(await app.locals.dayCheck(), true)
+  assert.equal(await app.locals.freshen(), true)
   assert.ok(!livePage('index.html').includes('Ends tonight'))
   assert.ok(!livePage('index.html').includes('Unpublished draft'))
 })
@@ -249,4 +256,35 @@ test('a failed build leaves the live site alone', async () => {
   assert.equal(r.status, 500)
   assert.equal(fs.readlinkSync(path.join(dir, 'current')), before)
   assert.ok((await c('GET', '/api/overview')).json.changed.length > 0)
+})
+
+test('portal events are written into the pages, and odd ones are skipped', async () => {
+  const ev = (id, title, startDate, more) => ({ id, title, startDate, startTime: '17:00', endTime: '20:30', venue: 'ICAI Bhawan', categories: { member: { enabled: true } }, ...more })
+  portalEvents = [ev(1, 'Budget <script>alert(1)</script> seminar', '2099-02-03'), ev(2, 'Student meet', '2099-02-04', { categories: { student: { enabled: true } } }), ev(3, 'Long over', '2020-01-01'), ev(4, 'Odd date', 'soon'), ev(5, 'Odd time', '2099-03-01', { startTime: 'x' }), null, 7]
+  assert.equal(await app.locals.freshen(), true)
+  const p = livePage('member-events.html')
+  assert.ok(p.includes('Budget &lt;script&gt;') && p.includes('5 pm to 8:30 pm') && p.includes('/event/1"'))
+  assert.ok(!p.includes('Long over') && !p.includes('Student meet') && !p.includes('Odd'))
+  assert.ok(livePage('student-events.html').includes('Student meet'))
+  assert.equal(await app.locals.freshen(), false, 'no rebuild when nothing changed')
+  portalEvents = null
+  assert.equal(await app.locals.freshen(), false)
+  assert.ok(livePage('member-events.html').includes('/event/1"'), 'the last list stays when the portal is down')
+})
+
+test('search details: every page has its own title, description and address', () => {
+  const titles = new Set()
+  const map = livePage('sitemap.xml')
+  assert.match(map, /<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/)
+  for (const f of fs.readdirSync(path.join(dir, 'current')).filter((x) => x.endsWith('.html') && x !== '404.html')) {
+    const t = livePage(f)
+    const title = t.match(/<title>(.*?)<\/title>/)[1]
+    assert.ok(title.length < 75 && !titles.has(title), f)
+    titles.add(title)
+    const address = t.match(/rel="canonical" href="(.*?)"/)[1]
+    assert.equal(map.includes(`<loc>${address}</loc>`), !t.includes('content="noindex'), f)
+    for (const [, j] of t.matchAll(/ld\+json">(.*?)<\/script>/g)) JSON.parse(j)
+    for (const [, h] of t.matchAll(/href="([a-z0-9-]+)(?:#[^"]*)?"/g)) assert.ok(fs.existsSync(path.join(dir, 'current', `${h}.html`)), `${f} links to ${h}`)
+  }
+  assert.ok(livePage('itt-results.html').includes('content="noindex'))
 })

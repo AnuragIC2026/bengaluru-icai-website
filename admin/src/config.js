@@ -14,6 +14,8 @@ export function loadConfig(env = process.env) {
     dataDir: path.resolve(env.DATA_DIR || path.join(repo, 'admin', 'data')),
     dataKey: env.DATA_KEY || (prod ? '' : 'local-testing-only'),
     require2fa: env.REQUIRE_2FA ? env.REQUIRE_2FA === 'yes' : prod,
+    // The event list is copied into the pages at every build. An empty PORTAL_API switches that off.
+    portalApi: (env.PORTAL_API ?? env.PORTAL_URL ?? 'https://events.bangaloreicai.org').replace(/\/$/, ''),
     clamscan: env.CLAMSCAN || '',
     sessionHours: 10,
     idleMinutes: 60,
