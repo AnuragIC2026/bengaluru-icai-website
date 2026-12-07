@@ -1,0 +1,12 @@
+# Weekly pull requests for fixes in npm packages and GitHub Actions. Actions are pinned to exact commits,
+# and Dependabot keeps those pins current. Wait a few days before merging a brand new version:
+# poisoned releases are usually caught within days.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /admin
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

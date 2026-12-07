@@ -1734,7 +1734,7 @@
   },
   {
    "period": "1987 to 1988",
-   "chair": "CA. removedhetty",
+   "chair": "CA. Harish Kumar Shetty",
    "secretary": "CA. R. M. Kamath"
   },
   {
@@ -1745,7 +1745,7 @@
   {
    "period": "1985 to 1986",
    "chair": "CA. H. Naginchand Khincha",
-   "secretary": "CA. removedhetty"
+   "secretary": "CA. Harish Kumar Shetty"
   },
   {
    "period": "1984 to 1985",
@@ -2169,238 +2169,12 @@
   ]
  },
  "pResults": {
-  "show": true,
-  "title": "Batch 1061, Re-Module 2",
-  "held": "Module 2 held on 11 October 2022",
+  "show": false,
+  "title": "Batch name",
+  "held": "",
   "column": "Module 2 marks",
   "passMark": 35,
-  "rows": [
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 38
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 30
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 35
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 29
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 36
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 36
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 37
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 36
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 39
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 37
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 42
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 37
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 31
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 34
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 31
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 37
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 28
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 35
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 30
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 39
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 27
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 33
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 34
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 34
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 34
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 32
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 38
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 32
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 34
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 33
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 23
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 22
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 35
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 30
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 39
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 31
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 32
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 31
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 29
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 25
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 27
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 35
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 33
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 25
-   },
-   {
-    "reg": "removed",
-    "name": "removed",
-    "marks": 40
-   }
-  ]
+  "rows": []
  },
  "pAit": {
   "text": "The course develops practical skills to understand the intricacies of auditing ERP environments, to understand the concept of Controls-Based Audit, understand the importance of IT General Controls (ITGCs) and its impact on assessment of ERP controls, assessment of application controls and access rights. The Course provides training focused on application software relevant for the work of a professional accountant including using Auditing in ERP Environment, Enterprise Resource Planning (ERP), MS Excel as Audit Tool and advanced features of Electronic Spreadsheet, DBMS etc.",

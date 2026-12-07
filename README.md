@@ -78,20 +78,22 @@ Every push to `main` builds a copy with `.github/workflows/pages.yml` and publis
 The VPS is set up by `deploy/setup-ubuntu.sh` in the portal repository (firewall, fail2ban, automatic updates, Nginx, Node 22). Choose the admin's address first and put it in `deploy/nginx/website-admin.conf` and the env file. `webadmin.bangaloreicai.org` is a placeholder. Point its DNS at the VPS.
 
 ```bash
-# 1. Code, owned by root so the admin cannot change it
-sudo git clone https://github.com/AnuragIC2026/bengaluru-icai-website.git /var/www/bangaloreicai
-cd /var/www/bangaloreicai/admin && sudo npm ci --omit=dev
-sudo chown -R root:root /var/www/bangaloreicai && sudo chmod -R a+rX,go-w /var/www/bangaloreicai
-
-# 2. The admin's own user, data folder and settings
+# 1. Two users: one downloads the code, the other runs the admin and can only read it
+sudo useradd --system --create-home --home-dir /var/lib/icaisitebuild --shell /bin/bash icaisitebuild
 sudo useradd --system --home /var/lib/bengaluru-icai-website --shell /usr/sbin/nologin icaisite
+sudo install -d -o icaisitebuild -g icaisitebuild -m 755 /var/www/bangaloreicai
 sudo install -d -o icaisite -g icaisite -m 755 /var/lib/bengaluru-icai-website
+
+# 2. Code and settings
+sudo -u icaisitebuild -H git clone https://github.com/AnuragIC2026/bengaluru-icai-website.git /var/www/bangaloreicai
+cd /var/www/bangaloreicai/admin
 sudo install -m 600 ../deploy/website-admin.env.example /etc/bengaluru-icai-website.env
 sudo nano /etc/bengaluru-icai-website.env      # set DATA_KEY and ADMIN_URL
 
-# 3. Start it. This also builds the public site for the first time
+# 3. Packages, then start. This also builds the public site for the first time
 sudo cp ../deploy/systemd/icai-website-admin.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now icai-website-admin
+sudo systemctl daemon-reload && sudo systemctl enable icai-website-admin
+sudo bash ../deploy/update-website.sh
 
 # 4. First login (prints a temporary password)
 sudo systemd-run --pipe --wait -q -p User=icaisite -p EnvironmentFile=/etc/bengaluru-icai-website.env -p WorkingDirectory=/var/www/bangaloreicai/admin \
@@ -107,7 +109,11 @@ sudo nginx -t && sudo systemctl reload nginx
 
 Then set up the nightly backup (`deploy/backup-website.sh`) and the login ban (`deploy/fail2ban/icai-website-admin.conf`). Each file says how.
 
-To update the design or code: `cd /var/www/bangaloreicai && sudo git pull && cd admin && sudo npm ci --omit=dev && sudo systemctl restart icai-website-admin`. The restart rebuilds the live pages from the content already published.
+Never run `npm` or `git pull` as root here. To update the design or code, run `sudo bash /var/www/bangaloreicai/deploy/update-website.sh`. It lists what changed on GitHub and asks before installing. The restart rebuilds the live pages from the content already published.
+
+If the repository is private, give `icaisitebuild` a read only deploy key: make one with `sudo -u icaisitebuild -H ssh-keygen -t ed25519`, add the `.pub` file under Settings, Deploy keys (leave "Allow write access" off), and clone with the `git@github.com:` address.
+
+On day one, check that nginx has the November 2026 fix: `dpkg -s nginx | grep Version` must show 1.24.0-2ubuntu7.20 or newer. Reboot when `/var/run/reboot-required` exists, or kernel fixes do not take effect.
 
 The Nginx site only answers GET and HEAD, serves only the published pages and uploads, blocks scanner paths like `.env`, `.git` and `.php`, and sends strict security headers. Scripts can only come from this site, and only Google Maps may load inside a frame.
 
