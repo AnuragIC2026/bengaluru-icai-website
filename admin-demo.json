@@ -1,0 +1,2398 @@
+{
+ "home": {
+  "term": "2026-27",
+  "members": "20,000",
+  "students": "40,000",
+  "chairQuote": "Work is accomplished through effort, not by wishing alone.",
+  "teamVideo": "https://www.youtube.com/watch?v=8fpXksWP5gw",
+  "welcome": "The Bengaluru Branch of the Institute of Chartered Accountants of India was set up on 1 April 1962. From an initial membership of 110, it has grown into the largest branch of ICAI, with over 20,000 members and more than 40,000 Chartered Accountancy students.\n\nThe branch works under the Southern India Regional Council (SIRC), Chennai, and runs conferences, seminars, workshops and study circle meetings all year round."
+ },
+ "notices": [
+  {
+   "title": "Investiture ceremony of the 2026-27 office bearers",
+   "text": "Watch the ceremony on the branch YouTube channel",
+   "link": "https://www.youtube.com/watch?v=8fpXksWP5gw",
+   "isNew": true
+  },
+  {
+   "title": "Career counsellors wanted",
+   "text": "Promote the CA course in schools and colleges. Rs 3,000 per session, plus conveyance for outstation sessions",
+   "link": "mailto:blrcareercounseling@gmail.com",
+   "isNew": true
+  },
+  {
+   "title": "CABF benefits for members",
+   "text": "What the Chartered Accountants Benevolent Fund offers",
+   "link": "https://drive.google.com/file/d/1jGiaZcdqSg_3xN2Ja7RLI0paQnqDtjs7/view?usp=sharing",
+   "isNew": true
+  },
+  {
+   "title": "Write for the branch newsletter",
+   "text": "Send original articles on industries such as banking, IT and healthcare",
+   "link": "mailto:blrprogrammes@icai.org",
+   "isNew": false
+  },
+  {
+   "title": "Certificate courses: register your interest",
+   "text": "Tell us which courses you would like the branch to run",
+   "link": "https://docs.google.com/forms/d/e/1FAIpQLSfDfdOUY5twVwtuw6By__wwOaw-p04emt8w12ooTSfpwCjTMg/viewform",
+   "isNew": false
+  },
+  {
+   "title": "Student scholarship application form",
+   "text": "Download the form and apply",
+   "link": "https://drive.google.com/file/d/1kmAKT5NsVRseviVF3BhYnzDDTZZiXkv8/view?usp=sharing",
+   "isNew": false
+  },
+  {
+   "title": "Faculty for Orientation and MCS courses",
+   "text": "The branch is recruiting faculty",
+   "link": "https://drive.google.com/file/d/1aWW_aWWtNo8oZu-r5AcBathqLOWhphPp/view?usp=sharing",
+   "isNew": false
+  }
+ ],
+ "banners": [
+  {
+   "tab": "WOFA 2026",
+   "kick": "World Forum of Accountants",
+   "title": "WOFA 2026 in Visakhapatnam",
+   "text": "16 to 18 December 2026 at the ICAI Convention Arena, Rushikonda, Visakhapatnam. Passes are on ICAI's WOFA website.",
+   "button": "Get your pass",
+   "link": "https://wofa.icai.org/register/pass",
+   "image": {
+    "src": "img/wofa-2026-banner.webp",
+    "w": 1400,
+    "h": 594
+   },
+   "alt": "WOFA 2026 banner: World Forum of Accountants, 16 to 18 December 2026, ICAI Convention Arena, Visakhapatnam",
+   "until": "2026-12-18"
+  }
+ ],
+ "newsletters": [
+  {
+   "title": "November 2026",
+   "cover": {
+    "src": "img/covers/d57f931e-f418-42f6-abfb-e423c38c70cd.webp",
+    "w": 560,
+    "h": 741
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/fd8e3e04-1f9d-479b-a9b2-ce51678a5143.pdf"
+  },
+  {
+   "title": "October 2026",
+   "cover": {
+    "src": "img/covers/1c4d9b4a-6442-4368-ba9c-f96be6828557.webp",
+    "w": 560,
+    "h": 741
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12087"
+  },
+  {
+   "title": "September 2026",
+   "cover": {
+    "src": "img/covers/ac63af5b-05e2-4c1b-b577-5d540eb1f09a.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12086"
+  },
+  {
+   "title": "August 2026",
+   "cover": {
+    "src": "img/covers/d048c5fb-4cf7-40f1-9a94-41d667bb6d1e.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12085"
+  },
+  {
+   "title": "July 2026",
+   "cover": {
+    "src": "img/covers/2015676a-0621-4d68-8ed5-2c56421e0671.webp",
+    "w": 560,
+    "h": 750
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12083"
+  },
+  {
+   "title": "June 2026",
+   "cover": {
+    "src": "img/covers/3ff63b2e-23da-43d2-8b74-5e5bd26745fc.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12082"
+  },
+  {
+   "title": "May 2026",
+   "cover": {
+    "src": "img/covers/f4f01121-4786-4135-92fe-5eed028bf5e6.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12080"
+  },
+  {
+   "title": "April 2026",
+   "cover": {
+    "src": "img/covers/030e5950-265f-4ffc-8532-af8919cb54ff.jpg",
+    "w": 560,
+    "h": 754
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12077"
+  },
+  {
+   "title": "March 2026",
+   "cover": {
+    "src": "img/covers/d0cdbe3b-20ec-4b63-b67a-04c0832fc654.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12076"
+  },
+  {
+   "title": "February 2026",
+   "cover": {
+    "src": "img/covers/06c21f1c-3ae9-4b40-8eb4-fadab5e95f15.webp",
+    "w": 506,
+    "h": 674
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12075"
+  }
+ ],
+ "sicasaNewsletters": [
+  {
+   "title": "May 2026",
+   "cover": {
+    "src": "img/covers/5c6e4d7e-2c22-419f-9a6a-8037bf39b096.webp",
+    "w": 560,
+    "h": 725
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/200b10f9-e871-43b0-996f-a2f009e2c807.pdf"
+  },
+  {
+   "title": "April 2026",
+   "cover": {
+    "src": "img/covers/babd34e0-f9b8-4d63-889e-f477061ceb44.webp",
+    "w": 560,
+    "h": 792
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12078"
+  },
+  {
+   "title": "September 2025",
+   "cover": {
+    "src": "img/covers/d5825663-bfe3-4039-9f82-5601870f4d64.webp",
+    "w": 560,
+    "h": 792
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12071"
+  },
+  {
+   "title": "August 2025",
+   "cover": {
+    "src": "img/covers/6292e91c-9000-4951-8ab1-f7a5630b7a6b.webp",
+    "w": 560,
+    "h": 794
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12070"
+  },
+  {
+   "title": "July 2025",
+   "cover": {
+    "src": "img/covers/819b953c-2b49-4cd0-9067-a106b36a4644.webp",
+    "w": 560,
+    "h": 794
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12069"
+  },
+  {
+   "title": "June 2025",
+   "cover": {
+    "src": "img/covers/6e3332ae-273e-4ba0-ba13-c69a02c06b24.webp",
+    "w": 560,
+    "h": 794
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12068"
+  },
+  {
+   "title": "May 2025",
+   "cover": {
+    "src": "img/covers/21430536-df7e-40c4-9cda-3c5ce9a3a6e9.webp",
+    "w": 560,
+    "h": 794
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12067"
+  },
+  {
+   "title": "April 2025",
+   "cover": {
+    "src": "img/covers/54e1702b-814c-439f-943f-e7a9742a7d1c.webp",
+    "w": 560,
+    "h": 792
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12066"
+  },
+  {
+   "title": "March 2025",
+   "cover": {
+    "src": "img/covers/9d4ad0b5-dc61-4ad2-a90b-cacc8c337e7e.webp",
+    "w": 560,
+    "h": 792
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12065"
+  },
+  {
+   "title": "February 2025",
+   "cover": {
+    "src": "img/covers/f2c4fa24-e120-4d3b-a105-d4fd9a642b06.webp",
+    "w": 560,
+    "h": 792
+   },
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12060"
+  }
+ ],
+ "background": [
+  {
+   "title": "Analysis of Union Budget 2025",
+   "date": "2025-02-03",
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/343299ed-0f02-4aa1-ab86-3be0b5093ca9.pptx"
+  },
+  {
+   "title": "One Day Seminar on FEMA",
+   "date": "2024-11-23",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=11039"
+  },
+  {
+   "title": "Seminar on important aspects on Transfer Pricing",
+   "date": "2024-10-19",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=11036"
+  },
+  {
+   "title": "SA 600 vs ISA 600",
+   "date": "2024-10-09",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=11037"
+  },
+  {
+   "title": "AI in Accountancy and Finance Forum",
+   "date": "2024-08-22",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=10034"
+  },
+  {
+   "title": "Analysis of Union Budget 24-25",
+   "date": "",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=10030"
+  },
+  {
+   "title": "Real Estate 80:20",
+   "date": "2024-07-17",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=10029"
+  },
+  {
+   "title": "ICDS",
+   "date": "2024-07-03",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=10028"
+  },
+  {
+   "title": "SA 220 - Quality Control in an audit of Financial Statements-Final",
+   "date": "2024-06-12",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=10025"
+  },
+  {
+   "title": "Ind AS",
+   "date": "2024-06-05",
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=10026"
+  }
+ ],
+ "annual": [
+  {
+   "title": "2026",
+   "cover": {
+    "src": "img/covers/8ba7a964-727a-46b0-9816-d69612935af3.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/ddc72f75-9e56-41bd-a416-1dee058ed3ad.pdf"
+  },
+  {
+   "title": "2024",
+   "cover": {
+    "src": "img/covers/02df6973-1ca8-47b9-a38f-5f56ecfd778f.webp",
+    "w": 560,
+    "h": 749
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/f9c6c72d-26ef-4273-b15f-c30b75670fbd.pdf"
+  },
+  {
+   "title": "2023",
+   "cover": {
+    "src": "img/covers/c63e8888-63da-4fcf-8a8a-8a0fa933c117.webp",
+    "w": 560,
+    "h": 743
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/108723f6-ecff-4741-8aa1-7ff8314af5e7.pdf"
+  },
+  {
+   "title": "2022",
+   "cover": {
+    "src": "img/covers/56213d7e-ef86-4d6e-a9b9-33712529825c.webp",
+    "w": 560,
+    "h": 724
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/7eb07b9a-efb1-4312-adc2-5ab3ae93d6be.pdf"
+  },
+  {
+   "title": "2021",
+   "cover": {
+    "src": "img/covers/99b1680d-e574-4198-a69a-1b7ada4ce4b1.webp",
+    "w": 450,
+    "h": 579
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/ca9b3824-719d-40b1-a09d-435c393067dd.pdf"
+  }
+ ],
+ "activity": [
+  {
+   "title": "2009",
+   "cover": null,
+   "link": "",
+   "hidden": true
+  },
+  {
+   "title": "2016",
+   "cover": {
+    "src": "img/covers/activity-report-2016.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/images/icons/Activity%20Report/Activity%20Report%202016.pdf"
+  },
+  {
+   "title": "2015",
+   "cover": {
+    "src": "img/covers/activity-report-2015_c.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/images/icons/Activity%20Report/Activity%20Report%202015.pdf"
+  },
+  {
+   "title": "2014",
+   "cover": {
+    "src": "img/covers/activity-report-2014.webp",
+    "w": 560,
+    "h": 748
+   },
+   "link": "https://bangaloreicai.org/images/icons/Activity%20Report/Activity%20Report%202014.pdf"
+  },
+  {
+   "title": "2013",
+   "cover": {
+    "src": "img/covers/activity-report-2013.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/images/icons/Activity%20Report/Activity%20Report%202013.pdf"
+  },
+  {
+   "title": "2012",
+   "cover": {
+    "src": "img/covers/activity-report-2012.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/images/icons/Activity%20Report/Activity%20Report%202012.pdf"
+  },
+  {
+   "title": "2011",
+   "cover": {
+    "src": "img/covers/activity-report-2011.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/images/icons/Activity%20Report/Activity%20Report%202011.pdf"
+  },
+  {
+   "title": "2010",
+   "cover": null,
+   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=168"
+  }
+ ],
+ "albums": [
+  {
+   "title": "Workshops & Seminars",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=8",
+   "count": 667,
+   "image": {
+    "src": "img/tube/fd580e91-7d45-4fbb-a4bc-74c8d15cd2d4.webp",
+    "w": 277,
+    "h": 182
+   }
+  },
+  {
+   "title": "Study Circle Meet",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=9",
+   "count": 182,
+   "image": {
+    "src": "img/tube/d2ab4418-1090-41a9-a1a6-9b9c72c45f29.webp",
+    "w": 180,
+    "h": 180
+   }
+  },
+  {
+   "title": "SICASA",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=10",
+   "count": 133,
+   "image": {
+    "src": "img/tube/b3eca551-0eff-4c16-8391-6424bc97d3db.webp",
+    "w": 225,
+    "h": 225
+   }
+  },
+  {
+   "title": "Seminars",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=11",
+   "count": 239,
+   "image": {
+    "src": "img/tube/2c0ab6e6-fe09-4097-89d9-efef57c4bfe8.webp",
+    "w": 640,
+    "h": 499
+   }
+  },
+  {
+   "title": "Old Workshop Videos",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=12",
+   "count": 495,
+   "image": {
+    "src": "img/tube/a32d6f28-d460-40ab-802e-7504a4daaff1.webp",
+    "w": 481,
+    "h": 480
+   }
+  },
+  {
+   "title": "GST",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=15",
+   "count": 16,
+   "image": {
+    "src": "img/tube/6d1666ca-df99-4f9a-84a2-9294b76f71f1.webp",
+    "w": 560,
+    "h": 315
+   }
+  },
+  {
+   "title": "International Taxation",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=16",
+   "count": 21,
+   "image": {
+    "src": "img/tube/1f7ef347-7947-412f-bec0-6ac8e959bf07.webp",
+    "w": 614,
+    "h": 346
+   }
+  },
+  {
+   "title": "Direct Tax",
+   "link": "https://bangaloreicai.org/home/icaiTube?albumId=17",
+   "count": 7,
+   "image": {
+    "src": "img/tube/50cd2ca8-5a5f-4036-8bd1-4530b4763991.webp",
+    "w": 600,
+    "h": 379
+   }
+  }
+ ],
+ "gallery": [
+  {
+   "caption": "Ms. Nirmala Sitharaman, Minister of Finance and Minister of Corporate Affairs. Visit at Bengaluru Branch (SIRC)",
+   "image": {
+    "src": "img/gallery/98061d4e-861a-4772-afd8-72fa22d7e7f3.webp",
+    "w": 448,
+    "h": 298
+   }
+  },
+  {
+   "caption": "Ms. Nirmala Sitharaman, Minister of Finance and Minister of Corporate Affairs. Visit at Bengaluru Branch (SIRC)",
+   "image": {
+    "src": "img/gallery/763e331f-45a3-414d-af2d-f5a158b77f1f.webp",
+    "w": 448,
+    "h": 298
+   }
+  },
+  {
+   "caption": "ICAI President, CA. Ranjeet Kumar Agarwal, Press conference on Startup Sphere Meet in Bengaluru Branch",
+   "image": {
+    "src": "img/gallery/8d0681c3-d530-4f77-9f5e-c27575d439a2.webp",
+    "w": 448,
+    "h": 298
+   }
+  },
+  {
+   "caption": "CFO Meet Panel Discussion on Financial Metric for new age companies - Beyond revenue and profits",
+   "image": {
+    "src": "img/gallery/bb2ac194-ef93-4ed6-b783-740d55658a56.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "One Day Seminar on Complexities and Challenges (Real Estate) Under the Insolvency and Bankruptcy Code, 2016",
+   "image": {
+    "src": "img/gallery/2f2b454e-a3d4-42fb-a1b1-4812a1359518.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Bank Branch Audit",
+   "image": {
+    "src": "img/gallery/8a7e483f-368a-47a3-b9bc-4c400de451db.webp",
+    "w": 448,
+    "h": 298
+   }
+  },
+  {
+   "caption": "Women CAs Conference 2024",
+   "image": {
+    "src": "img/gallery/fc92eb0f-53c1-48d9-addb-fa97ce9d5a69.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "New Managing Committee 2024-25",
+   "image": {
+    "src": "img/gallery/a762d22f-35ca-45d8-9742-6d4cb1891f2c.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Branch award 2024",
+   "image": {
+    "src": "img/gallery/bd9d41e3-fcf8-4e23-982b-e87fdb714ce7.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Ayudha pooja",
+   "image": {
+    "src": "img/gallery/db2a4b1f-1455-4ee0-a1d0-e3da8c7cdb27.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Internal Auditors Interactive Meet 2023",
+   "image": {
+    "src": "img/gallery/8d86b261-f837-47d3-b0ea-ca72c572e4d9.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "One Day Seminar on Search, Survey & Seizure under Income Tax Act & GST",
+   "image": {
+    "src": "img/gallery/8938abea-3592-4eca-9470-a23a9073e8e3.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Round Table Interactive CFO Meet",
+   "image": {
+    "src": "img/gallery/4b856976-e72c-48ae-9712-bdc9df9ce017.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "New Committe 2022-23",
+   "image": {
+    "src": "img/gallery/5e533632-99ef-434a-8cc0-f47110a7dea8.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Convocation 2023",
+   "image": {
+    "src": "img/gallery/dfa24649-fd64-4777-8012-0a011c01a9b7.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Convocation 2022",
+   "image": {
+    "src": "img/gallery/71a711d8-a36d-455e-893e-930d84d4e582.jpg",
+    "w": 336,
+    "h": 336
+   }
+  },
+  {
+   "caption": "18th Karnataka State Level CAs' Conference",
+   "image": {
+    "src": "img/gallery/11d6ef0b-f1fa-42fa-b4cd-d3df39f8a598.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "National Biggest Financial & Tax Literacy Drive by ICAI",
+   "image": {
+    "src": "img/gallery/d5757e95-943f-423f-bd7c-b7ed375bc333.webp",
+    "w": 448,
+    "h": 188
+   }
+  },
+  {
+   "caption": "Ministry of Corporate Affairs Celebrates AZADI KA AMRIT MAHOTSAV ON 07.06.2022",
+   "image": {
+    "src": "img/gallery/8c3e239f-a446-49b5-89e6-1e775e75bc2c.webp",
+    "w": 448,
+    "h": 220
+   }
+  },
+  {
+   "caption": "Yoga Day 2022.",
+   "image": {
+    "src": "img/gallery/865be499-c1d3-4382-87cd-a3b18eb92879.webp",
+    "w": 448,
+    "h": 318
+   }
+  },
+  {
+   "caption": "MSME Day 2022",
+   "image": {
+    "src": "img/gallery/f6499cc0-f407-4800-ad0d-b37ba2a4f168.webp",
+    "w": 448,
+    "h": 230
+   }
+  },
+  {
+   "caption": "Two Day's Conference on Updates on Companies Act.",
+   "image": {
+    "src": "img/gallery/67349eca-cb9e-434d-bdff-b49bebd348ef.webp",
+    "w": 448,
+    "h": 240
+   }
+  },
+  {
+   "caption": "3 DAY Residential Refresher Course in Madikeri",
+   "image": {
+    "src": "img/gallery/0b7839fc-6a05-4a84-b303-d9dae1994a56.webp",
+    "w": 448,
+    "h": 264
+   }
+  },
+  {
+   "caption": "CA Day 2022",
+   "image": {
+    "src": "img/gallery/5c771a4d-3f61-494b-ac63-d71f413e7c9b.jpg",
+    "w": 448,
+    "h": 255
+   }
+  },
+  {
+   "caption": "ICAI Badminton 2022",
+   "image": {
+    "src": "img/gallery/c146582d-9fc6-486c-b336-53864e1ed30a.webp",
+    "w": 448,
+    "h": 229
+   }
+  },
+  {
+   "caption": "Dr. Murugesh Rudrappa Nirani - the Minister of Large and Medium Industries of Karnataka",
+   "image": {
+    "src": "img/gallery/3e516283-5a3d-49a9-bdac-80fc13b81696.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "3 DAY Residential Refresher Course in Madikeri",
+   "image": {
+    "src": "img/gallery/46981d2a-e027-476d-a27f-9497c1e7f94f.webp",
+    "w": 448,
+    "h": 264
+   }
+  },
+  {
+   "caption": "Shuttle Badminton Tournament CAs Jointly with Income Tax Department",
+   "image": {
+    "src": "img/gallery/a8618dfd-622c-48c0-bb44-03db8acc0118.webp",
+    "w": 448,
+    "h": 323
+   }
+  },
+  {
+   "caption": "Meet with the Rankers",
+   "image": {
+    "src": "img/gallery/4ce958e2-62e2-4125-bd35-15d10435ca28.webp",
+    "w": 448,
+    "h": 260
+   }
+  },
+  {
+   "caption": "One Day Seminar on Complications & Issues Related to Virtual Digital Assets-23/4",
+   "image": {
+    "src": "img/gallery/fcf81209-d151-4623-aa6b-c1b08bde312a.webp",
+    "w": 448,
+    "h": 312
+   }
+  },
+  {
+   "caption": "One Day Seminar on Bank Branch Audit for Members",
+   "image": {
+    "src": "img/gallery/1276d9b6-b25a-4e02-848c-62bd5127d00e.webp",
+    "w": 448,
+    "h": 232
+   }
+  },
+  {
+   "caption": "Orientation Programme for CA. Foundation Coaching Classes for May 2022 Exams",
+   "image": {
+    "src": "img/gallery/3fdf50c0-86f8-470a-b2de-4311bfff48c2.jpg",
+    "w": 448,
+    "h": 198
+   }
+  },
+  {
+   "caption": "Half Day Seminar on Companies Act, 2013",
+   "image": {
+    "src": "img/gallery/7427c8a2-7865-4e0a-b1db-f4847aaa8b85.webp",
+    "w": 448,
+    "h": 249
+   }
+  },
+  {
+   "caption": "-Half a Day Seminar on Indirect Tax proposals - Union Budget 2022",
+   "image": {
+    "src": "img/gallery/b0b98b67-7cbf-4179-999c-9681a8df6aa4.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Convocation Ceremony 2022",
+   "image": {
+    "src": "img/gallery/df4dd70e-9243-454c-8c4f-5ef905fe0ed5.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Clause by Clause Discussion on Union Budget 2022 - DIRECT TAXES on Friday, 11th February 2022",
+   "image": {
+    "src": "img/gallery/1c1ac678-4275-4386-a537-ff824a42fc21.webp",
+    "w": 448,
+    "h": 263
+   }
+  },
+  {
+   "caption": "One Day Seminar on Bank Branch Audit",
+   "image": {
+    "src": "img/gallery/70fecbae-1946-4c79-8370-62176bc3eb89.jpg",
+    "w": 448,
+    "h": 202
+   }
+  },
+  {
+   "caption": "GST Conference - News coverage for 10 & 11th Dec",
+   "image": {
+    "src": "img/gallery/a748b5f1-51a8-4dbe-859f-e9ca97992962.webp",
+    "w": 310,
+    "h": 448
+   }
+  },
+  {
+   "caption": "MSME",
+   "image": {
+    "src": "img/gallery/8dd7c15e-dc82-4b11-89c8-fbeed2bf8c98.jpg",
+    "w": 317,
+    "h": 448
+   }
+  },
+  {
+   "caption": "Badminton tournament for CA on 6.2.2021",
+   "image": {
+    "src": "img/gallery/c7057a9a-da17-4bdf-b4c6-1ba869b6b80d.jpg",
+    "w": 960,
+    "h": 640
+   }
+  },
+  {
+   "caption": "Cricket tournament for CA on 9.1.2021",
+   "image": {
+    "src": "img/gallery/6f580b7d-617c-48b8-beff-5278d93dd7c8.jpg",
+    "w": 960,
+    "h": 676
+   }
+  },
+  {
+   "caption": "CA Students Conference on 25 & 26 Jan 2021",
+   "image": {
+    "src": "img/gallery/2859a201-1b1f-4e03-81a2-1b1bb940e28a.jpg",
+    "w": 677,
+    "h": 960
+   }
+  },
+  {
+   "caption": "17th karnataka state level conference on 23.1.2021",
+   "image": {
+    "src": "img/gallery/4f145f7f-c303-42bd-b6a0-1d11fe7bc40c.webp",
+    "w": 960,
+    "h": 640
+   }
+  },
+  {
+   "caption": "72 nd Republic Day 2021",
+   "image": {
+    "src": "img/gallery/69b0e3a4-c62e-42b2-a4fb-7591776ba547.jpg",
+    "w": 960,
+    "h": 640
+   }
+  },
+  {
+   "caption": "CA Women's conference on 23rd 24th Dec 2020",
+   "image": {
+    "src": "img/gallery/9148d574-fa23-4303-bede-9404d1cbb25a.jpg",
+    "w": 230,
+    "h": 448
+   }
+  },
+  {
+   "caption": "Kalaakruthi 2020 on 20.11.2020",
+   "image": {
+    "src": "img/gallery/09eff1b2-6f4f-4b56-80b4-d352a3462359.jpg",
+    "w": 317,
+    "h": 448
+   }
+  },
+  {
+   "caption": "Campus Placement Orientation Programme for Newly Qualified Chartered Accountants",
+   "image": {
+    "src": "img/gallery/1d5ff4ed-b27e-4deb-bc6b-639ef1df3364.webp",
+    "w": 448,
+    "h": 264
+   }
+  },
+  {
+   "caption": "One Day Seminar on Bank Branch Audit",
+   "image": {
+    "src": "img/gallery/29242f97-47b7-481b-b037-941770b27db0.webp",
+    "w": 448,
+    "h": 204
+   }
+  },
+  {
+   "caption": "Vaccination Drive for Senior CA Members at Vikram Hospital",
+   "image": {
+    "src": "img/gallery/c9b5ce80-a17b-4e4c-8bbf-b38531d24354.webp",
+    "w": 432,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Clause by Clause Discussion Union Budget 2020",
+   "image": {
+    "src": "img/gallery/2bda87d2-2c1f-43a4-a37e-383d4cddb48b.jpg",
+    "w": 960,
+    "h": 640
+   }
+  },
+  {
+   "caption": "Best Branch Award 2020",
+   "image": {
+    "src": "img/gallery/4c052ecd-3fbc-465c-995b-95e602606e63.jpg",
+    "w": 515,
+    "h": 525
+   }
+  },
+  {
+   "caption": "15.1.2021 - Inaugaration of ITT New Lab and Members Launge",
+   "image": {
+    "src": "img/gallery/9ffe17d5-20bf-440a-ab25-af46dc161a4c.jpg",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Inaugaration of ITTLab and Members Launge",
+   "image": {
+    "src": "img/gallery/d2e7090a-66c4-4c9c-aa12-0e09970d2158.jpg",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "74th Indepedence Day 2020",
+   "image": {
+    "src": "img/gallery/78aea00d-596c-4249-bb32-2b3e0a0e0766.jpg",
+    "w": 299,
+    "h": 448
+   }
+  },
+  {
+   "caption": "VISHARADA Three Day Workshop on Transfer Pricing - Case Studies & Practical Issues",
+   "image": {
+    "src": "img/gallery/d1b7508f-97c0-4a83-9e17-6565cc7f6fdc.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on Search, Survey & Settlement Commission",
+   "image": {
+    "src": "img/gallery/fbe0dc94-ed38-4042-b6ff-a41237acf0ee.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Teachers Day & Centenary Meet Celebration - 2019",
+   "image": {
+    "src": "img/gallery/93d66fcc-45de-447b-b321-dd493455c1eb.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VISHARADA Half Day Workshop on New simplified GST Returns Formats under the GST Law..",
+   "image": {
+    "src": "img/gallery/59ee5809-4613-4842-80b6-f0be964827f7.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VISHARADA Half Day Workshop on New simplified GST Returns Formats under the GST Law",
+   "image": {
+    "src": "img/gallery/9c0a3441-c22a-46de-a1b1-5a0fdaa3a595.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on ICDS and Changes in Tax Audit Reporting",
+   "image": {
+    "src": "img/gallery/acdfd0a4-1934-4bdb-a411-ce9e7844c043.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA Half Day Seminar on Practical Issues in Capital Gains Loss Cases & Tips for Planning",
+   "image": {
+    "src": "img/gallery/18ea8c59-1708-4ebb-a169-509e922f4d92.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Cricket Tournament for Chartered Accountants On the occasion of 73rd Independence Day Celebration dt. 11th August 2019 BEL Ground, Vidyaranyapura Road",
+   "image": {
+    "src": "img/gallery/0472be58-e280-4d88-bf84-7a59614b5c1b.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "73rd Independence Day Celebration & VIDWATH SABHA Half Day Seminar on CA Practice Development",
+   "image": {
+    "src": "img/gallery/2598430a-aa64-49b5-b7d8-61a49d747cf6.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on Labour Law",
+   "image": {
+    "src": "img/gallery/f27b69de-71e7-475f-b8fc-2c195c98e802.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on Audit & Taxation of Charitable or Religious Trusts, NGOs, NPO's",
+   "image": {
+    "src": "img/gallery/4c038b27-c8b2-41b4-a096-bcd4c179c49b.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "One Day Seminar on Union Financial Budget and Audit under GST ACT",
+   "image": {
+    "src": "img/gallery/a8bb35e8-739f-48d2-bd94-3249550ae9ce.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "CHARCHA GOSHTI Clause by Clause Discussion on Union Budget 2019 - INDIRECT TAXES & DIRECT TAXES",
+   "image": {
+    "src": "img/gallery/b8cc3424-547c-4eb8-9d35-12034a9466e5.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "An Awareness Programme on Analysis of Union Budget 2019",
+   "image": {
+    "src": "img/gallery/e28f065e-7e5d-4eb2-93f9-4741f91f7df6.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "VISHARADA Two Days' Workshop on Co-operative Societies",
+   "image": {
+    "src": "img/gallery/653c5e85-dcf2-4024-8a25-46f68eeb7f33.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "TARKA SABHA One Day Seminar on International Taxation",
+   "image": {
+    "src": "img/gallery/269ef1f5-20da-48a2-9178-6e779a672943.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "TARKA SABHA One Day Seminar on Annual Returns & GST Audit",
+   "image": {
+    "src": "img/gallery/4e39acd8-c52c-4b76-b33a-da3fec4fb3db.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "INTERNATIONAL YOGA DAY",
+   "image": {
+    "src": "img/gallery/a52336d6-8e14-4d16-aad1-e9a293fa151a.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Chartered Accountants' Day Celebration",
+   "image": {
+    "src": "img/gallery/5a43e312-3704-4bf1-8c03-256a224459f0.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Samartha SLC 2019",
+   "image": {
+    "src": "img/gallery/a794409b-ec22-4b99-b1fe-6836b524c715.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on Changes in Audit Report and Companies Act.",
+   "image": {
+    "src": "img/gallery/dc093b5f-851e-4d82-9089-12ac1a2ea2c2.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA - One Day Seminar on Annual Returns GSTR 9 & Annual Audit 9C",
+   "image": {
+    "src": "img/gallery/53269f95-ce2b-4d5b-9690-4799ad76b804.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Half a day Awareness Programme on UDIN.",
+   "image": {
+    "src": "img/gallery/7015e7e1-c32e-4dbc-853f-7ccc1944a9a7.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "5th Annual Regional Residential Course on International Taxation.",
+   "image": {
+    "src": "img/gallery/9776a78c-4378-4d02-b16f-f810c96e9a59.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on Recent Changes in GST impacting Real Estate Industry",
+   "image": {
+    "src": "img/gallery/6dfb658f-48e2-4fe3-b75a-9ce9b1ce73b3.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA One Day Seminar on Labour Law.",
+   "image": {
+    "src": "img/gallery/23e020c3-8b5c-4f5e-94d7-5af2b9e3403d.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "VIDWATH SABHA - One Day Seminar on Annual Returns GSTR 9 & Annual Audit 9C",
+   "image": {
+    "src": "img/gallery/dfbbb2f7-aeb0-474f-abb8-85cdb66874b5.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "MANTHANA - Half day Seminar on Audit Quality Issues and Indicators.",
+   "image": {
+    "src": "img/gallery/d81d7c9e-6316-4b59-ad5b-ef07c68f06fc.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Inaugration Additional ITT Classrooms.",
+   "image": {
+    "src": "img/gallery/eb8d4c21-307a-4de9-92ab-dba0c0d67cdf.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Half day Seminar on Income Tax aspects relating to Co-operative Society at TDCAA Premises",
+   "image": {
+    "src": "img/gallery/b0fda44c-4a3f-4a86-af63-adba7075b57d.webp",
+    "w": 412,
+    "h": 336
+   }
+  },
+  {
+   "caption": "One Day Seminar on Investor Awareness Programme",
+   "image": {
+    "src": "img/gallery/1f8e77f7-eeae-412b-9f73-ff71acdc413f.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "One Day Seminar on Bank Branch Audit.",
+   "image": {
+    "src": "img/gallery/74522343-79fa-428f-a9ec-5e2469a70564.webp",
+    "w": 448,
+    "h": 299
+   }
+  },
+  {
+   "caption": "Manthana - Half day Seminar on TDS & Interaction with TDS Officials",
+   "image": {
+    "src": "img/gallery/b468459b-5e02-453a-b8dd-93d7e8947c8e.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Half Day Seminar on \"How to Face CA Exams\"",
+   "image": {
+    "src": "img/gallery/bfac0f38-f3e8-4016-99b3-74c187e635f6.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Five Days Workshop on Bank Branch Audit",
+   "image": {
+    "src": "img/gallery/2d3d042a-a3a4-4d20-a69d-6756db350d6d.webp",
+    "w": 448,
+    "h": 336
+   }
+  },
+  {
+   "caption": "Career Counseling Program",
+   "image": {
+    "src": "img/gallery/61ac13e3-5092-440e-9eeb-7afe103d76a2.webp",
+    "w": 1152,
+    "h": 528
+   }
+  }
+ ],
+ "media": [
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-05-23",
+   "image": {
+    "src": "img/media/a59fce1c-1635-4cb9-a07c-4ce86fd47f39.webp",
+    "w": 420,
+    "h": 926
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-05-23",
+   "image": {
+    "src": "img/media/cf9a5959-04d3-432b-8b6c-b19f90cf7f72.webp",
+    "w": 720,
+    "h": 1440
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-05-23",
+   "image": {
+    "src": "img/media/63d2455a-bd7b-49f6-9a9e-40954bc4c994.webp",
+    "w": 1079,
+    "h": 1125
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-05-23",
+   "image": {
+    "src": "img/media/5d9da66d-7d6d-4f5d-8af1-a332b1214cc6.webp",
+    "w": 932,
+    "h": 617
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-05-22",
+   "image": {
+    "src": "img/media/cc262571-9d1d-463a-bc39-c5c03890f343.webp",
+    "w": 813,
+    "h": 1600
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-04-22",
+   "image": {
+    "src": "img/media/22b843c9-589e-4b25-98b7-477fbc7d0024.webp",
+    "w": 724,
+    "h": 1024
+   }
+  },
+  {
+   "paper": "Times of India",
+   "date": "2024-04-22",
+   "image": {
+    "src": "img/media/388d76e1-7205-4cf4-be3d-95c8676f883d.jpg",
+    "w": 1024,
+    "h": 724
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-04-22",
+   "image": {
+    "src": "img/media/8ddadf5e-5bc4-4d2b-bc29-ffeb7af3109c.jpg",
+    "w": 1024,
+    "h": 724
+   }
+  },
+  {
+   "paper": "Deccan Herald",
+   "date": "2024-04-22",
+   "image": {
+    "src": "img/media/2a905300-3daa-4103-bab1-03f081c3be66.jpg",
+    "w": 724,
+    "h": 1024
+   }
+  },
+  {
+   "paper": "Times of India",
+   "date": "2023-02-27",
+   "image": {
+    "src": "img/media/efb7f29c-c0df-442c-8f44-7cc035e0ff27.webp",
+    "w": 408,
+    "h": 336
+   }
+  }
+ ],
+ "committee": [
+  {
+   "name": "Kavitha Paramesh",
+   "role": "Chairperson",
+   "group": "bearer",
+   "photo": {
+    "src": "img/kavitha-paramesh.webp",
+    "w": 560,
+    "h": 700
+   },
+   "onHome": true
+  },
+  {
+   "name": "Tuppad Virupakshappa Muppanna",
+   "role": "Vice-Chairman",
+   "group": "bearer",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-03_46_18-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": true
+  },
+  {
+   "name": "Shripad Hulgol Narayan",
+   "role": "Secretary",
+   "group": "bearer",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-03_48_02-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": true
+  },
+  {
+   "name": "Nischal Reniguntla Badarinath",
+   "role": "Treasurer",
+   "group": "bearer",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-03_50_29-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": true
+  },
+  {
+   "name": "Vinod Garg",
+   "role": "Chairman, SICASA",
+   "group": "sicasa",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-03_59_07-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": true
+  },
+  {
+   "name": "Shree Raksha",
+   "role": "Member",
+   "group": "committee",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-03_44_04-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": false
+  },
+  {
+   "name": "Chandra Prakash Jain T G T",
+   "role": "Member",
+   "group": "committee",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-04_20_40-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": false
+  },
+  {
+   "name": "Raghavendra Hegde",
+   "role": "Member",
+   "group": "committee",
+   "photo": {
+    "src": "img/people/chatgpt-image-jun-30-2026-04_35_28-pm.webp",
+    "w": 720,
+    "h": 588
+   },
+   "onHome": false
+  }
+ ],
+ "sicasaTeam": [
+  {
+   "name": "Kavya Shree M R",
+   "role": "Vice Chairperson",
+   "photo": {
+    "src": "img/sicasa/kavya.webp",
+    "w": 520,
+    "h": 780
+   }
+  },
+  {
+   "name": "Sumant M Desai",
+   "role": "Secretary",
+   "photo": {
+    "src": "img/sicasa/sumant.webp",
+    "w": 520,
+    "h": 780
+   }
+  },
+  {
+   "name": "Srivatsa R Bhat",
+   "role": "Treasurer",
+   "photo": {
+    "src": "img/sicasa/srivatsa.webp",
+    "w": 520,
+    "h": 780
+   }
+  },
+  {
+   "name": "Hemanth M S",
+   "role": "Special and Innovation Head",
+   "photo": {
+    "src": "img/sicasa/hemanth.webp",
+    "w": 520,
+    "h": 736
+   }
+  },
+  {
+   "name": "Shriraksha M A",
+   "role": "Seminar Co-ordinator",
+   "photo": {
+    "src": "img/sicasa/shriraksha.webp",
+    "w": 520,
+    "h": 779
+   }
+  },
+  {
+   "name": "Nitisha Das",
+   "role": "CGT Secretary",
+   "photo": {
+    "src": "img/sicasa/nitisha.webp",
+    "w": 168,
+    "h": 222
+   }
+  },
+  {
+   "name": "Sahana S",
+   "role": "Public Relation Officer",
+   "photo": {
+    "src": "img/sicasa/sahana.jpg",
+    "w": 520,
+    "h": 693
+   }
+  },
+  {
+   "name": "Gowtham V",
+   "role": "Sports Co-ordinator",
+   "photo": {
+    "src": "img/sicasa/gowtham.webp",
+    "w": 520,
+    "h": 780
+   }
+  },
+  {
+   "name": "Varakala Manavi Sai",
+   "role": "Seminar Co-ordinator",
+   "photo": {
+    "src": "img/sicasa/varakala.webp",
+    "w": 520,
+    "h": 780
+   }
+  },
+  {
+   "name": "Bharath S",
+   "role": "Executive Member",
+   "photo": {
+    "src": "img/sicasa/bharath.webp",
+    "w": 520,
+    "h": 736
+   }
+  },
+  {
+   "name": "Suman S K",
+   "role": "Executive Member",
+   "photo": {
+    "src": "img/sicasa/suman.webp",
+    "w": 520,
+    "h": 736
+   }
+  },
+  {
+   "name": "Chaya Ranganath",
+   "role": "Executive Member",
+   "photo": {
+    "src": "img/sicasa/chaya.webp",
+    "w": 520,
+    "h": 735
+   }
+  },
+  {
+   "name": "Chandan Srinivas",
+   "role": "Executive Member",
+   "photo": {
+    "src": "img/sicasa/chandan-srinivas.webp",
+    "w": 520,
+    "h": 735
+   }
+  },
+  {
+   "name": "Harshini T Singh",
+   "role": "Executive Member",
+   "photo": {
+    "src": "img/sicasa/harshini.webp",
+    "w": 520,
+    "h": 735
+   }
+  },
+  {
+   "name": "Chinmaya S Alli",
+   "role": "Executive Member",
+   "photo": {
+    "src": "img/sicasa/chinmaya.webp",
+    "w": 424,
+    "h": 633
+   }
+  }
+ ],
+ "roll": [
+  {
+   "period": "2026 to date",
+   "chair": "CA. Kavitha Paramesh",
+   "secretary": "CA. Shripad Hulgol Narayan"
+  },
+  {
+   "period": "2025 to 2026",
+   "chair": "CA. Manjunath M. Hallur",
+   "secretary": "CA. Tuppad Virupakshappa Muppa"
+  },
+  {
+   "period": "2024 to 2025",
+   "chair": "CA. Pramod R Hegde",
+   "secretary": "CA. Kavitha Paramesh"
+  },
+  {
+   "period": "2023 to 2024",
+   "chair": "CA. Divya S",
+   "secretary": "CA. Manjunath M. Hallur"
+  },
+  {
+   "period": "2022 to 2023",
+   "chair": "CA. Srinivasa T",
+   "secretary": "CA. Pramod R. Hegde"
+  },
+  {
+   "period": "2021 to 2022",
+   "chair": "CA. Bhojaraj T Shetty",
+   "secretary": "CA. Divya S"
+  },
+  {
+   "period": "2020 to 2021",
+   "chair": "CA. Raveendra S. Kore",
+   "secretary": "CA. Srinivasa T"
+  },
+  {
+   "period": "2019 to 2020",
+   "chair": "CA. Bhat Shivaram Shankar",
+   "secretary": "CA. Bhojaraj T Shetty"
+  },
+  {
+   "period": "2018 to 2019",
+   "chair": "CA. Shravan Guduthur",
+   "secretary": "CA. Raveendra S. Kore"
+  },
+  {
+   "period": "2017 to 2018",
+   "chair": "CA. Geetha A B",
+   "secretary": "CA. Bhat Shivaram Shankar"
+  },
+  {
+   "period": "2016 to 2017",
+   "chair": "CA. Pampanna B E",
+   "secretary": "CA. Shravan Guduthur"
+  },
+  {
+   "period": "2015 to 2016",
+   "chair": "CA. Allama Prabhu M.S.",
+   "secretary": "CA. Geetha A.B."
+  },
+  {
+   "period": "2014 to 2015",
+   "chair": "CA. Babu K. Thevar",
+   "secretary": "CA. Pampanna B.E."
+  },
+  {
+   "period": "2013 to 2014",
+   "chair": "CA. Ravindranath S N",
+   "secretary": "CA. Allama Prabhu M.S."
+  },
+  {
+   "period": "2012 to 2013",
+   "chair": "CA. Nithin Mahadevappa",
+   "secretary": "CA. S. R. Prasad"
+  },
+  {
+   "period": "2011 to 2012",
+   "chair": "CA. T. R. Venkatesh Babu",
+   "secretary": "CA. Ravindranath"
+  },
+  {
+   "period": "2010 to 2011",
+   "chair": "CA. H. Shambu Sharma",
+   "secretary": "CA. Babu K. Thevar"
+  },
+  {
+   "period": "2009 to 2010",
+   "chair": "CA. Cotha S Srinivas",
+   "secretary": "CA. T.R. Venkatesh Babu"
+  },
+  {
+   "period": "2008 to 2009",
+   "chair": "CA. S. Prabhudev Aradhya",
+   "secretary": "CA. H. Shambu Sharma"
+  },
+  {
+   "period": "2007 to 2008",
+   "chair": "CA. T.C.Mehta",
+   "secretary": "CA. Cotha S Srinivas"
+  },
+  {
+   "period": "2006 to 2007",
+   "chair": "CA. H. Ganpatlal Kawad",
+   "secretary": "CA. S. Prabhudev Aradhya"
+  },
+  {
+   "period": "2005 to 2006",
+   "chair": "CA. A. Rajgopal",
+   "secretary": "CA. T. C. Mehta"
+  },
+  {
+   "period": "2004 to 2005",
+   "chair": "CA. B. Shiva Mohan",
+   "secretary": "CA. H. Ganpatlal Kawad"
+  },
+  {
+   "period": "2003 to 2004",
+   "chair": "CA. Ravindra Raj Bhandari",
+   "secretary": "CA. A. Rajgopal"
+  },
+  {
+   "period": "2002 to 2003",
+   "chair": "CA. K. S. Madhavamurthy",
+   "secretary": "CA. B. Shiva Mohan"
+  },
+  {
+   "period": "2001 to 2002",
+   "chair": "CA. Ashok Raghavan",
+   "secretary": "CA. Ravindra Raj Bhandari"
+  },
+  {
+   "period": "2000 to 2001",
+   "chair": "CA. S. Shabbeer Pasha",
+   "secretary": "CA. K. S. Madhava Murthy"
+  },
+  {
+   "period": "1999 to 2000",
+   "chair": "CA. H. Anil Kumar",
+   "secretary": "CA. Ashok Raghavan"
+  },
+  {
+   "period": "1998 to 1999",
+   "chair": "CA. Vinay Mruthyunjaya",
+   "secretary": "CA. S. Shabbeer Pasha"
+  },
+  {
+   "period": "1997 to 1998",
+   "chair": "CA. C. S. Gupta",
+   "secretary": "CA. S. Shabbeer Pasha"
+  },
+  {
+   "period": "1996 to 1997",
+   "chair": "CA. K. Raghu",
+   "secretary": "CA. Vinay Mruthyunjaya"
+  },
+  {
+   "period": "1995 to 1996",
+   "chair": "CA. P. Nagappaiya Maiya",
+   "secretary": "CA. C. S. Gupta"
+  },
+  {
+   "period": "1994 to 1995",
+   "chair": "CA. P. V. Nagaraja Gupta",
+   "secretary": "CA. K. Raghu"
+  },
+  {
+   "period": "1992 to 1994",
+   "chair": "CA. M. R. Krishnamurthy",
+   "secretary": "CA. P. Nagappaiya Maiya"
+  },
+  {
+   "period": "1991 to 1992",
+   "chair": "CA. S. Prakash Chand",
+   "secretary": "CA. P. V. Nagaraj Gupta"
+  },
+  {
+   "period": "1990 to 1991",
+   "chair": "CA. H. Goutam Prakash Khariwal",
+   "secretary": "CA. H Anil Kumar"
+  },
+  {
+   "period": "1989 to 1990",
+   "chair": "CA. A. S. Vishnu Bharath",
+   "secretary": "CA. S. Prakash Chand"
+  },
+  {
+   "period": "1988 to 1989",
+   "chair": "CA. R. Subramanian",
+   "secretary": "CA. Goutam Prakash Khariwal"
+  },
+  {
+   "period": "1987 to 1988",
+   "chair": "CA. Harish Kumar Shetty",
+   "secretary": "CA. R. M. Kamath"
+  },
+  {
+   "period": "1986 to 1987",
+   "chair": "CA. N. Nityananda",
+   "secretary": "CA. R. Subramanian"
+  },
+  {
+   "period": "1985 to 1986",
+   "chair": "CA. H. Naginchand Khincha",
+   "secretary": "CA. Harish Kumar Shetty"
+  },
+  {
+   "period": "1984 to 1985",
+   "chair": "CA. R. Ananda",
+   "secretary": "CA. B. S. Ravindranath"
+  },
+  {
+   "period": "*1983 to 1984",
+   "chair": "CA. A. K. Subramaniam",
+   "secretary": ""
+  },
+  {
+   "period": "1982 to 1983",
+   "chair": "CA. R. Venkatakrishna",
+   "secretary": "CA. R. Ananda"
+  },
+  {
+   "period": "1981 to 1982",
+   "chair": "CA. S. Krishnaswamy",
+   "secretary": ""
+  },
+  {
+   "period": "*1980 to 1981",
+   "chair": "CA. M. N. Krishna",
+   "secretary": ""
+  },
+  {
+   "period": "1978 to 1980",
+   "chair": "CA. K. Sachitanand",
+   "secretary": "CA. F. R. Singhvi"
+  },
+  {
+   "period": "1977 to 1978",
+   "chair": "CA. B. V. Subbarayan",
+   "secretary": "CA. K. Sachitanand"
+  },
+  {
+   "period": "1975 to 1977",
+   "chair": "CA. K. P. Rao",
+   "secretary": ""
+  },
+  {
+   "period": "1971 to 1975",
+   "chair": "CA. J. Krishna Moorthy",
+   "secretary": "CA. K. Sachitanand"
+  },
+  {
+   "period": "1970 to 1971",
+   "chair": "CA. K. Rahman Khan",
+   "secretary": ""
+  },
+  {
+   "period": "*1969 to 1970",
+   "chair": "CA. K. R. Kumar",
+   "secretary": ""
+  },
+  {
+   "period": "1968 to 1969",
+   "chair": "CA. B. V. Subbarayan",
+   "secretary": "CA. Rahman Khan"
+  },
+  {
+   "period": "1967 to 1968",
+   "chair": "CA. H. M. Giriya",
+   "secretary": ""
+  },
+  {
+   "period": "*1965 to 1967",
+   "chair": "CA. G. S. Gundu Rao",
+   "secretary": ""
+  },
+  {
+   "period": "*1963 to 1965",
+   "chair": "CA. A. C. Narayan",
+   "secretary": ""
+  },
+  {
+   "period": "*1962 to 1963",
+   "chair": "CA. P. Sambaiah",
+   "secretary": ""
+  }
+ ],
+ "chairperson": {
+  "name": "Kavitha Paramesh",
+  "role": "Chairperson, 2026-27",
+  "photo": {
+   "src": "img/people/297135df-b6f1-4dc0-bf49-5d9c88db4d77.webp",
+   "w": 720,
+   "h": 840
+  },
+  "source": "Chairperson's communique, November 2026 newsletter",
+  "kick": "Driven by udyama",
+  "intro": "A message to members from CA. Kavitha Paramesh on effort, lifelong learning and the road ahead for the branch.",
+  "letter": "Dear Members,\n\nNamaskara!\n\nThere is a Sanskrit subhashita from our ancient texts that, to my mind, sums up our professional journey:\n\n> उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।\n> Udyamena hi sidhyanti kāryāṇi na manorathaḥ\n\nIt means that tasks are accomplished only through rigorous effort and diligence, never by mere wishing or daydreaming.\n\nAs Chartered Accountants, we know this well. The letters ‘CA’ prefixed to our names did not come from wishing. They are the hard-earned fruit of relentless udyama, years of intense preparation and perseverance.\n\nIt is in this spirit that the Branch designs its programs, so that members can keep learning and updating themselves throughout the year.\n\nOctober was a productive month with programs of professional interest. The primary highlights among our events were the landmark Global Summit on GCCs and the Global Ethics Day observed at the Branch. These programs have equipped our members to traverse the complex, evolving global regulatory landscapes with absolute integrity. The details of other programs conducted throughout October are appended further in this newsletter.\n\nThe learning continues into November with a meticulously curated line-up of study circles, seminars, and workshops to keep you ahead of the curve.\n\nAmong them is the much-awaited one-day seminar on CFO functions, the CFO Playbook, on 14th November 2026. The CFO’s role has changed a great deal. A CFO is no longer expected only to act as a traditional custodian of historical financial records, or a pure compliance supervisor. Instead, boards and global markets see the finance function as a primary source for value creation. Businesses demand that a CFO act as a co-pilot to the Chief Executive Officer. Meeting these expectations calls for widening of skills, and that is what this seminar addresses. It is curated to offer a practical, hands-on experience with expert faculty, providing actual financial models and focused attention through intensive breakout sessions. My request to you all is to take advantage of this seminar and enhance your finance management skills.\n\nFor us Chartered Accountants, moving into CXO positions requires a conscious mindset shift. We must go beyond the traditional image of a risk-averse “controller” and accept the identity of a growth partner and value creator. This means learning to balance risk mitigation with calculated financial risk-taking, explaining numbers in a way that boards and promoters can act on, and developing the foresight required to guide capital allocation under highly uncertain economic conditions. Corporate leadership demands that we use our financial expertise not just to say “no” to business initiatives. A good finance leader works out how it can be done within sound financial limits.\n\nThe Branch is also organizing a specialized Seminar on Business Valuation and Deal Structuring scheduled for 28th November 2026. In an era of rapid startup funding cycles, strategic mergers, acquisitions, and cross-border joint ventures, precision in valuation is a critical skill. This seminar will cover foundational and advanced methodologies, including Discounted Cash Flow (DCF) modelling, relative valuation metrics, and the nuances of valuing intangible assets. Mastering valuations will position our members as valuable advisors in corporate transactions.\n\nPlease take a look at the Calendar of Events for the specific details of all programs scheduled for November.\n\nI am also thrilled to announce that the Bengaluru Branch is organizing an exclusive Residential Refresher Course (RRC) to the GIFT City on the 3rd, 4th, and 5th of December 2026. This RRC will offer an opportunity for our members to explore firsthand, India’s first operational smart city and international financial services centre, opening new horizons for global practice and financial innovation. A detailed note on GIFT City and its relevance to CAs is provided in this Newsletter for your reference and understanding. I encourage you to register early and be a part of this landmark study tour as the seats are limited to 35 participants only.\n\nBe it the new tax law or the new regulation under FEMA or FCRA, let us keep our learning constant. Let us together carry this spirit of udyama into all our professional endeavors.\n\nNovember is the month of celebration of Kannada culture and its rich heritage. I extend my warmest greetings to each one of you on account of Kannada Rajyotsava.\n\nಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ! ಸಿರಿಗನ್ನಡಂ ಬಾಳ್ಗೆ!\n\nAdditionally, Deepavali, the festival of lights, is just around the corner. May this festival of lights illuminate our thoughts, bring clarity, and add the spark of excellence to everything you and your family do. Wishing you and your family a Happy Deepavali!"
+ },
+ "sicasaChairman": {
+  "name": "Vinod Garg",
+  "photo": {
+   "src": "img/people/dcfa55ed-7f64-4107-9e3e-34f41bac75af.webp",
+   "w": 720,
+   "h": 800
+  },
+  "message": ""
+ },
+ "liveTv": {
+  "title": "",
+  "link": ""
+ },
+ "fees": {
+  "itt": "6,500",
+  "ait": "7,500",
+  "orientation": "7,000",
+  "gmcs": "7,000"
+ },
+ "pAbout": {
+  "story": [
+   {
+    "tag": "1962",
+    "title": "The beginning",
+    "text": "The Bengaluru Branch of the Institute of Chartered Accountants of India (ICAI) was set up on 1 April 1962, by Notification No. 1-CA (24/61) dated 19 March 1962."
+   },
+   {
+    "tag": "Growth",
+    "title": "The largest branch of ICAI",
+    "text": "From an initial membership of 110, the branch has grown into a community of over 20,000 members and more than 40,000 Chartered Accountancy students. It works under the Southern India Regional Council (SIRC), Chennai."
+   },
+   {
+    "tag": "Learning",
+    "title": "Raising the bar, continually",
+    "text": "Through conferences, seminars, workshops, teleconferences and study circle meetings, the branch gives members a place to reflect, discuss and keep up with new areas of practice."
+   },
+   {
+    "tag": "Today",
+    "title": "Best Branch in the country",
+    "text": "Its focus on knowledge, ethics and professional responsibility has earned the branch recognition as the Best Branch in the country many times."
+   }
+  ]
+ },
+ "pMdp": {
+  "text": "Many programmes are organised by Bangalore Branch of Southern India Regional Council of the Institute of Chartered Accountants of India, under the aegis of Management Development Programmes for the benefit of members, executives of various corporate, Public Sector Undertakings and Government organizations. These programmes equip the participants to attain the desired knowledge & skills to take quality decision, to perform well, enabling them for their professional growth along with the Organization.\n\nIt conducts both open ended & in house programmes for Finance and for Non-Finance Executives of various corporate.\n\n### Few of the major activities are:\n\nCourse on “Corporate Accounting, Finance and Business Laws” targeted at Corporate Finance Executives.\n\nCourse on “Finance for Non Finance Executives” targeted at Non Finance Executives such as Engineers / Doctors / Human Resource Personnel / Department Heads / Administrators / Entrepreneurs and various other professionals, those who are not having adequate knowledge of Accounts / Finance.\n\nCustomized training programmes for BEL, BHEL, KPTCL, KSFC, KSFCSC, KSBPE, KPCL, KSRTC, GESCOM, NEKRTC, BESCOM, Central Silk Board, Honeywell, Safran Aerospace, Next Edge Software, Officers of State Accounts Department, Officers of Department of Commercial Taxes, Govt. of Karnataka, Triveni Engineering, Tyco Electronics and for various other organizations to name a few.\n\n### An appeal to Members:\n\nMembers - Chartered Accountants are requested to disseminate the information about the executive programmes under the aegis of Management Development Programmes.",
+  "note": "For details of the Management Development Programmes, call [080 3056 3512](tel:+918030563512) / 500 or email [bangalore@icai.org](mailto:bangalore@icai.org) or [blrprogrammes@icai.org](mailto:blrprogrammes@icai.org)."
+ },
+ "pFnfe": {
+  "tag": "XXIIIrd batch, weekends",
+  "title": "Course on Finance for Non-Finance Executives (FNFE)",
+  "text": "A Management Development Programme for professionals who are not from a finance background.",
+  "facts": [
+   {
+    "label": "Dates",
+    "value": "9 November 2024 to 21 December 2024"
+   },
+   {
+    "label": "Venue",
+    "value": "S. Narayanan Auditorium, ICAI Bhawan, Vasanth Nagar"
+   },
+   {
+    "label": "Time",
+    "value": "10 am to 6:30 pm"
+   },
+   {
+    "label": "Day",
+    "value": "Saturdays, full day"
+   },
+   {
+    "label": "Weeks",
+    "value": "7 weekend Saturdays"
+   },
+   {
+    "label": "Breaks",
+    "value": "15 minute tea, lunch 2 to 2:30 pm"
+   }
+  ],
+  "note": "The listing above is for the 23rd batch, as published by the branch. Call [080 4394 4868](tel:+918043944868) / 876 or email [blrprogrammes@icai.org](mailto:blrprogrammes@icai.org) to ask about the next batch.",
+  "details": "https://docs.google.com/document/d/1w0vzB5ICPnlthPQyLape6QzyEcIdSoMA/edit?usp=sharing&ouid=113432898068311765676&rtpof=true&sd=true",
+  "register": "https://bangaloreicai.org/home/event_details?id=18958"
+ },
+ "pCourses": {
+  "certificate": [
+   {
+    "title": "Certificate Course on ADR (Arbitration, Mediation & Conciliation)",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Anti Money laundering Laws (Anti- Money Laundering Specialist)",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Business Responsibility and Sustainability Reporting (BRSR)",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Concurrent Audit of Banks",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Cooperatives / NPO",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Corporate Social Responsibility Reporting and Impact Assessment",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Derivatives",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Enterprise Risk Management",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on \"Executive Master Program-New Age Auditors\"",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on FEMA",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course On Financial Markets And Securities Laws",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Forensic Accounting and Fraud Detection",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Forex and Treasury Management",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course On Fundamental & Technical Analysis Of Stocks Including Equity Research",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on GST",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Indian Accounting Standards (Ind AS)",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Insolvency and Bankruptcy Code, 2016",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Intellectual Property Rights Laws",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Internal Audit",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on MSME",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Public Finance & Government Accounting",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Real Estate - Laws and Regulations",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Startup",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on UAE Corporate Tax",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Certificate Course on Wealth Management and Financial Planning",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   }
+  ],
+  "postQualification": [
+   {
+    "title": "Diploma in Insurance and Risk Management (DIRM)",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Diploma on Management and Business Finance (DMBF)",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Diploma in Information Systems Audit",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   },
+   {
+    "title": "Post Qualification Diploma in International Taxation",
+    "link": "https://www.icai.org/Members.html?mod=2"
+   }
+  ]
+ },
+ "pPayment": {
+  "text": "## Read these terms carefully\n\nTerms & Conditions of the online payment facility\n\nUsing the online payment facility on this website indicates that you accept these terms. If you do not accept these terms do not use this facility.\n\n- The description of courses are specific to you (i.e. Programme Name, start and end date etc.) when you log in with your unique password. Normally payment is required in advance (i.e. before you commence your programme).\n- All Fees quoted are in Indian Rupees. The Bangalore Branch of SIRC of ICAI reserves the right to change the fees at any time.\n- Your payment will normally reach The Bangalore Branch of SIRC of ICAI account to which you are making a payment within two working days.\n- We cannot accept liability for a payment not reaching the correct The Bangalore Branch of SIRC of ICAI account due to you quoting an incorrect account number or incorrect personal details. Neither can we accept liability if payment is refused or declined by the credit/debit card supplier for any reason.\n- If the card supplier declines payment The Bangalore Branch of SIRC of ICAI is under no obligation to bring this fact to your attention. You should check with your bank/credit/debit card supplier that payment has been deducted from your account.\n- In no event will The Bangalore Branch of SIRC of ICAI be liable for any damages whatsoever arising out of the use, inability to use, or the results of use of this site, any websites linked to this site, or the materials or information contained at any or all such sites, whether based on warranty, contract, tort or any other legal theory and whether or not advised of the possibility of such damages."
+ },
+ "pPrivacy": {
+  "text": "## Our privacy policy\n\nWe respect the privacy of those who visit our web site. In accordance with this, we have created this policy in order to demonstrate our privacy commitment to our users:\n\n### What this privacy policy covers\n\nThis Privacy Policy covers our treatment of personally identifiable information that we collect when you are on our site, and when you use our services. This policy also covers our treatment of any personally identifiable information that third parties share with us.\n\nThis policy does not apply to the practices of organizations that we do not own or control, or to people that we do not employ or manage.\n\n### Information collection and use\n\nWe collect personally identifiable information when you register on our website, when you use our services, and when you visit our pages. We may also receive personally identifiable information from third parties.\n\nWhen you register with us, we ask for your name, email address, zip code, occupation, industry, and personal interests. Once you register with us and sign in to our services, you are not anonymous to us.\n\nWe use this information for three general purposes: to customize the content you see, to fulfill your requests for certain services, and to contact you about services.\n\nWe also automatically receive and record information on our server logs from your browser including your IP address, cookie information and the page you requested. This information is not linked to your account and will not be used to identify you.\n\n### Information sharing and disclosure\n\nWe will not sell or rent your personally identifiable information to anyone.\n\nWe will send personally identifiable information about you to other companies or people when\n\n- We have your consent to share the information;\n- We respond to subpoenas, court orders or legal process; or\n- We find that your actions on our web sites violate the Terms of Service\n\n### Changes to this privacy policy\n\nThe privacy policy is subject to modification from time to time. If we decide to change our privacy policy, we will post those changes here so that you will always know what information we gather, how we might use that information and whether we will disclose it to anyone.\n\nAny significant changes to our privacy policy will be announced on our home page.\n\nIf you do not agree with the changes in our policy you can simply discontinue to visit our Online Payment in our website"
+ },
+ "pCancellation": {
+  "text": "## Cancellation policy\n\nCandidates need to ensure that the information submitted by them is correct and true in all respects.\n\nIn case any information is found to be incorrect or false at a later date, BANGALORE BRANCH of SIRC of ICAI shall have the right to cancel the application registration.\n\nIn the event of the cancellation of the application registration due to furnishing of incorrect/false information, the fee paid by the candidate will not be refunded except as decided by the management of BANGALORE BRANCH of SIRC of ICAI."
+ },
+ "pRefund": {
+  "text": "## Refund policy\n\nNo refund of registration fee will be made by BANGALORE BRANCH of SIRC of ICAI, once the registration application is satisfactorily accepted.\n\nIt is the responsibility of the Member to understand the eligibility requirements of BANGALORE BRANCH of SIRC of ICAI before deciding to register for the ONLINE REGISTRATION.\n\nIf the Member registers and then determines that he/she is ineligible for admission to the Program/Event of his/her choice, no application registration-fee refund will be made.\n\nCourse fee shall not be refunded once the Member registered to the Event.\n\nAll policies and procedures shall be as laid down by Board of Studies of the Institute of Chartered Accountants of India."
+ },
+ "pSicasa": {
+  "text": "## Southern India Chartered Accountants Students Association\n\nSouthern India Chartered Accountants Students Association (SICASA) is the students wing of the Southern India Regional Council of The Institute of Chartered Accountants of India (SIRC of ICAI).\n\nSICASA provides students a platform to learn and to build SICASA as a strong platform for the students' future growth. It's a platform for students to build networking and a social circle, and to sharpen leadership skills by participating in the various activities conducted by SICASA.\n\nSICASA provides a channel of communication with the Institute for quick resolution of student related matters.",
+  "activities": [
+   "Lectures",
+   "Seminars",
+   "Workshops",
+   "Conferences",
+   "Sports events",
+   "Youth and cultural activities",
+   "Trips and tours to industrial organizations",
+   "Trips and tours to places of historical and educational importance"
+  ]
+ },
+ "pItt": {
+  "text": "The course develops an understanding for use of Information Technology in the field of accounting and auditing and uniform theoretical and practical knowledge to all the aspiring CA students. The training components of the course focus on use of Application Software relevant for Accounting, Auditing and allied areas related to the CA profession. The training would focus on knowledge of Electronic Spread Sheet, Data Base Management System, Computer Assisted Audit Technique (CAAT) and Accounting Package etc.",
+  "facts": [
+   {
+    "label": "Daily classes",
+    "value": "6 hours, minimum"
+   },
+   {
+    "label": "Duration",
+    "value": "15 working days"
+   },
+   {
+    "label": "Attendance",
+    "value": "90%, minimum"
+   }
+  ],
+  "highlights": [
+   "The classes are scheduled for minimum 6 hour per day in 15 working days.",
+   "A student is required to have minimum 90% attendance to successfully complete the Course on Information Technology (ICITSS).",
+   "The fee shall be Rs. 6500 (Six Thousand Five Hundred only) per student on nonresidential basis, inclusive of course material and tea/refreshment.",
+   "The accredited ITT center issues certificate to students who attended 90% classes and successfully completed the Course on Information Technology (ICITSS)."
+  ]
+ },
+ "pIttReg": {
+  "text": "## ICITSS - Information Technology (ITT) Registration is Open\n\nKindly refer to the [icaionlineregistration.org](https://www.icaionlineregistration.org/) portal to register. The date of the next batch registration will be announced here soon; to see the registration start dates, visit the [Cloud Campus portal](https://www.icaionlineregistration.org/Admin_Module/Login.aspx).",
+  "notice": "**Important notice.** No new batches are released on 8 March. Registration is through the Cloud Campus portal only.",
+  "facts": [
+   {
+    "label": "Centres",
+    "value": "Vasanth Nagar (Branch) and Basavanagudi (South Centre)"
+   },
+   {
+    "label": "Seats",
+    "value": "First come, first served. Classes run depending on batch strength"
+   },
+   {
+    "label": "Advanced IT",
+    "value": "AICITSS classes are physical classes in Bengaluru"
+   }
+  ],
+  "documents": "### Documents to submit\n\nAfter you register successfully on the Cloud Campus portal, email the documents below at least 2 days before the batch commences to confirm your seat.\n\n- IPCC registration letter copy *\n- ID proof & address proof *\n- One copy of the online registration acknowledgement with a passport size photo fixed (if already registered online) *\n\n* Mandatory"
+ },
+ "pIttExam": {
+  "notice": "**Exam dates are updated on this page.** The next ITT exam is on 27 April at the Vasanth Nagar branch, 11 am to 12 pm.",
+  "schedule": [],
+  "instructions": [
+   "Formal dress is required for tests and exams.",
+   "ID cards are mandatory. You will not be allowed into the exam hall without one.",
+   "Arrive at the premises on time, not earlier."
+  ],
+  "passing": [
+   {
+    "label": "Each module test and the online exam",
+    "value": "50%"
+   },
+   {
+    "label": "Aggregate to pass ITT",
+    "value": "60%"
+   }
+  ],
+  "subjects": [
+   {
+    "title": "1. Computer Fundamental",
+    "link": "http://bangaloreicai.org/images/icons/ITT/1.%20Computer%20Fundamental.pdf"
+   },
+   {
+    "title": "2. Operating System",
+    "link": "http://bangaloreicai.org/images/icons/ITT/2.%20Operating%20System.pdf"
+   },
+   {
+    "title": "3.1 MS Word 2010",
+    "link": "http://bangaloreicai.org/images/icons/ITT/3.1.MS_Word_2010.pdf"
+   },
+   {
+    "title": "3.2 MS Excel 2010",
+    "link": "http://bangaloreicai.org/images/icons/ITT/3.2.MS_Excel%202010.pdf"
+   },
+   {
+    "title": "3.3 MS PowerPoint 2010",
+    "link": "http://bangaloreicai.org/images/icons/ITT/3.3.MS_PPT_2010.pdf"
+   },
+   {
+    "title": "3.4 MS Access 2010",
+    "link": "http://bangaloreicai.org/images/icons/ITT/3.4.MS_Access%202010.pdf"
+   },
+   {
+    "title": "4. Core Banking Solution",
+    "link": "http://bangaloreicai.org/images/icons/ITT/4.%20Core%20Banking%20Solution.pdf"
+   },
+   {
+    "title": "5. Computer Assisted Audit Technique (CAAT)",
+    "link": "http://bangaloreicai.org/images/icons/ITT/5.%20Computer%20Assisted%20Audit%20Technique%20(CAAT).pdf"
+   },
+   {
+    "title": "6. Accounting Package",
+    "link": "http://bangaloreicai.org/images/icons/ITT/6.%20Accounting%20Package.pdf"
+   }
+  ]
+ },
+ "pResults": {
+  "show": false,
+  "title": "Batch name",
+  "held": "",
+  "column": "Module 2 marks",
+  "passMark": 35,
+  "rows": []
+ },
+ "pAit": {
+  "text": "The course develops practical skills to understand the intricacies of auditing ERP environments, to understand the concept of Controls-Based Audit, understand the importance of IT General Controls (ITGCs) and its impact on assessment of ERP controls, assessment of application controls and access rights. The Course provides training focused on application software relevant for the work of a professional accountant including using Auditing in ERP Environment, Enterprise Resource Planning (ERP), MS Excel as Audit Tool and advanced features of Electronic Spreadsheet, DBMS etc.",
+  "facts": [
+   {
+    "label": "Daily classes",
+    "value": "6 hours, minimum"
+   },
+   {
+    "label": "Duration",
+    "value": "15 working days"
+   },
+   {
+    "label": "Attendance",
+    "value": "90%, minimum"
+   }
+  ],
+  "highlights": [
+   "The classes are scheduled for minimum 6 hour per day in 15 working days.",
+   "A student is required to have minimum 90% attendance to successfully complete the Course on Advanced Information Technology (AICITSS).",
+   "The fee shall be Rs. 7500 (Seven Thousand Five Hundred only) per student on nonresidential basis, inclusive of course material and tea/refreshment.",
+   "The accredited ITT center issues certificate to students who attended 90% classes and successfully completed the Course on Advanced Information Technology (AICITSS)"
+  ],
+  "note": "Note: The final students would be tested on Advanced Integrated Course on Information Technology and Soft Skills (AICITSS) through online test paper/ OMR Test Paper and the said test would be conducted by the Examination Department which they would be required to qualify with the requisite grades to be eligible to appear for Final Examination. The said grades would be reflected in the mark sheet of Final Examination."
+ },
+ "pAitReg": {
+  "text": "## AICITSS - Advanced Information Technology (Advanced ITT) Registration is Open\n\nRegistration for the upcoming batches is open. The next batch registration start date will be announced here soon; to see the registration start dates, visit the [Cloud Campus portal](https://www.icaionlineregistration.org/Admin_Module/Login.aspx).",
+  "notice": "**Important notice.** No new batches are released on 8 March 2025. Registration is through the Cloud Campus portal only.",
+  "facts": [
+   {
+    "label": "Seats",
+    "value": "First come, first served. Classes run depending on batch strength"
+   },
+   {
+    "label": "Mode",
+    "value": "Physical classes in Bengaluru"
+   },
+   {
+    "label": "Registration",
+    "value": "Cloud Campus portal only"
+   }
+  ]
+ },
+ "pAitRetest": {
+  "text": "## Advanced ITT exam\n\nFinal students are tested on the Advanced Integrated Course on Information Technology and Soft Skills (AICITSS) through an online test paper or an OMR test paper. The test is conducted by the Examination Department.",
+  "notice": "**To be eligible for the Final Examination**, you must qualify in this test with the required grades. The grades appear in the mark sheet of the Final Examination.",
+  "facts": [
+   {
+    "label": "Who is tested",
+    "value": "Final students"
+   },
+   {
+    "label": "Subject",
+    "value": "AICITSS"
+   },
+   {
+    "label": "Format",
+    "value": "Online or OMR test paper"
+   },
+   {
+    "label": "Conducted by",
+    "value": "Examination Department"
+   },
+   {
+    "label": "Grades",
+    "value": "Shown in the Final Examination mark sheet"
+   }
+  ]
+ },
+ "pOrientation": {
+  "facts": [
+   {
+    "label": "Duration",
+    "value": "15 days"
+   },
+   {
+    "label": "Total hours",
+    "value": "90 hours"
+   },
+   {
+    "label": "Batch size",
+    "value": "50 students"
+   }
+  ],
+  "text": "## Objectives\n\nIPCC Orientation Coaching Objectives:\n\n- To groom and motivate the entrants to be a good professional\n- To inculcate the attributes and values of the CA professional\n- To develop a sense of commitment towards the nation and profession\n- To develop integrity, transparency, independence and excellence in the profession\n- To foster corruption-free environment for self, professional and nation’s growth\n\n## Eligibility\n\nThe requirement of compulsory attendance in this course will apply to the candidates registered for:\n\n- Accounting Technician Course, to become eligible to appear in the Accounting Technician Examination (ATE), and\n- Integrated Professional Competence Course (IPCC), before registering for articled training.\n\n## Duration & timings\n\nThe duration of the course is 15 days full time. Classes may be held 6 hours each day for 6 days a week (15 × 6 = 90 hours). The suggested timings are:\n\n10.00 A.M. - 01.15 P.M. with a break\n\n02.00 P.M. - 05.15 P.M. with a break\n\n## The course\n\nTeaching methodology Multiple methods including lectures, case studies, presentations, group discussions etc. could be used. The Board of Studies has finalized a “Detailed Lesson Plan” to facilitate systematic course delivery for total 35 hours. The course is to be organized in adherence to the Lesson Plan.\n\nBatch size To enable effective and uniform delivery of the course, the batch size should be restricted to 50 students. However, in exigencies and special cases the size of the batch of 50 students may be increased to 60 students with the specific approval of the Director, BOS.\n\nFees The fees shall be Rs.7000.00 (Seven thousand) per student on non-residential basis inclusive of course and study material.\n\nFaculty Faculty will be drawn from experienced and well known members of the profession, management consultants, trainers, members of the academic community from Universities, Management Institutions etc.\n\nCourse structure The course will be organized at the Regional level / Branch level and CPE Chapter (having IT Centre) level.\n\n## Fee exemption\n\nDifferently abled students, suffering 50% or above permanent disability, are exempted from payment of fee and from compulsorily attending the Orientation Programme.\n\nWhat is regarded as a disability\n\n- Blindness refers to a condition where a person suffers from any of the following conditions, namely: total absence of sight; visual acuity not exceeding 6/60 or 20/200 (snellen) in the better eye with correcting lenses; or limitation of the field of vision subtending an angle of 20 degree or worse.\n- Low vision means a person with impairment of visual functioning even after treatment or standard refractive correction but who uses or is potentially capable of using vision for the planning or execution of a task with appropriate assistive device.\n- Leprosy cured means any person who has been cured of leprosy but is suffering from loss of sensation in hands or feet as well as loss of sensation and paresis in the eye and eye-lid but with no manifest deformity; manifest deformity and paresis but having sufficient mobility in their hands and feet to enable them to engage in normal economic activity; extreme physical deformity as well as advanced age which prevents him from undertaking any gainful occupation, and the expression “leprosy cured” shall be constructed accordingly.\n- Hearing impairment means loss of sixty decibels or more in the better ear in the conversational range of frequencies.\n- Locomotors disability means disability of the bones, joints or muscles leading to substantial restriction of the movement of the limbs or any form of cerebral palsy.\n- Permanent and total loss of voice.\n\nA differently abled student has to submit a certificate of suffering from the specific disability from a physician / surgeon / oculist, as the case may be, working in a Government hospital.",
+  "pdf": "http://bangaloreicai.org/downloads/ipcc.pdf"
+ },
+ "pGmcs": {
+  "facts": [
+   {
+    "label": "Duration",
+    "value": "15 days, full time"
+   },
+   {
+    "label": "Total hours",
+    "value": "90 hours"
+   },
+   {
+    "label": "Batch size",
+    "value": "50 students"
+   }
+  ],
+  "text": "## Objectives\n\nThe GMCS Course aims to equip the entrants of the profession with some essential skills, such as:\n\n- General Management and Business Communication Skills\n- Presentation Skills\n- Group Discussion Skills\n- Client Interaction Skills\n- Legal document Preparation Skills\n- To enable the participants to become more confident and capable of using the knowledge gained while doing the Chartered Accountancy Course\n- To increase the level of awareness of Management theory and Practice with the ultimate aim of self development\n- To develop the habit of reading, with an enhanced capacity of comprehension\n\n## Eligibility\n\n- Eligible\n\nA student who has passed Intermediate / Professional Education (Examination - II) and is serving the last 12 months of practical training.\n\n- Eligible\n\nA student who has passed Professional Competence Course / Integrated Professional Competence Course and is serving the last 12 months of practical training.\n\n- Not required\n\nA student who completes the Three Months’ Residential Programme in General Management, Personality Development and Communication Skills / Six Weeks Residential Professional Skills Development organized by the Board of Studies will not be required to undergo the GMCS Course.\n\n## Duration\n\nThe duration of the course is 15 days full time. Classes may be held 6 hours each day for 6 days a week (15 × 6 = 90 hours). The suggested timings are:\n\n10.00 A.M. - 01.15 P.M. 02.00 P.M. - 05.15 P.M.\n\nEach session is held with a break.\n\n## Teaching methodology\n\nMultiple methods will be used, including:\n\n- Lectures\n- Case studies\n- Presentations\n- Group discussions\n- Management games\n- Projects\n- Mock interviews\n\n## Course structure\n\n- To enable intensive training, batch size is restricted to 50 students.\n- The student will be required to complete the course without discontinuity, to be eligible to receive the certificate.\n\n## Faculty\n\nFaculty are drawn from experienced and well known members of the profession, management consultants / trainers and members of the academic community from Universities / Management Institutions etc.",
+  "forms": [
+   {
+    "title": "GMCS / GMCS-II application form",
+    "link": "http://bangaloreicai.org/images/icons/Application%20Forms/new%20GMCS%20Application%20form.pdf"
+   },
+   {
+    "title": "GMCS-I application form",
+    "link": "http://bangaloreicai.org/images/icons/Application%20Forms/GMCS%20-1.pdf"
+   }
+  ]
+ },
+ "pContacts": {
+  "departments": [
+   {
+    "group": "Office & helpdesk",
+    "name": "Office (EPABX / Reception)",
+    "detail": "",
+    "phones": "080-43944868, 080-43944876, Mob: 9606913003",
+    "emails": ""
+   },
+   {
+    "group": "Office & helpdesk",
+    "name": "Self Service Portal (SSP)",
+    "detail": "Members & students queries",
+    "phones": "9606913004",
+    "emails": "blricaiquery@icai.org"
+   },
+   {
+    "group": "Students",
+    "name": "Registrations",
+    "detail": "Orientation (OC), MCS",
+    "phones": "9880007904",
+    "emails": "blrstudentevents@icai.org"
+   },
+   {
+    "group": "Students",
+    "name": "Registrations",
+    "detail": "Student coaching class, mock test enquiry",
+    "phones": "9880007904",
+    "emails": "blrstudentevents@icai.org, blricaimdp@icai.org"
+   },
+   {
+    "group": "Students",
+    "name": "ITT, Advanced ITT",
+    "detail": "",
+    "phones": "9880007909",
+    "emails": "blritt@icai.org"
+   },
+   {
+    "group": "Students",
+    "name": "Students SICASA",
+    "detail": "",
+    "phones": "9606913003",
+    "emails": "blrsicasa@icai.org"
+   },
+   {
+    "group": "Students",
+    "name": "Career counselling",
+    "detail": "",
+    "phones": "",
+    "emails": "blrsicasa@icai.org"
+   },
+   {
+    "group": "Members & programmes",
+    "name": "Registrations",
+    "detail": "For all member programmes",
+    "phones": "9880007905",
+    "emails": "blrregistrations@icai.org"
+   },
+   {
+    "group": "Members & programmes",
+    "name": "MDP, faculties & speakers can contact",
+    "detail": "",
+    "phones": "",
+    "emails": "blrprogrammes@icai.org, bangalore@icai.org"
+   },
+   {
+    "group": "Administration",
+    "name": "Administrative Officer",
+    "detail": "",
+    "phones": "9880007906",
+    "emails": "blradmin@icai.org"
+   },
+   {
+    "group": "Administration",
+    "name": "Accounts",
+    "detail": "",
+    "phones": "",
+    "emails": "blraccounts@icai.org"
+   },
+   {
+    "group": "Administration",
+    "name": "Library",
+    "detail": "Timing: 8 am to 8 pm*",
+    "phones": "",
+    "emails": ""
+   },
+   {
+    "group": "Administration",
+    "name": "Security",
+    "detail": "",
+    "phones": "",
+    "emails": ""
+   }
+  ],
+  "note": "Library timing is 8 am to 8 pm. Timings can change.",
+  "forms": [
+   {
+    "title": "Branch application form (Vasanth Nagar)",
+    "link": "http://bangaloreicai.org/downloads/itt.pdf"
+   },
+   {
+    "title": "South Centre application form (Basavanagudi)",
+    "link": "http://bangaloreicai.org/downloads/ittsouth-1.pdf"
+   }
+  ]
+ }
+}
