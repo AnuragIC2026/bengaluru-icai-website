@@ -147,7 +147,8 @@ dialog .acts { margin-top: 20px; justify-content: flex-end; }
   .open .side { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax rgba(18,23,74,.5); }
   .menu { display: inline-flex; }
   .pub { padding: 10px 16px; flex-wrap: wrap; }
-  .pub .state { font-size: 14px; flex: 1; }
+  .pub .state { font-size: 14px; order: 1; flex: 1 0 100%; }
+  .pub .menu { margin-right: auto; }
   .in { padding: 20px 16px 60px; }
   .quick { grid-template-columns: minmax(0, 1fr); }
   .rows > li { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }

@@ -1,7 +1,7 @@
 name: Test site on GitHub Pages
 
-# Builds a copy of the website for review on GitHub Pages. The live site on the VPS is served
-# straight from the committed site/ folder and does not use this.
+# Builds a copy of the website for review on GitHub Pages. The live site on the VPS is built
+# by the website admin and does not use this.
 on:
   push:
     branches: [main]
@@ -29,6 +29,8 @@ jobs:
           PORTAL_API: ''
           PORTAL_ROUTER: hash
           INDEX: 'no'
+      # Demo of the website admin, with sample data, at /admin-demo. Only on this test copy.
+      - run: python3 admin/demo/build.py site
       - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages

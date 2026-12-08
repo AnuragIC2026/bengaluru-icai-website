@@ -35,6 +35,10 @@ npm start
 
 Open http://localhost:4100. `npm test` runs the tests.
 
+## Demo for the client
+
+The test site has a demo at `/admin-demo`: the real screens with sample data, running only in the visitor's browser. Nothing is saved and nothing is published. `demo/build.py` adds it in the GitHub Pages workflow. It is never part of the live server.
+
 ## Make something new editable
 
 1. Describe it in `src/schema.js`
