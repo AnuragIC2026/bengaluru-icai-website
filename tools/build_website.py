@@ -468,7 +468,7 @@ def home():
       <div class="wrap">
         <div>
           <span class="s-kick">Since 1962, the largest branch of ICAI</span>
-          <h1>Bengaluru's home for chartered accountants</h1>
+          <h1>Bengaluru's home for Chartered Accountants</h1>
           <p class="s-text">Seminars, study circles, CPE and student courses from ICAI Bengaluru Branch (SIRC).</p>
           <div class="s-btns"><a class="btn btn-grad" href="#events">See upcoming events</a><a class="btn btn-glass" href="https://cpe.icai.org/">Check your CPE hours</a></div>
         </div>
@@ -579,7 +579,7 @@ def home():
     <div class="centres">{centres}</div>
   </div>
 </section>'''
-    page('index.html', f'{BRANCH} | {INST}', 'The largest branch of ICAI: seminars, study circles, CPE, student courses and notices for chartered accountants in Bengaluru.', 'home', body, events=True)
+    page('index.html', f'{BRANCH} | {INST}', 'The largest branch of ICAI: seminars, study circles, CPE, student courses and notices for Chartered Accountants in Bengaluru.', 'home', body, events=True)
 
 
 # Inner pages live in website_pages.py and share the helpers above.

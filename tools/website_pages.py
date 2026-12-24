@@ -162,7 +162,7 @@ def about():
           ('Workshops', 'Hands-on learning across new areas of practice.', 'laptop'), ('Teleconferences', 'Learning that reaches members wherever they are.', 'tv'),
           ('Study circle meetings', 'Regular discussion and dialogue among peers.', 'book')]
     cards = ''.join(f'<div class="task"><span class="ic">{ic(icon)}</span><span><b>{e(t)}</b><small>{e(s)}</small></span></div>' for t, s, icon in do)
-    body = hero('About the branch', [('About', None)], 'The home of learning for chartered accountants in Bengaluru, and the largest branch of ICAI.',
+    body = hero('About the branch', [('About', None)], 'The home of learning for Chartered Accountants in Bengaluru, and the largest branch of ICAI.',
                 kick='Southern India Regional Council, since 1962', ctas=[('Read our story', '#story'), ('What we do', '#do')]) + f'''
 <section id="story" aria-labelledby="st-h"><div class="wrap story">
   <div class="story-photos">
@@ -178,7 +178,7 @@ def about():
   <div class="stat"><b data-to="3">3</b><span>Centres across the city</span></div>
 </div></section>
 <section class="events-sec" id="do" aria-labelledby="do-h"><div class="wrap">
-  <div class="sec-head"><div><span class="rule" aria-hidden="true"></span><h2 id="do-h">Learning for the CA community, all year round</h2><p>The branch runs programmes on topics of current professional interest for chartered accountants and students.</p></div></div>
+  <div class="sec-head"><div><span class="rule" aria-hidden="true"></span><h2 id="do-h">Learning for the CA community, all year round</h2><p>The branch runs programmes on topics of current professional interest for Chartered Accountants and students.</p></div></div>
   <div class="do five">{cards}</div>
 </div></section>
 <section aria-labelledby="ce-h"><div class="wrap">
