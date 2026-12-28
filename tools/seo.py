@@ -5,7 +5,7 @@ Descriptions stay under about 160.
 """
 S = f' | {BRANCH}'
 SEO = {
-    'index.html': (f'{BRANCH}: CPE events, seminars, CA courses', 'Official website of ICAI Bengaluru Branch (SIRC). CPE seminars, study circles, ITT, Orientation and GMCS courses for CAs and CA students in Bengaluru (Bangalore).'),
+    'index.html': (f'{BRANCH}: CPE events, seminars, CA courses', 'Official website of ICAI Bengaluru Branch (SIRC). CPE seminars, study circles, ITT, Orientation and MCS courses for CAs and CA students in Bengaluru (Bangalore).'),
     'about.html': ('About the branch, since 1962' + S, 'Set up in 1962, ICAI Bengaluru Branch (SIRC) is the largest branch of ICAI. Read its story, what it does for CAs and students, and where its three centres are.'),
     'committee.html': (f'Managing Committee {D["home"]["term"]}' + S, f'Chairperson, Vice-Chairman, Secretary, Treasurer and members of the Managing Committee of ICAI Bengaluru Branch (SIRC) for {D["home"]["term"]}.'),
     'roll-of-honour.html': ('Past Chairmen and Secretaries' + S, 'Roll of Honour: every Chairman and Secretary of ICAI Bengaluru Branch (SIRC) since 1962. Search by name or year.'),
@@ -34,7 +34,7 @@ SEO = {
     'ait-retest.html': ('Advanced ITT exam and re-test' + S, 'Who takes the AICITSS Advanced ITT test, how it is held, and the link to the ICAI exam portal for the re-test.'),
     'ait-certificate.html': ('Advanced ITT certificate' + S, 'How to download your AICITSS Advanced ITT certificate from the ICAI Cloud Campus portal after the course in Bengaluru.'),
     'orientation.html': ('ICITSS Orientation Course' + S, f'15 day ICITSS Orientation Course (OC) for CA students in Bengaluru: eligibility, timings, fee of Rs. {D["fees"]["orientation"]}, exemptions and registration.'),
-    'gmcs.html': ('GMCS course in Bengaluru' + S, f'General Management and Communication Skills (GMCS) course for CA students in Bengaluru: eligibility, 15 day schedule, fee of Rs. {D["fees"]["gmcs"]} and forms.'),
+    'mcs.html': ('MCS course in Bengaluru (formerly GMCS)' + S, f'Management and Communication Skills (MCS) course of Advanced ICITSS, formerly GMCS, for CA students in Bengaluru: eligibility, 15 day schedule, fee of Rs. {D["fees"]["gmcs"]} and forms.'),
     'newsletters.html': ('Branch newsletters (PDF)' + S, 'Read and download the monthly newsletter of ICAI Bengaluru Branch (SIRC): professional articles, branch news and upcoming CPE programmes.'),
     'background-materials.html': ('Seminar background materials' + S, 'Notes and presentations from CPE seminars at ICAI Bengaluru Branch (SIRC): Union Budget, FEMA, transfer pricing, standards on auditing and more.'),
     'annual-reports.html': ('Annual reports' + S, 'Annual reports and financial statements of ICAI Bengaluru Branch (SIRC).'),
@@ -42,7 +42,7 @@ SEO = {
     'icai-tube.html': ('CA seminar videos, ICAI Tube' + S, 'Watch recorded seminars, workshops and study circle meetings on GST, direct tax and international taxation from ICAI Bengaluru Branch (SIRC).'),
     'live-tv.html': ('Live TV' + S, 'Watch programmes of ICAI Bengaluru Branch (SIRC) live and send questions to the speakers.'),
     'contact.html': ('Contact, address and phone' + S, 'ICAI Bhawan, 16/O Millers Tank Bed Area, Vasanth Nagar, Bengaluru 560052. Phone 080 4394 4868. Maps for all three centres in the city.'),
-    'branch-contacts.html': ('Department phone numbers' + S, 'Phone numbers and emails for ITT, Orientation, GMCS, events, SICASA, accounts and other departments of ICAI Bengaluru Branch (SIRC).'),
+    'branch-contacts.html': ('Department phone numbers' + S, 'Phone numbers and emails for ITT, Orientation, MCS, events, SICASA, accounts and other departments of ICAI Bengaluru Branch (SIRC).'),
     '404.html': ('Page not found' + S, 'This page is not on the new website.'),
 }
 
@@ -85,7 +85,7 @@ COURSE_LD = {
     'itt.html': ('Information Technology Training (ITT), ICITSS', 'itt', ('vn', 'bg')),
     'advanced-itt.html': ('Advanced Information Technology Training, AICITSS', 'ait', ('rc',)),
     'orientation.html': ('ICITSS Orientation Course', 'orientation', ('vn',)),
-    'gmcs.html': ('General Management and Communication Skills (GMCS)', 'gmcs', ('vn',)),
+    'mcs.html': ('Management and Communication Skills (MCS)', 'gmcs', ('vn',)),
 }
 
 

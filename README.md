@@ -9,7 +9,7 @@ Built by IC Solutions. The event registration portal is a separate project: [ben
 38 pages covering every page of the reference site (icai-revamp.netlify.app):
 - about the branch, Managing Committee, Roll of Honour, Chairperson's desk, media corner, gallery
 - member and student events, MDP, FNFE, member courses
-- SICASA, ITT and Advanced ITT (registration, results, certificate, module test, re-test), Orientation, GMCS
+- SICASA, ITT and Advanced ITT (registration, results, certificate, module test, re-test), Orientation, MCS
 - newsletter and report libraries, ICAI Tube, Live TV
 - the four payment policies, contact and branch contacts
 - a 404 page for old links that no longer exist

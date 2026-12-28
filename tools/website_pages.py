@@ -82,7 +82,7 @@ GROUPS = {
     'ait': ('Advanced ITT', [('About the course', 'advanced-itt.html'), ('Registration', 'ait-registration.html'), ('Re-test', 'ait-retest.html'),
                              ('Certificate', 'ait-certificate.html')]),
     'courses': ('Student courses', [('IT Training (ITT)', 'itt.html'), ('Advanced ITT', 'advanced-itt.html'), ('Orientation Course', 'orientation.html'),
-                                    ('GMCS I and II', 'gmcs.html')]),
+                                    ('MCS course', 'mcs.html')]),
     'library': ('Library', [('Branch newsletters', 'newsletters.html'), ('SICASA newsletters', 'sicasa-newsletters.html'), ('Background materials', 'background-materials.html'),
                             ('Annual reports', 'annual-reports.html'), ('Activity reports', 'activity-reports.html'), ('ICAI Tube', 'icai-tube.html'), ('Live TV', 'live-tv.html')]),
     'contact': ('Contact', [('Contact us', 'contact.html'), ('Branch contacts', 'branch-contacts.html')]),
@@ -475,8 +475,8 @@ def oc_gmcs():
 <div class="prose wide" id="learn">{md(T["text"])}</div>
 <h2 class="h-sec">Application forms</h2>{files(T["forms"])}
 {ctas(("Register on the Cloud Campus portal", REG))}'''
-    course_page('gmcs.html', 'courses', 'General Management and Communication Skills', [('Students', None), ('GMCS', None)], 'A 15 day full time course for CA students in the last 12 months of practical training.',
-                'GMCS I and GMCS II', main, ctas_=[('Register on the portal', REG), ('What you will learn', '#learn')])
+    course_page('mcs.html', 'courses', 'Management and Communication Skills (MCS)', [('Students', None), ('MCS course', None)], 'A 15 day full time course for CA students in the last 12 months of practical training. It is part of Advanced ICITSS and was earlier called GMCS.',
+                'Advanced ICITSS, formerly GMCS', main, ctas_=[('Register on the portal', REG), ('What you will learn', '#learn')])
 
 
 # ---------- Library ----------

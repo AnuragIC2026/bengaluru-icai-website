@@ -139,7 +139,7 @@ MENU = [
                               ('Students events', 'student-events.html'), ('E-book', 'http://ebook.bangaloreicai.org/'), ('CA course', 'https://www.icai.org/post.html?post_id=254&c_id=109'),
                               ('Student forms', 'https://icai.org/new_post.html?post_id=721&c_id=120'),
                               ('#', 'Courses'), ('IT Training (ITT)', 'itt.html'), ('Advanced ITT', 'advanced-itt.html'), ('Orientation Course', 'orientation.html'),
-                              ('GMCS I and II', 'gmcs.html'), ('Online registration portal', 'https://www.icaionlineregistration.org/'), ('Registration letter', 'http://sircoficai.org/students/index.html'),
+                              ('MCS course', 'mcs.html'), ('Online registration portal', 'https://www.icaionlineregistration.org/'), ('Registration letter', 'http://sircoficai.org/students/index.html'),
                               ('#', 'ITT and Advanced ITT'), ('ITT registration', 'itt-registration.html'), ('ITT results', 'itt-results.html'), ('ITT certificate', 'itt-certificate.html'),
                               ('ITT module test and exam', 'itt-module-test.html'), ('Advanced ITT registration', 'ait-registration.html'), ('Advanced ITT re-test', 'ait-retest.html'),
                               ('Advanced ITT certificate', 'ait-certificate.html')], True),
@@ -153,7 +153,7 @@ COURSES = [
     ('IT Training (ITT)', f'₹{e(D["fees"]["itt"])}', 'The 100-hour ICITSS IT course with module tests', 'itt.html'),
     ('Advanced ITT', f'₹{e(D["fees"]["ait"])}', 'ERP audit, IT controls, Excel for audit, databases', 'advanced-itt.html'),
     ('Orientation Course', f'₹{e(D["fees"]["orientation"])}', 'Soft skills and orientation before articleship', 'orientation.html'),
-    ('GMCS I and II', f'₹{e(D["fees"]["gmcs"])}', 'Management and communication skills before qualifying', 'gmcs.html'),
+    ('MCS course', f'₹{e(D["fees"]["gmcs"])}', 'Management and Communication Skills, part of Advanced ICITSS', 'mcs.html'),
 ]
 
 HELP = {
@@ -170,7 +170,7 @@ HELP = {
         ('laptop', 'IT Training (ITT)', f'15 days, ₹{D["fees"]["itt"]}', 'itt.html'),
         ('cpu', 'Advanced ITT', f'15 days, ₹{D["fees"]["ait"]}', 'advanced-itt.html'),
         ('compass', 'Orientation Course', f'15 days, ₹{D["fees"]["orientation"]}', 'orientation.html'),
-        ('mic', 'GMCS I and II', f'15 days, ₹{D["fees"]["gmcs"]}', 'gmcs.html'),
+        ('mic', 'MCS course', f'15 days, ₹{D["fees"]["gmcs"]}', 'mcs.html'),
         ('heart', 'Find a mentor', 'Guidance from experienced CAs', 'http://mentors.bangaloreicai.org/'),
     ]),
     'other': ('Everyone else', [
