@@ -190,7 +190,7 @@ QUICK = [('globe', 'ICAI', 'https://www.icai.org/'), ('headset', 'ICAI Call Saha
 
 CENTRES = [
     ('Vasanth Nagar (ICAI Bhawan)', 'ICAI Bhawan, 16/O Millers Tank Bed Area, Vasanth Nagar, Bengaluru 560052', '',
-     'https://www.google.com/maps/search/?api=1&query=ICAI%20Bhawan%2C%2016%20Millers%20Tank%20Bed%20Area%2C%20Vasanth%20Nagar%2C%20Bengaluru%20560052'),
+     'https://www.google.com/maps/search/?api=1&query=ICAI%20Bhawan%2C%2016%2FO%20Millers%20Tank%20Bed%20Area%2C%20Vasanth%20Nagar%2C%20Bengaluru%20560052'),
     ('Basavanagudi (South Centre)', 'Sanjay Towers, 216 Subbarama Chetty Road, Basavanagudi, Bengaluru 560004', '',
      'https://www.google.com/maps/search/?api=1&query=Sanjay%20Towers%2C%20216%20Subbarama%20Chetty%20Road%2C%20Basavanagudi%2C%20Bengaluru%20560004'),
     ('Race Course Road Centre', '29/1 Race Course Road, Gandhi Nagar, Bengaluru 560002', '',
