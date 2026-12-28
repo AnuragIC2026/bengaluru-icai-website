@@ -19,6 +19,18 @@
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu')
       document.body.style.overflow = open ? 'hidden' : ''
+      // Keyboard: opening moves focus into the drawer, closing brings it back to this button
+      if (open) { const first = $('.nav .nav-top', head); if (first) first.focus() } else burger.focus()
+    })
+    // While the drawer is open, Tab cycles through the drawer and the close button only
+    head.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !head.classList.contains('menu-open')) return
+      const items = [...$$('.nav a, .nav button', head)].filter((x) => x.offsetParent !== null)
+      items.push(burger)
+      const i = items.indexOf(document.activeElement)
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 || i < 0 ? 0 : i + 1)
+      e.preventDefault()
+      items[next].focus()
     })
     // A tap on the dimmed page behind the drawer closes it (the dim layer belongs to .head itself)
     head.addEventListener('click', (e) => { if (e.target === head && head.classList.contains('menu-open')) burger.click() })

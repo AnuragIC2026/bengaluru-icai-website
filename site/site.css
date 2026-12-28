@@ -671,7 +671,7 @@ section { padding: 84px 0; position: relative; }
 .steps b { display: block; font-size: 17px; } .steps span { color: var(--muted); }
 
 /* tools: search, filters, tables */
-.tool-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.tool-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .search { position: relative; flex: 1 1 300px; max-width: 460px; }
 .search svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); }
 .search input { width: 100%; font: inherit; font-size: 15.5px; padding: 12px 14px 12px 42px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
@@ -958,3 +958,22 @@ dialog.lb::backdrop { background: rgba(10,12,34,.88); backdrop-filter: blur(6px)
 .live-card.on .live-dot { background: #FF4D5E; box-shadow: 0 0 0 6px rgba(255,77,94,.28); }
 /* Photos of any shape stay inside the round frame */
 .p-av.has-photo img { position: absolute; inset: 0; }
+
+/* ---------- bigger tap areas on phones and tablets (about 44px tall), same look ---------- */
+@media (max-width: 1100px) {
+  .util a { min-height: 40px; }
+  .util .soc a { min-width: 40px; justify-content: center; }
+  .tk-all { padding: 10px 0; }
+  .ev h3 a, .wk-date + div a { display: inline-block; padding: 4px 0; }
+  .dir td a { display: inline-block; padding: 7px 0; }
+  .cinfo a { display: inline-block; padding: 6px 0; }
+}
+@media (max-width: 1100px) {
+  .foot ul { gap: 0; }
+  .foot ul a, .foot address a { display: inline-block; padding: 9px 0; }
+}
+@media (max-width: 760px) {
+  /* hero dots keep their size, but the area you can tap is 30px */
+  .s-tabs { gap: 2px; }
+  .s-tabs button { box-sizing: content-box; padding: 10px; background-clip: content-box; }
+}

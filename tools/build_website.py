@@ -308,7 +308,7 @@ def topbar(active):
         sub = f'<small>{e(line)}</small>' if line else ''
         items.append(f'<li class="has-drop{" wide-li" if wide else ""}"><button class="nav-top" type="button" aria-expanded="false"{cur}>{mi}<span class="mt">{label} {sub}</span>{ic("chev")}</button><ul class="drop{" wide" if wide else ""}">{drop}</ul></li>')
     return f'''
-<div class="util"><div class="wrap">
+<div class="util" role="region" aria-label="Contacts and quick links"><div class="wrap">
   <div class="util-l"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></div>
   <div class="util-r">
     <a href="index.html#events">Upcoming events {count_badge("badge", "open")}</a>
@@ -320,7 +320,7 @@ def topbar(active):
 </div></div>
 <header class="head">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="{BRANCH}, home">
+    <a class="brand" href="index.html" aria-label="{BRANCH}, {INST}, home">
       <img src="img/icai-emblem.png" alt="ICAI emblem" width="66" height="64">
       <span class="divider" aria-hidden="true"></span>
       <span class="brand-text"><b>{BRANCH}</b><span>{INST}</span></span>
@@ -508,6 +508,7 @@ def home():
   <a class="tk-all" href="#notices">All notices</a>
 </div></div>
 
+<h1 class="sr-only">Bengaluru's home for Chartered Accountants: {BRANCH}</h1>
 <section class="slider" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides">
 {lead_slides}    <div class="slide s-welcome{"" if n_lead else " on"}" aria-roledescription="slide" aria-label="{n_lead + 1} of {slide_tabs.count("<button")}, Welcome">
@@ -515,7 +516,7 @@ def home():
       <div class="wrap">
         <div>
           <span class="s-kick">Since 1962, the largest branch of ICAI</span>
-          <h1>Bengaluru's home for Chartered Accountants</h1>
+          <p class="s-title">Bengaluru's home for Chartered Accountants</p>
           <p class="s-text">Seminars, study circles, CPE and student courses from ICAI Bengaluru Branch (SIRC).</p>
           <div class="s-btns"><a class="btn btn-grad" href="#events">See upcoming events</a><a class="btn btn-glass" href="https://cpe.icai.org/">Check your CPE hours</a></div>
         </div>
