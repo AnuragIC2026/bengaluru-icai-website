@@ -248,7 +248,7 @@ def media():
 
     def clip(m):
         day = nice_date(m['date'])
-        return f'<a class="clip" href="{e(m["image"]["src"])}" data-lb data-cap="{e(m["paper"])}, {day}" data-grp="{e(m["paper"])}">{figimg(m["image"], m["paper"] + " clipping, " + day)}<span class="clip-tx"><b>{e(m["paper"])}</b><small>{day}</small></span></a>'
+        return f'<a class="clip" href="{e(m["image"]["src"])}" data-lb data-cap="{e(m["paper"])}, {day}" data-grp="{e(m["paper"])}">{figimg(m["image"], m.get("alt") or (m["paper"] + " clipping, " + day))}<span class="clip-tx"><b>{e(m["paper"])}</b><small>{day}</small></span></a>'
     cards = ''.join(clip(m) for m in D['media'])
     body = hero('Media corner', [('About', 'about.html'), ('Media corner', None)], 'The branch in the press: newspaper clippings from Deccan Herald, Times of India and more.',
                 kick='In the news', tone='teal') + f'''
@@ -260,7 +260,7 @@ def media():
 
 
 def gallery():
-    items = ''.join(f'<a class="gi" href="{e(g["image"]["src"])}" data-lb data-cap="{e(g["caption"])}" data-text="{e(g["caption"].lower())}">{figimg(g["image"], "Photo: " + g["caption"])}<span aria-hidden="true">{e(g["caption"])}</span></a>' for g in D['gallery'])
+    items = ''.join(f'<a class="gi" href="{e(g["image"]["src"])}" data-lb data-cap="{e(g["caption"])}" data-text="{e(g["caption"].lower())}">{figimg(g["image"], g.get("alt") or ("Photo: " + g["caption"]))}<span aria-hidden="true">{e(g["caption"])}</span></a>' for g in D['gallery'])
     body = hero('Branch gallery', [('About', 'about.html'), ('Gallery', None)], 'Seminars, conferences, celebrations and milestones: the branch in pictures.',
                 kick='Photo albums', tone='violet') + f'''
 <section aria-label="Photos"><div class="wrap">

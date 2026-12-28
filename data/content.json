@@ -531,7 +531,8 @@
     "src": "img/gallery/98061d4e-861a-4772-afd8-72fa22d7e7f3.webp",
     "w": 448,
     "h": 298
-   }
+   },
+   "alt": "Nirmala Sitharaman with branch office bearers on the stage at S. Narayanan Auditorium, next to the traditional lamp"
   },
   {
    "caption": "Ms. Nirmala Sitharaman, Minister of Finance and Minister of Corporate Affairs. Visit at Bengaluru Branch (SIRC)",
@@ -539,7 +540,8 @@
     "src": "img/gallery/763e331f-45a3-414d-af2d-f5a158b77f1f.webp",
     "w": 448,
     "h": 298
-   }
+   },
+   "alt": "Union Finance Minister Nirmala Sitharaman speaking from the dais at S. Narayanan Auditorium, with branch office bearers seated beside her"
   },
   {
    "caption": "ICAI President, CA. Ranjeet Kumar Agarwal, Press conference on Startup Sphere Meet in Bengaluru Branch",
@@ -707,7 +709,8 @@
     "src": "img/gallery/0b7839fc-6a05-4a84-b303-d9dae1994a56.webp",
     "w": 448,
     "h": 264
-   }
+   },
+   "alt": "Group photo with a memento at the 3 day Residential Refresher Course in Madikeri"
   },
   {
    "caption": "CA Day 2022",
@@ -739,7 +742,8 @@
     "src": "img/gallery/46981d2a-e027-476d-a27f-9497c1e7f94f.webp",
     "w": 448,
     "h": 264
-   }
+   },
+   "alt": "A second group photo of the participants at the Madikeri Residential Refresher Course"
   },
   {
    "caption": "Shuttle Badminton Tournament CAs Jointly with Income Tax Department",
@@ -819,7 +823,8 @@
     "src": "img/gallery/70fecbae-1946-4c79-8370-62176bc3eb89.jpg",
     "w": 448,
     "h": 202
-   }
+   },
+   "alt": "Speakers and office bearers in a group photo at the Bank Branch Audit seminar"
   },
   {
    "caption": "GST Conference - News coverage for 10 & 11th Dec",
@@ -907,7 +912,8 @@
     "src": "img/gallery/29242f97-47b7-481b-b037-941770b27db0.webp",
     "w": 448,
     "h": 204
-   }
+   },
+   "alt": "Speakers and office bearers at the lamp lighting of the One Day Seminar on Bank Branch Audit"
   },
   {
    "caption": "Vaccination Drive for Senior CA Members at Vikram Hospital",
@@ -1131,7 +1137,8 @@
     "src": "img/gallery/53269f95-ce2b-4d5b-9690-4799ad76b804.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "alt": "Lamp lighting on stage at the Vidwath Sabha seminar on annual returns and GSTR 9"
   },
   {
    "caption": "Half a day Awareness Programme on UDIN.",
@@ -1171,7 +1178,8 @@
     "src": "img/gallery/dfbbb2f7-aeb0-474f-abb8-85cdb66874b5.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "alt": "A second photo of the lamp lighting at the Vidwath Sabha GSTR 9 seminar"
   },
   {
    "caption": "MANTHANA - Half day Seminar on Audit Quality Issues and Indicators.",
@@ -1248,40 +1256,44 @@
  ],
  "media": [
   {
-   "paper": "Deccan Herald",
-   "date": "2024-05-23",
+   "paper": "Sakshi",
+   "date": "2024-05-24",
    "image": {
     "src": "img/media/a59fce1c-1635-4cb9-a07c-4ce86fd47f39.webp",
     "w": 420,
     "h": 926
-   }
+   },
+   "alt": "Sakshi report headlined India leads in Chartered Accountants, with a photo of the lamp lighting at the press meet"
   },
   {
-   "paper": "Deccan Herald",
-   "date": "2024-05-23",
+   "paper": "Telugu newspaper",
+   "date": "2024-05-24",
    "image": {
     "src": "img/media/cf9a5959-04d3-432b-8b6c-b19f90cf7f72.webp",
     "w": 720,
     "h": 1440
-   }
+   },
+   "alt": "Telugu newspaper page of 24 May 2024 with a report and photo of the ICAI Startup Sphere press meet"
   },
   {
-   "paper": "Deccan Herald",
+   "paper": "Kannada newspaper",
    "date": "2024-05-23",
    "image": {
     "src": "img/media/63d2455a-bd7b-49f6-9a9e-40954bc4c994.webp",
     "w": 1079,
     "h": 1125
-   }
+   },
+   "alt": "Kannada newspaper report on the three day Startup Sphere event from 27 June, with a photo of office bearers at the press meet"
   },
   {
-   "paper": "Deccan Herald",
+   "paper": "Kannada Prabha",
    "date": "2024-05-23",
    "image": {
     "src": "img/media/5d9da66d-7d6d-4f5d-8af1-a332b1214cc6.webp",
     "w": 932,
     "h": 617
-   }
+   },
+   "alt": "Kannada Prabha report headlined ICAI Startup Sphere in June, with a photo of the lamp lighting at the press meet"
   },
   {
    "paper": "Deccan Herald",
@@ -1293,13 +1305,14 @@
    }
   },
   {
-   "paper": "Deccan Herald",
+   "paper": "Times of India",
    "date": "2024-04-22",
    "image": {
     "src": "img/media/22b843c9-589e-4b25-98b7-477fbc7d0024.webp",
     "w": 724,
     "h": 1024
-   }
+   },
+   "alt": "Times of India report headlined FM hits out at opposition, on the Finance Minister speaking in Bengaluru"
   },
   {
    "paper": "Times of India",
@@ -1311,13 +1324,14 @@
    }
   },
   {
-   "paper": "Deccan Herald",
+   "paper": "Vijay Karnataka",
    "date": "2024-04-22",
    "image": {
     "src": "img/media/8ddadf5e-5bc4-4d2b-bc29-ffeb7af3109c.jpg",
     "w": 1024,
     "h": 724
-   }
+   },
+   "alt": "Vijay Karnataka report headlined Business friendly tax system in place, with a photo of Nirmala Sitharaman speaking at the ICAI interaction"
   },
   {
    "paper": "Deccan Herald",
@@ -1326,7 +1340,8 @@
     "src": "img/media/2a905300-3daa-4103-bab1-03f081c3be66.jpg",
     "w": 724,
     "h": 1024
-   }
+   },
+   "alt": "Deccan Herald report headlined Angel tax helps in identifying shell companies, here to stay: FM, on her talk at an ICAI event in Bengaluru"
   },
   {
    "paper": "Times of India",
