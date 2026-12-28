@@ -71,6 +71,19 @@ Settings, all optional. The defaults are for the live server:
 
 Commit the built `site/` folder after a change. On the VPS the admin runs this build itself.
 
+## Old files (PDFs from the old site)
+
+`deploy/old-files.txt` lists the 26 old files the site links to at their old addresses: newsletters, activity reports, ITT study material, a form and the Budget 2025 slides. All 26 are in the backup of the old site. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`:
+
+```powershell
+$src = 'D:\ICAI\2accab07-11e2-4cbb-9726-0dca01731861\bangaloreicai.org\httpdocs'
+Get-Content .\deploy\old-files.txt | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object {
+  $to = Join-Path 'C:\old-files' $_; New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
+  Copy-Item (Join-Path $src $_) $to }
+```
+
+Upload the folder to `/var/lib/bengaluru-icai-website/old` on the VPS (owner `icaisite`), then scan it: `sudo clamscan -r -i /var/lib/bengaluru-icai-website/old`. The old hosting account had a backdoor, so don't skip the scan.
+
 ## Query form on the contact page
 
 The one place where the public website accepts data. `admin/src/forms.js` is a small separate service (systemd unit `icai-website-forms`, port 4101) that:

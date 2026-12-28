@@ -30,10 +30,18 @@ jobs:
       - name: Copy the live event list
         run: |
           mkdir -p "$RUNNER_TEMP/ev"
-          if curl -fsS --max-time 30 -H 'Accept: application/json' https://event.bangaloreicai.org/api/events -o "$RUNNER_TEMP/ev/live.json" \
-             && python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d,list) and d and all("id" in x and "startDate" in x for x in d)' "$RUNNER_TEMP/ev/live.json"; then
-            echo "SITE_EVENTS=$RUNNER_TEMP/ev/live.json" >> "$GITHUB_ENV"
-            echo "Using the live list"
+          ok() { python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d,list) and d and all("id" in x and "startDate" in x for x in d)' "$1" 2>/dev/null; }
+          # The portal's server does not answer some GitHub machines, so try three times
+          for n in 1 2 3; do
+            if curl -fsS --max-time 20 -H 'Accept: application/json' https://event.bangaloreicai.org/api/events -o "$RUNNER_TEMP/ev/live.json" && ok "$RUNNER_TEMP/ev/live.json"; then
+              echo "SITE_EVENTS=$RUNNER_TEMP/ev/live.json" >> "$GITHUB_ENV"; echo "Using the live list"; exit 0
+            fi
+            sleep 15
+          done
+          # Still nothing: keep the list the test copy showed last time, rather than the old backup list
+          if git fetch -q --depth=1 origin gh-pages && git show FETCH_HEAD:events.js | sed -n 's/^window.SITE_EVENTS = //p' > "$RUNNER_TEMP/ev/last.json" && ok "$RUNNER_TEMP/ev/last.json"; then
+            echo "SITE_EVENTS=$RUNNER_TEMP/ev/last.json" >> "$GITHUB_ENV"
+            echo "::warning::The portal did not answer, so the test copy keeps the event list from its last build"
           else
             echo "::warning::The portal did not answer, so the test copy uses data/events.json"
           fi

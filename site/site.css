@@ -25,6 +25,8 @@
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --shadow: 0 1px 0 rgba(23, 29, 82, .04), 0 18px 40px -24px rgba(23, 29, 82, .35);
 }
+/* Anything the scripts hide stays hidden, whatever display a component sets (gallery search, media filter) */
+[hidden] { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 body { margin: 0; font-family: var(--font); font-size: 16.5px; line-height: 1.6; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: clip; }

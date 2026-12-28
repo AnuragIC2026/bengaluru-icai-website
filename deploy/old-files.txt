@@ -1,0 +1,29 @@
+# Old files the new site still links to, at their old addresses.
+# They come from the backup of the old site (httpdocs folder). Copy each one to
+# /var/lib/bengaluru-icai-website/old/<same path> on the VPS, then scan them with ClamAV.
+/assets/uploads/newsletters/108723f6-ecff-4741-8aa1-7ff8314af5e7.pdf
+/assets/uploads/newsletters/200b10f9-e871-43b0-996f-a2f009e2c807.pdf
+/assets/uploads/newsletters/343299ed-0f02-4aa1-ab86-3be0b5093ca9.pptx
+/assets/uploads/newsletters/7eb07b9a-efb1-4312-adc2-5ab3ae93d6be.pdf
+/assets/uploads/newsletters/ca9b3824-719d-40b1-a09d-435c393067dd.pdf
+/assets/uploads/newsletters/ddc72f75-9e56-41bd-a416-1dee058ed3ad.pdf
+/assets/uploads/newsletters/f9c6c72d-26ef-4273-b15f-c30b75670fbd.pdf
+/assets/uploads/newsletters/fd8e3e04-1f9d-479b-a9b2-ce51678a5143.pdf
+/downloads/itt.pdf
+/downloads/ittsouth-1.pdf
+/images/icons/Activity Report/Activity Report 2011.pdf
+/images/icons/Activity Report/Activity Report 2012.pdf
+/images/icons/Activity Report/Activity Report 2013.pdf
+/images/icons/Activity Report/Activity Report 2014.pdf
+/images/icons/Activity Report/Activity Report 2015.pdf
+/images/icons/Activity Report/Activity Report 2016.pdf
+/images/icons/Application Forms/new GMCS Application form.pdf
+/images/icons/ITT/1. Computer Fundamental.pdf
+/images/icons/ITT/2. Operating System.pdf
+/images/icons/ITT/3.1.MS_Word_2010.pdf
+/images/icons/ITT/3.2.MS_Excel 2010.pdf
+/images/icons/ITT/3.3.MS_PPT_2010.pdf
+/images/icons/ITT/3.4.MS_Access 2010.pdf
+/images/icons/ITT/4. Core Banking Solution.pdf
+/images/icons/ITT/5. Computer Assisted Audit Technique (CAAT).pdf
+/images/icons/ITT/6. Accounting Package.pdf

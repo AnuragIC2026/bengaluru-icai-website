@@ -491,7 +491,7 @@ def lib_page(fname, kind, items, title, intro, kick, label):
         kind_lbl = 'Download PDF' if link.lower().endswith('.pdf') else 'Open'
         cards.append(f'<a class="book" href="{e(link)}"><span class="book-cv">{cover}</span><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b><span class="dl">{kind_lbl} {ic("right")}</span></span></a>')
     grid = f'<div class="docs">{"".join(cards)}</div>' if kind == 'background' else f'<div class="books">{"".join(cards)}</div>'
-    main = f'''<div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search</span><input type="search" placeholder="Search by keyword" data-search="#lib > *"></label><span class="muted count">{len(items)} items</span></div>
+    main = f'''<div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search</span><input type="search" placeholder="Search by keyword" data-search="#lib .book, #lib .doc"></label><span class="muted count" data-count-of="#lib .book, #lib .doc">{len(items)} items</span></div>
 <div id="lib">{grid}</div><p class="empty-msg" hidden>Nothing matches your search.</p>
 {note('Looking for an older issue? <a href="branch-contacts.html">Ask the branch office</a>.')}'''
     crumbs = [('Students', None), ('SICASA', 'sicasa.html'), (title, None)] if kind == 'sicasa' else [('Resources', None), (title, None)]
@@ -534,7 +534,7 @@ def live_tv():
 <h2 class="h-sec">Post your questions</h2><p class="muted">Ask the speaker a question about the live session. All fields are required. Sending opens your email app with the question filled in.</p>
 {mailform("lt", "bangalore@icai.org", "Question for Live TV", [("name", "Name", "text"), ("mobile", "Mobile", "tel"), ("email", "Email", "email"), ("question", "Question", "textarea")], "Send question")}
 <p class="muted small">You can also send queries to <a href="mailto:bangalore@icai.org">bangalore@icai.org</a>.</p>
-<div class="card"><h3>Disclaimer</h3><p class="muted small">The views &amp; opinions expressed in the media or articles on this website are those of Speakers / Authors / Candidate &amp; do not necessarily reflect or represent the views &amp; opinions held by Bengaluru Branch of SIRC of ICAI. We do not entertain any of the comments from viewers. Of course, suggestions if any can be shared to us separately.</p></div>'''
+<div class="card"><h3>Disclaimer</h3><p class="muted small">The views &amp; opinions expressed in the media or articles on this website are those of Speakers / Authors / Candidate &amp; do not necessarily reflect or represent the views &amp; opinions held by ICAI Bengaluru Branch (SIRC). We do not entertain any of the comments from viewers. Of course, suggestions if any can be shared to us separately.</p></div>'''
     body = hero('Live TV', [('Resources', None), ('Live TV', None)], 'Watch branch programmes live and send your questions to the speakers.', kick='Live now' if on else 'Offline right now', tone='rose') + layout(main, 'library', 'live-tv.html')
     page('live-tv.html', f'Live TV | {BRANCH}', 'Live broadcasts of programmes of ICAI Bengaluru Branch (SIRC).', 'resources', body)
 

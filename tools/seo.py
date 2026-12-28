@@ -34,7 +34,7 @@ SEO = {
     'ait-retest.html': ('Advanced ITT exam and re-test' + S, 'Who takes the AICITSS Advanced ITT test, how it is held, and the link to the ICAI exam portal for the re-test.'),
     'ait-certificate.html': ('Advanced ITT certificate' + S, 'How to download your AICITSS Advanced ITT certificate from the ICAI Cloud Campus portal after the course in Bengaluru.'),
     'orientation.html': ('ICITSS Orientation Course' + S, f'15 day ICITSS Orientation Course (OC) for CA students in Bengaluru: eligibility, timings, fee of Rs. {D["fees"]["orientation"]}, exemptions and registration.'),
-    'mcs.html': ('MCS course in Bengaluru (formerly GMCS)' + S, f'Management and Communication Skills (MCS) course of Advanced ICITSS, formerly GMCS, for CA students in Bengaluru: eligibility, 15 day schedule, fee of Rs. {D["fees"]["gmcs"]} and forms.'),
+    'mcs.html': ('MCS course in Bengaluru (formerly GMCS)' + S, f'Management and Communication Skills (MCS) course of Advanced ICITSS, formerly GMCS, for CA students in Bengaluru: eligibility, schedule, fee of Rs. {D["fees"]["gmcs"]} and forms.'),
     'newsletters.html': ('Branch newsletters (PDF)' + S, 'Read and download the monthly newsletter of ICAI Bengaluru Branch (SIRC): professional articles, branch news and upcoming CPE programmes.'),
     'background-materials.html': ('Seminar background materials' + S, 'Notes and presentations from CPE seminars at ICAI Bengaluru Branch (SIRC): Union Budget, FEMA, transfer pricing, standards on auditing and more.'),
     'annual-reports.html': ('Annual reports' + S, 'Annual reports and financial statements of ICAI Bengaluru Branch (SIRC).'),
