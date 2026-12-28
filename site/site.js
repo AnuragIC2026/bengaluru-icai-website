@@ -186,7 +186,8 @@
   const students = live.filter((e) => e.student)
   fill('ev-members', members, 'No member events are open right now. New events are added here as soon as they open.', pastFor(false))
   fill('ev-students', students, 'No student events are open right now. SICASA events are added here as soon as they open.', pastFor(true))
-  const setCount = (sel, n) => $$(sel).forEach((el) => (el.textContent = n))
+  // a 0 is left out: an empty badge reads better than "0"
+  const setCount = (sel, n) => $$(sel).forEach((el) => { el.textContent = n ? String(n) : ''; el.hidden = !n })
   setCount('[data-count="members"]', members.filter((e) => !e.closed).length)
   setCount('[data-count="students"]', students.filter((e) => !e.closed).length)
   setCount('[data-count="open"]', live.filter((e) => !e.closed).length)

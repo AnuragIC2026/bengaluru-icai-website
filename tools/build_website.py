@@ -279,6 +279,13 @@ MENU_META = {'About': ('home', 'Branch, committee, gallery'), 'Members': ('users
              'Contact': ('phone', 'Address, phone, people')}
 
 
+def count_badge(cls, kind):
+    """Number of open events. Left out when it is 0, because a 0 makes the branch look idle. site.js updates it."""
+    xs = [x for x in EVENTS if x.get('status') != 'closed' and (kind == 'open' or x['_student'] == (kind == 'students'))]
+    n = len(xs)
+    return f'<span class="{cls}" data-count="{kind}"{"" if n else " hidden"}>{n or ""}</span>'
+
+
 def newsletter_signup():
     if not NEWSLETTER_FORM:
         return '<div><h2>Branch newsletter</h2><p>Monthly news and upcoming programmes from the branch.</p><p><a class="more" href="newsletters.html">Read the newsletters ' + ic("right") + '</a></p></div>'
@@ -302,7 +309,7 @@ def topbar(active):
 <div class="util"><div class="wrap">
   <div class="util-l"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></div>
   <div class="util-r">
-    <a href="index.html#events">Upcoming events <span class="badge" data-count="open">0</span></a>
+    <a href="index.html#events">Upcoming events {count_badge("badge", "open")}</a>
     <a href="live-tv.html">{ic("tv")}Live TV</a>
     <a href="http://jobportal.bangaloreicai.org/">{ic("briefcase")}Job portal</a>
     <a class="ssp" href="https://eservices.icai.org/">{ic("login")}SSP Login</a>
@@ -558,8 +565,8 @@ def home():
       <div class="sec-head">
         <div><span class="rule" aria-hidden="true"></span><h2 id="ev-h">Upcoming events</h2><p>Fees, CPE hours and seats are on each event page.</p></div>
         <div class="seg" role="tablist" aria-label="Events for" data-tabs>
-          <button role="tab" id="et-m" aria-controls="evp-m" aria-selected="true">Members <span class="cnt" data-count="members">0</span></button>
-          <button role="tab" id="et-s" aria-controls="evp-s" aria-selected="false" tabindex="-1">Students <span class="cnt" data-count="students">0</span></button>
+          <button role="tab" id="et-m" aria-controls="evp-m" aria-selected="true">Members {count_badge("cnt", "members")}</button>
+          <button role="tab" id="et-s" aria-controls="evp-s" aria-selected="false" tabindex="-1">Students {count_badge("cnt", "students")}</button>
         </div>
       </div>
       <div id="evp-m" role="tabpanel" aria-labelledby="et-m"><ul class="ev-list" id="ev-members">{event_list(False)}</ul></div>
