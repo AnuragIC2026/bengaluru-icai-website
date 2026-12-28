@@ -89,6 +89,7 @@ P = {
     'android': '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
     'cal': '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
     'chev': '<path d="m6 9 6 6 6-6"/>',
+    'home': '<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',
     'right': '<path d="m9 18 6-6-6-6"/>',
     'left': '<path d="m15 18-6-6 6-6"/>',
     'menu': '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -269,12 +270,21 @@ def head(name):
 <a class="skip" href="#main">Skip to content</a>'''
 
 
+# Icon and one line under each main menu item. Shown only in the phone and tablet menu.
+MENU_META = {'About': ('home', 'Branch, committee, gallery'), 'Members': ('users', 'Events, CPE, MDP, forms'),
+             'Students': ('cap', 'SICASA, ITT, courses'), 'Resources': ('book', 'Newsletters, videos, reports'),
+             'Contact': ('phone', 'Address, phone, people')}
+
+
 def topbar(active):
     items = []
     for label, key, links, wide in MENU:
         drop = ''.join(f'<li class="drop-h">{e(h)}</li>' if t == '#' else f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in links)
         cur = ' aria-current="page"' if key == active else ''
-        items.append(f'<li class="has-drop{" wide-li" if wide else ""}"><button class="nav-top" type="button" aria-expanded="false"{cur}>{label}{ic("chev")}</button><ul class="drop{" wide" if wide else ""}">{drop}</ul></li>')
+        icon, line = MENU_META.get(label, ('', ''))
+        mi = f'<span class="mi mi-{label.lower()}" aria-hidden="true">{ic(icon)}</span>' if icon else ''
+        sub = f'<small>{e(line)}</small>' if line else ''
+        items.append(f'<li class="has-drop{" wide-li" if wide else ""}"><button class="nav-top" type="button" aria-expanded="false"{cur}>{mi}<span class="mt">{label}{sub}</span>{ic("chev")}</button><ul class="drop{" wide" if wide else ""}">{drop}</ul></li>')
     return f'''
 <div class="util"><div class="wrap">
   <div class="util-l"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></div>
@@ -296,6 +306,7 @@ def topbar(active):
     <nav class="nav" aria-label="Main">
       <ul>{"".join(items)}</ul>
       <a class="btn btn-primary nav-cta" href="{PORTAL}">{ic("cal")}Register for events</a>
+      <div class="nav-contact"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></div>
     </nav>
     <a class="btn btn-primary head-cta" href="{PORTAL}">{ic("cal")}Register</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">{ic("menu")}</button>

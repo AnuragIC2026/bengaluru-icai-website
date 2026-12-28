@@ -20,6 +20,12 @@
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu')
       document.body.style.overflow = open ? 'hidden' : ''
     })
+    // A tap on the dimmed page behind the drawer closes it (the dim layer belongs to .head itself)
+    head.addEventListener('click', (e) => { if (e.target === head && head.classList.contains('menu-open')) burger.click() })
+    // Turning a tablet or widening the window past the phone menu closes it, so the page can scroll again
+    const wide = window.matchMedia('(min-width: 1101px)')
+    const onWide = () => { if (wide.matches && head.classList.contains('menu-open')) burger.click() }
+    if (wide.addEventListener) wide.addEventListener('change', onWide)
   }
   $$('.nav li.has-drop > .nav-top').forEach((btn) => {
     btn.addEventListener('click', () => {
