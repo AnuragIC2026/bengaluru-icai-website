@@ -57,6 +57,7 @@ Settings, all optional. The defaults are for the live server:
 | Setting | Default | What it does |
 |---|---|---|
 | `PORTAL_URL` | `https://event.bangaloreicai.org/` | where the Register buttons go |
+| `NEWSLETTER_FORM` | empty | `demo` shows the newsletter signup form. Leave it empty on the live site until the signup is connected to a mailing list (phase 2). |
 | `PORTAL_API` | same as `PORTAL_URL` | where the live events list comes from. Empty means the fallback copy only |
 | `PORTAL_ROUTER` | `browser` | `browser` for clean portal addresses (`/event/123`), `hash` for the GitHub Pages test portal (`/#/event/123`) |
 | `SITE_URL` | `https://bangaloreicai.org` | used for canonical links and the sitemap |

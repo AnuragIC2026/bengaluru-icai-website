@@ -43,6 +43,7 @@ jobs:
           PORTAL_URL: https://event.bangaloreicai.org/
           PORTAL_API: ''
           INDEX: 'no'
+          NEWSLETTER_FORM: demo
       # Demo of the website admin, with sample data, at /admin-demo. Only on this test copy.
       - run: python3 admin/demo/build.py site
       - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0

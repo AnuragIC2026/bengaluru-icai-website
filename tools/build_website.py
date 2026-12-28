@@ -32,6 +32,9 @@ PORTAL_ROUTER = os.environ.get('PORTAL_ROUTER', 'browser')
 # Live address, used for canonical links and the sitemap. INDEX=no keeps test copies out of Google.
 SITE_URL = os.environ.get('SITE_URL', 'https://bangaloreicai.org').rstrip('/')
 INDEX = os.environ.get('INDEX', 'yes').lower() not in ('no', '0', 'false')
+# The newsletter signup isn't connected to a mailing list yet (phase 2), so the live site leaves the form out.
+# NEWSLETTER_FORM=demo shows it, for the test copy.
+NEWSLETTER_FORM = os.environ.get('NEWSLETTER_FORM', '').lower() == 'demo'
 # Pages and PDFs that still live on the old site. If the old site moves to a subdomain when bangaloreicai.org
 # switches to the new server, set OLD_SITE (for example https://old.bangaloreicai.org) and every old link follows.
 OLD = os.environ.get('OLD_SITE', 'https://bangaloreicai.org').rstrip('/')
@@ -276,6 +279,16 @@ MENU_META = {'About': ('home', 'Branch, committee, gallery'), 'Members': ('users
              'Contact': ('phone', 'Address, phone, people')}
 
 
+def newsletter_signup():
+    if not NEWSLETTER_FORM:
+        return '<div><h2>Branch newsletter</h2><p>Monthly news and upcoming programmes from the branch.</p><p><a class="more" href="newsletters.html">Read the newsletters ' + ic("right") + '</a></p></div>'
+    return '''<div><h2>Branch newsletter</h2><p>Monthly news and upcoming programmes, by email.</p>
+        <label class="nl-label" for="nl-email">Email address</label>
+        <form class="nl-form" novalidate><input id="nl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn btn-primary" type="submit">Sign up</button></form>
+        <p class="nl-msg" role="status"></p>
+      </div>'''
+
+
 def topbar(active):
     items = []
     for label, key, links, wide in MENU:
@@ -333,10 +346,7 @@ def footer():
       </div>
       <div><h2>Quick links</h2><ul>{li(quick)}</ul></div>
       <div><h2>More</h2><ul>{li(more)}</ul></div>
-      <div><h2>Branch newsletter</h2><p>Monthly news and upcoming programmes, by email.</p>
-        <form class="nl-form" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" name="email" type="email" placeholder="Your email address" autocomplete="email"><button class="btn btn-primary" type="submit">Sign up</button></form>
-        <p class="nl-msg" role="status"></p>
-      </div>
+      {newsletter_signup()}
     </div>
     <div class="foot-bottom"><span>&copy; {TODAY[:4]} {BRANCH}</span><span>Under the Southern India Regional Council of {INST}</span></div>
   </div>
