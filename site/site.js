@@ -133,21 +133,34 @@
   const track = $('.tk-track')
   const notices = track ? track.innerHTML : ''
 
+  const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  const heldOn = (e) => {
+    const a = ist(e.startDate, '12:00'), b = ist(e.endDate || e.startDate, '12:00')
+    const d = (x) => x.getUTCDate(), m = (x) => MON[x.getUTCMonth()], y = (x) => x.getUTCFullYear()
+    if (+a === +b) return `Held on ${d(a)} ${m(a)} ${y(a)}`
+    if (m(a) === m(b) && y(a) === y(b)) return `Held from ${d(a)} to ${d(b)} ${m(b)} ${y(b)}`
+    return `Held from ${d(a)} ${m(a)} to ${d(b)} ${m(b)} ${y(b)}`
+  }
+
   function renderEvents(EVENTS) {
   const now = new Date()
-  const live = EVENTS.filter((e) => e && e.id && e.startDate).map((e) => {
+  const all = EVENTS.filter((e) => e && e.id && e.startDate).map((e) => {
     const start = ist(e.startDate, e.startTime)
     const end = ist(e.endDate || e.startDate, e.endTime || '23:59')
     const closesAt = e.closesAt ? new Date(`${e.closesAt}:00+05:30`) : start
     const closed = e.status === 'closed' || now >= closesAt
-    return { ...e, start, end, closed, student: isStudent(e) }
-  }).filter((e) => now < e.end).sort((a, b) => a.start - b.start)
+    const past = now >= end
+    return { ...e, start, end, past, closed: closed || past, student: isStudent(e) }
+  })
+  const live = all.filter((e) => !e.past).sort((a, b) => a.start - b.start)
+  // When a list has nothing coming up, the last few events that were held show instead, newest first.
+  const pastFor = (student) => all.filter((e) => e.past && e.student === student).sort((a, b) => b.end - a.end).slice(0, 3)
   const row = (e) => {
     const p = dparts(e.startDate)
     const chips = [
       e.student ? '<span class="chip stu">Students</span>' : '<span class="chip">Members</span>',
       e.cpeHours ? `<span class="chip cpe">${esc(e.cpeHours)} CPE hours</span>` : '',
-      e.closed ? '<span class="chip closed">Registration closed</span>' : '',
+      e.past ? `<span class="chip closed">${heldOn(e)}</span>` : e.closed ? '<span class="chip closed">Registration closed</span>' : '',
     ].join('')
     return `<li class="ev${e.student ? ' student' : ''}${e.closed ? ' is-closed' : ''}">
       <div class="ev-date" aria-hidden="true"><b>${p.day}</b><span>${p.mon}, ${p.dow}</span></div>
@@ -158,15 +171,15 @@
       <div class="ev-act">${e.closed ? `<a class="btn btn-ghost btn-sm" href="${link(e)}">Details</a>` : `<a class="btn btn-primary btn-sm" href="${link(e)}" aria-label="Register for ${esc(e.title)}">Register</a>`}</div>
     </li>`
   }
-  const fill = (id, list, empty) => {
+  const fill = (id, list, empty, past) => {
     const el = document.getElementById(id)
     if (!el) return
-    el.innerHTML = list.length ? list.slice(0, 6).map(row).join('') : `<li class="ev-empty">${empty}</li>`
+    el.innerHTML = list.length ? list.slice(0, 6).map(row).join('') : `<li class="ev-empty">${empty}</li>${past.length ? `<li class="ev-sub">Recently held</li>${past.map(row).join('')}` : ''}`
   }
   const members = live.filter((e) => !e.student)
   const students = live.filter((e) => e.student)
-  fill('ev-members', members, 'No member events are open right now. New events are added here as soon as they open.')
-  fill('ev-students', students, 'No student events are open right now. SICASA events are added here as soon as they open.')
+  fill('ev-members', members, 'No member events are open right now. New events are added here as soon as they open.', pastFor(false))
+  fill('ev-students', students, 'No student events are open right now. SICASA events are added here as soon as they open.', pastFor(true))
   const setCount = (sel, n) => $$(sel).forEach((el) => (el.textContent = n))
   setCount('[data-count="members"]', members.filter((e) => !e.closed).length)
   setCount('[data-count="students"]', students.filter((e) => !e.closed).length)
@@ -193,13 +206,15 @@
     const want = box.dataset.eventsPage === 'students'
     const list = live.filter((e) => e.student === want)
     if (!list.length) {
-      box.innerHTML = `<p class="ev-empty">${want ? 'No student events are open right now. SICASA events are added here as soon as they open.' : 'No member events are open right now. New events are added here as soon as they open.'}</p>`
+      const past = pastFor(want)
+      box.innerHTML = `<p class="ev-empty">${want ? 'No student events are open right now. SICASA events are added here as soon as they open.' : 'No member events are open right now. New events are added here as soon as they open.'}</p>` +
+        (past.length ? `<div class="ev-month"><h3>Recently held</h3><ul class="ev-list">${past.map(row).join('')}</ul></div>` : '')
       return
     }
     const groups = new Map()
     list.forEach((e) => {
       const d = ist(e.startDate, '12:00')
-      const key = `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getUTCMonth()]} ${d.getUTCFullYear()}`
+      const key = `${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`
       if (!groups.has(key)) groups.set(key, [])
       groups.get(key).push(e)
     })

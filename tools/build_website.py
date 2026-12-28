@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(os.environ.get('SITE_OUT') or ROOT / 'site')
 BRANCH = 'ICAI Bengaluru Branch (SIRC)'
 INST = 'The Institute of Chartered Accountants of India'
-# The subdomain is not final yet (event. or events.). Change it here, or set PORTAL_URL when building.
-PORTAL = os.environ.get('PORTAL_URL', 'https://events.bangaloreicai.org/').rstrip('/') + '/'
+# The registration portal lives at event.bangaloreicai.org. Set PORTAL_URL when building to point elsewhere.
+PORTAL = os.environ.get('PORTAL_URL', 'https://event.bangaloreicai.org/').rstrip('/') + '/'
 PORTAL_API = os.environ.get('PORTAL_API', PORTAL).rstrip('/')
 PORTAL_ROUTER = os.environ.get('PORTAL_ROUTER', 'browser')
 # Live address, used for canonical links and the sitemap. INDEX=no keeps test copies out of Google.
@@ -595,7 +595,7 @@ def write_data_files():
     cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER}
     (OUT / 'js-on.js').write_text("// Marks the page as scripted before it paints, so animated parts start hidden.\ndocument.documentElement.classList.add('js')\n", encoding='utf-8')
     (OUT / 'config.js').write_text('// Made by tools/build_website.py. Do not edit by hand.\n' + ''.join(f'window.{k} = {json.dumps(v)}\n' for k, v in cfg.items()), encoding='utf-8')
-    slim = [{k: v for k, v in x.items() if k[0] != '_'} for x in EVENTS]
+    slim = [{k: v for k, v in x.items() if k[0] != '_'} for x in EVENTS + past_for(False) + past_for(True)]
     (OUT / 'events.js').write_text('// Fallback copy of the portal events, made by tools/build_website.py. The live list replaces it.\nwindow.SITE_EVENTS = ' + json.dumps(slim, ensure_ascii=False) + '\n', encoding='utf-8')
 
 

@@ -20,9 +20,8 @@ def load_events():
     for ev in raw if isinstance(raw, list) else []:
         try:
             x = {k: no_dash(v) if isinstance(v, str) else v for k in keep if (v := ev.get(k)) not in (None, '')}
-            last = x.get('endDate') or x['startDate']
-            if last < TODAY:
-                continue
+            x['_last'] = x.get('endDate') or x['startDate']
+            x['_past'] = x['_last'] < TODAY
             x['_day'] = datetime.date.fromisoformat(x['startDate'])
             x['_time'] = t12(x.get('startTime')) + (f' to {t12(x["endTime"])}' if x.get('endTime') else '')
             on = [k for k, v in (x.get('categories') or {}).items() if v and v.get('enabled')]
@@ -35,13 +34,32 @@ def load_events():
     return sorted(out, key=lambda x: (x['startDate'], str(x.get('startTime') or '')))
 
 
-EVENTS = load_events()
+ALL_EVENTS = load_events()
+EVENTS = [x for x in ALL_EVENTS if not x['_past']]
+# When a list has nothing coming up, the last few events that were held show instead, newest first.
+PAST = sorted([x for x in ALL_EVENTS if x['_past']], key=lambda x: (x['_last'], str(x.get('endTime') or '')), reverse=True)
+PAST_SHOWN = 3
+
+
+def held_on(x):
+    a, b = x['_day'], datetime.date.fromisoformat(x['_last'])
+    mon = lambda d: MONTHS[d.month - 1][:3]
+    if a == b:
+        return f'Held on {a.day} {mon(a)} {a.year}'
+    if (a.year, a.month) == (b.year, b.month):
+        return f'Held from {a.day} to {b.day} {mon(b)} {b.year}'
+    return f'Held from {a.day} {mon(a)} to {b.day} {mon(b)} {b.year}'
+
+
+def past_for(student):
+    return [x for x in PAST if x['_student'] == student][:PAST_SHOWN]
 
 
 def event_row(x):
-    closed = x.get('status') == 'closed'
+    past = x['_past']
+    closed = past or x.get('status') == 'closed'
     title, link, d = e(str(x['title'])), e(x['_link']), x['_day']
-    chips = ('<span class="chip stu">Students</span>' if x['_student'] else '<span class="chip">Members</span>') + (f'<span class="chip cpe">{e(str(x["cpeHours"]))} CPE hours</span>' if x.get('cpeHours') else '') + ('<span class="chip closed">Registration closed</span>' if closed else '')
+    chips = ('<span class="chip stu">Students</span>' if x['_student'] else '<span class="chip">Members</span>') + (f'<span class="chip cpe">{e(str(x["cpeHours"]))} CPE hours</span>' if x.get('cpeHours') else '') + (f'<span class="chip closed">{held_on(x)}</span>' if past else '<span class="chip closed">Registration closed</span>' if closed else '')
     act = f'<a class="btn btn-ghost btn-sm" href="{link}">Details</a>' if closed else f'<a class="btn btn-primary btn-sm" href="{link}" aria-label="Register for {title}">Register</a>'
     return f'''<li class="ev{" student" if x["_student"] else ""}{" is-closed" if closed else ""}"><div class="ev-date" aria-hidden="true"><b>{d.day}</b><span>{MONTHS[d.month - 1][:3]}, {"Mon Tue Wed Thu Fri Sat Sun".split()[d.weekday()]}</span></div>
 <div><div class="chips">{chips}</div><h3><a href="{link}">{title}</a></h3><div class="meta"><span>{ic("clock")}{e(x["_time"])}</span>{f'<span>{ic("pin")}{e(str(x["venue"]))}</span>' if x.get("venue") else ""}</div></div>
@@ -49,7 +67,7 @@ def event_row(x):
 
 
 def event_list(student, n=6):
-    return ''.join(event_row(x) for x in [x for x in EVENTS if x['_student'] == student][:n]) or f'<li class="ev-empty">{NO_EVENTS[student]}</li>'
+    return ''.join(event_row(x) for x in [x for x in EVENTS if x['_student'] == student][:n]) or f'<li class="ev-empty">{NO_EVENTS[student]}</li>' + (f'<li class="ev-sub">Recently held</li>' + ''.join(map(event_row, past_for(student))) if past_for(student) else '')
 
 
 def event_months(student):
@@ -57,7 +75,7 @@ def event_months(student):
     for x in EVENTS:
         if x['_student'] == student:
             groups.setdefault(f'{MONTHS[x["_day"].month - 1]} {x["_day"].year}', []).append(x)
-    return ''.join(f'<div class="ev-month"><h3>{m}<span>{len(v)} event{"s" if len(v) > 1 else ""}</span></h3><ul class="ev-list">{"".join(map(event_row, v))}</ul></div>' for m, v in groups.items()) or f'<p class="ev-empty">{NO_EVENTS[student]}</p>'
+    return ''.join(f'<div class="ev-month"><h3>{m}<span>{len(v)} event{"s" if len(v) > 1 else ""}</span></h3><ul class="ev-list">{"".join(map(event_row, v))}</ul></div>' for m, v in groups.items()) or f'<p class="ev-empty">{NO_EVENTS[student]}</p>' + (f'<div class="ev-month"><h3>Recently held</h3><ul class="ev-list">{"".join(map(event_row, past_for(student)))}</ul></div>' if past_for(student) else '')
 
 
 def event_week():
