@@ -90,7 +90,7 @@ GROUPS = {
 
 HELPCARD = f'''<div class="card help-card"><h3>Need help?</h3><ul class="helpl">
   <li><a href="tel:+918043944868">{ic("phone")}080 4394 4868 / 876</a></li>
-  <li><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></li>
+  <li><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></li>
   <li><a href="branch-contacts.html">{ic("users")}Branch contacts</a></li>
 </ul></div>'''
 
@@ -317,7 +317,7 @@ def member_courses():
     page('member-courses.html', f'Member courses | {BRANCH}', 'ICAI certificate and post qualification courses for members.', 'members', body)
 
 
-POLICY_HELP = '<p class="muted small">ICAI Bhawan, 16/O Millers Tank Bed Area, Vasanth Nagar, behind Mahaveer Jain Hospital, Bengaluru 560052. Phone <a href="tel:+918043944868">080 4394 4868</a> / 876. Email <a href="mailto:blritt@icai.org">blritt@icai.org</a>.</p>'
+POLICY_HELP = '<p class="muted small">ICAI Bhawan, 16/O Millers Tank Bed Area, Vasanth Nagar, behind Mahaveer Jain Hospital, Bengaluru 560052. Phone <a href="tel:+918043944868">080 4394 4868</a> / 876. Email <a href="mailto:bangalore@icai.org">bangalore@icai.org</a>.</p>'
 
 
 def policy(fname, key, title, intro):
@@ -532,8 +532,8 @@ def live_tv():
         '<div class="live-card"><span class="live-dot" aria-hidden="true"></span><div><b>No live event right now</b><p>Live sessions of branch programmes appear here when they start.</p></div><a class="btn btn-ghost btn-sm" href="icai-tube.html">Watch past videos</a></div>'
     main = f'''{card}
 <h2 class="h-sec">Post your questions</h2><p class="muted">Ask the speaker a question about the live session. All fields are required. Sending opens your email app with the question filled in.</p>
-{mailform("lt", "info@bangaloreicai.org", "Question for Live TV", [("name", "Name", "text"), ("mobile", "Mobile", "tel"), ("email", "Email", "email"), ("question", "Question", "textarea")], "Send question")}
-<p class="muted small">You can also send queries to <a href="mailto:info@bangaloreicai.org">info@bangaloreicai.org</a>.</p>
+{mailform("lt", "bangalore@icai.org", "Question for Live TV", [("name", "Name", "text"), ("mobile", "Mobile", "tel"), ("email", "Email", "email"), ("question", "Question", "textarea")], "Send question")}
+<p class="muted small">You can also send queries to <a href="mailto:bangalore@icai.org">bangalore@icai.org</a>.</p>
 <div class="card"><h3>Disclaimer</h3><p class="muted small">The views &amp; opinions expressed in the media or articles on this website are those of Speakers / Authors / Candidate &amp; do not necessarily reflect or represent the views &amp; opinions held by Bengaluru Branch of SIRC of ICAI. We do not entertain any of the comments from viewers. Of course, suggestions if any can be shared to us separately.</p></div>'''
     body = hero('Live TV', [('Resources', None), ('Live TV', None)], 'Watch branch programmes live and send your questions to the speakers.', kick='Live now' if on else 'Offline right now', tone='rose') + layout(main, 'library', 'live-tv.html')
     page('live-tv.html', f'Live TV | {BRANCH}', 'Live broadcasts of programmes of ICAI Bengaluru Branch (SIRC).', 'resources', body)
@@ -552,14 +552,14 @@ def contact():
     <ul class="cinfo">
       <li>{ic("pin")}<span><b>ICAI Bhawan</b> 16/O Millers Tank Bed Area, Vasanth Nagar, behind Mahaveer Jain Hospital, Bengaluru 560052</span></li>
       <li>{ic("phone")}<span><b>Phone</b><a href="tel:+918043944868">080 4394 4868</a> / 876</span></li>
-      <li>{ic("mail")}<span><b>Email</b><a href="mailto:bengaluru@icai.org">bengaluru@icai.org</a></span></li>
+      <li>{ic("mail")}<span><b>Email</b><a href="mailto:bangalore@icai.org">bangalore@icai.org</a></span></li>
       <li>{ic("users")}<span><b>Departments</b><a href="branch-contacts.html">Phone numbers and emails, department by department</a></span></li>
     </ul>
   </div>
   <div class="card" id="msg">
     <h2 class="h3">Leave a message</h2>
     <p class="muted small">Sending opens your email app with your message filled in.</p>
-    {mailform("ct", "bengaluru@icai.org", "Message from the website", [("name", "Name", "text"), ("mobile", "Mobile", "tel"), ("email", "Email", "email"), ("subject", "Subject", "text"), ("message", "Message", "textarea")], "Send message")}
+    {mailform("ct", "bangalore@icai.org", "Message from the website", [("name", "Name", "text"), ("mobile", "Mobile", "tel"), ("email", "Email", "email"), ("subject", "Subject", "text"), ("message", "Message", "textarea")], "Send message")}
   </div>
 </div></section>
 <section class="events-sec" aria-labelledby="map-h"><div class="wrap">

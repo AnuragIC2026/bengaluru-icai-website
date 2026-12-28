@@ -287,7 +287,7 @@ def topbar(active):
         items.append(f'<li class="has-drop{" wide-li" if wide else ""}"><button class="nav-top" type="button" aria-expanded="false"{cur}>{mi}<span class="mt">{label} {sub}</span>{ic("chev")}</button><ul class="drop{" wide" if wide else ""}">{drop}</ul></li>')
     return f'''
 <div class="util"><div class="wrap">
-  <div class="util-l"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></div>
+  <div class="util-l"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></div>
   <div class="util-r">
     <a href="index.html#events">Upcoming events <span class="badge" data-count="open">0</span></a>
     <a href="live-tv.html">{ic("tv")}Live TV</a>
@@ -306,7 +306,7 @@ def topbar(active):
     <nav class="nav" aria-label="Main">
       <ul>{"".join(items)}</ul>
       <a class="btn btn-primary nav-cta" href="{PORTAL}">{ic("cal")}Register for events</a>
-      <div class="nav-contact"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></div>
+      <div class="nav-contact"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></div>
     </nav>
     <a class="btn btn-primary head-cta" href="{PORTAL}">{ic("cal")}Register</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">{ic("menu")}</button>
@@ -328,7 +328,7 @@ def footer():
         <div class="foot-logos"><img src="img/icai-emblem.png" alt="ICAI emblem" width="58" height="56"><img src="img/ca-india.png" alt="CA India" width="75" height="56"></div>
         <p class="foot-name">{BRANCH} <span>{INST}</span></p>
         <address>ICAI Bhawan, 16/O Millers Tank Bed Area,<br>Vasanth Nagar, Bengaluru 560052<br>
-        <a href="tel:+918043944868">080 4394 4868</a> / 876<br><a href="mailto:bengaluru@icai.org">bengaluru@icai.org</a></address>
+        <a href="tel:+918043944868">080 4394 4868</a> / 876<br><a href="mailto:bangalore@icai.org">bangalore@icai.org</a></address>
         <div class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a><a href="https://play.google.com/store/apps/details?id=com.bangaloreicai.app" aria-label="Android app">{ic("android")}</a></div>
       </div>
       <div><h2>Quick links</h2><ul>{li(quick)}</ul></div>
@@ -560,7 +560,7 @@ def home():
       <div class="card"><h3>ICAI quick links</h3><div class="ql">{quick}</div></div>
       <div class="card"><h3>Need help?</h3><ul class="helpl">
         <li><a href="tel:+918043944868">{ic("phone")}Call 080 4394 4868</a></li>
-        <li><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></li>
+        <li><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></li>
         <li><a href="https://help.icai.org/">{ic("help")}Raise a query on eSahaayataa</a></li>
       </ul></div>
     </aside>

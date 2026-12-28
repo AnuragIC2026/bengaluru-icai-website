@@ -74,7 +74,7 @@ def org():
         # Other names people search for. Only search engines read these.
         'alternateName': ['ICAI Bengaluru', 'ICAI Bangalore', 'Bengaluru Branch of SIRC of ICAI', 'Bangalore Branch of SIRC of ICAI'],
         'url': SITE_URL + '/', 'logo': {'@type': 'ImageObject', 'url': SITE_URL + '/img/icai-emblem.png', 'width': 181, 'height': 176}, 'image': SITE_URL + '/img/share.jpg',
-        'foundingDate': '1962-04-01', 'telephone': '+91-80-4394-4868', 'email': 'bengaluru@icai.org', 'address': CENTRE_PLACES['vn']['address'],
+        'foundingDate': '1962-04-01', 'telephone': '+91-80-4394-4868', 'email': 'bangalore@icai.org', 'address': CENTRE_PLACES['vn']['address'],
         'location': list(CENTRE_PLACES.values()), 'areaServed': {'@type': 'City', 'name': 'Bengaluru'},
         'parentOrganization': {'@type': 'Organization', 'name': INST, 'url': 'https://www.icai.org/'},
         'sameAs': ['https://bengaluru.icai.org/', 'https://www.facebook.com/bangaloreicai/', 'https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ'],
