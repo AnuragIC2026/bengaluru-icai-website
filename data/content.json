@@ -65,22 +65,23 @@
     "h": 546
    },
    "alt": "ICAI Bengaluru Branch (SIRC) banner with CA. Prasanna Kumar D, President, ICAI, and CA. Mangesh P. Kinare, Vice-President, ICAI",
-   "until": ""
+   "until": "",
+   "first": true
   },
   {
    "tab": "WOFA 2026",
    "kick": "World Forum of Accountants",
-   "title": "WOFA 2026 in Visakhapatnam",
-   "text": "16 to 18 December 2026 at the ICAI Convention Arena, Rushikonda, Visakhapatnam. Passes are on ICAI's WOFA website.",
-   "button": "Get your pass",
-   "link": "https://wofa.icai.org/register/pass",
+   "title": "WOFA 2026 was held in Visakhapatnam",
+   "text": "Held from 16 to 18 December 2026 at the ICAI Convention Arena, Rushikonda, Visakhapatnam.",
+   "button": "See the gallery",
+   "link": "gallery.html",
    "image": {
     "src": "img/wofa-2026-banner.webp",
     "w": 1400,
     "h": 594
    },
    "alt": "WOFA 2026 banner: World Forum of Accountants, 16 to 18 December 2026, ICAI Convention Arena, Visakhapatnam",
-   "until": "2026-12-18"
+   "until": "2027-01-31"
   }
  ],
  "newsletters": [
@@ -516,6 +517,14 @@
   }
  ],
  "gallery": [
+  {
+   "caption": "WOFA 2026, World Forum of Accountants, held from 16 to 18 December 2026 at the ICAI Convention Arena, Visakhapatnam",
+   "image": {
+    "src": "img/wofa-2026-banner.webp",
+    "w": 1400,
+    "h": 594
+   }
+  },
   {
    "caption": "Ms. Nirmala Sitharaman, Minister of Finance and Minister of Corporate Affairs. Visit at Bengaluru Branch (SIRC)",
    "image": {

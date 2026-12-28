@@ -377,12 +377,13 @@ def home_slides(H, team, chair):
           {covers}
         </div>'''))
         news_card = f'<div class="newsl"><div><small>Branch newsletter</small><h3>The {e(news[0]["title"])} issue is out</h3><p>Read the latest branch newsletter.</p></div><a class="btn btn-primary" href="{link}">Read it</a></div>'
+    first, first_tabs = [], []
     for b in D['banners']:
         btn = f'<div class="s-btns"><a class="btn btn-grad" href="{e(url(b["link"]))}">{e(b["button"] or "Know more")}</a></div>' if b.get('link') else ''
         im = b.get('image')
-        art = f'<div class="art"><figure class="banner glass"><img src="{e(im["src"])}" alt="{e(b.get("alt") or b["title"])}" width="{int(im["w"])}" height="{int(im["h"])}" loading="lazy"></figure></div>' if im else ''
-        tabs.append(b['tab'])
-        out.append(('s-wofa', f'''        <div>
+        art = f'<div class="art"><figure class="banner glass"><img src="{e(im["src"])}" alt="{e(b.get("alt") or b["title"])}" width="{int(im["w"])}" height="{int(im["h"])}" {'fetchpriority="high"' if b.get('first') and not first else 'loading="lazy"'}></figure></div>' if im else ''
+        (first_tabs if b.get('first') else tabs).append(b['tab'])
+        (first if b.get('first') else out).append(('s-wofa', f'''        <div>
           {f'<span class="s-kick">{e(b["kick"])}</span>' if b.get("kick") else ""}
           <p class="s-title">{e(b["title"])}</p>
           <p class="s-text">{e(b["text"])}</p>
@@ -405,14 +406,18 @@ def home_slides(H, team, chair):
         <div class="art" aria-hidden="true"><div class="team">
           {"".join(av)}
         </div></div>'''))
-    slides = ''.join(f'''    <div class="slide {cls}" aria-roledescription="slide" aria-label="{k} of {len(tabs)}, {e(tabs[k - 1])}">
+    # Banners marked "first" go before the Welcome slide, the rest after it.
+    tabs = first_tabs + tabs
+    def draw(items, start):
+        return ''.join(f'''    <div class="slide {cls}{" on" if k == 1 else ""}" aria-roledescription="slide" aria-label="{k} of {len(tabs)}, {e(tabs[k - 1])}">
       {BLOBS}
       <div class="wrap">
 {inner}
       </div>
     </div>
-''' for k, (cls, inner) in enumerate(out, 2))
-    return slides, ''.join(f'<button type="button" aria-pressed="{str(k == 0).lower()}">{e(t)}</button>' for k, t in enumerate(tabs)), news_card
+''' for k, (cls, inner) in enumerate(items, start))
+    n = len(first)
+    return draw(first, 1), draw(out, n + 2), n, ''.join(f'<button type="button" aria-pressed="{str(k == 0).lower()}">{e(t)}</button>' for k, t in enumerate(tabs)), news_card
 
 
 def chair_section(H, chair):
@@ -451,7 +456,7 @@ def home():
     team = [m for m in D['committee'] if m.get('onHome')]
     people = ''.join(f'<div class="person">{avatar(m)}<b>CA. {e(m["name"])}</b><span>{e(m["role"])}</span></div>' for m in team)
     chair = next((m for m in D['committee'] if m['group'] == 'bearer'), None)
-    slides, slide_tabs, news_card = home_slides(H, team, chair)
+    lead_slides, slides, n_lead, slide_tabs, news_card = home_slides(H, team, chair)
     welcome = ''.join(f'<p>{e(x.strip())}</p>' for x in H['welcome'].split('\n') if x.strip())
     centres = ''.join(f'<div class="centre"><span class="pin">{ic("pin")}</span><h3>{e(n)}</h3><p>{e(a)}</p><a class="more" href="{e(m)}">Get directions {ic("right")}</a></div>' for n, a, _, m in CENTRES)
     body = f'''
@@ -463,7 +468,7 @@ def home():
 
 <section class="slider" aria-roledescription="carousel" aria-label="Highlights">
   <div class="slides">
-    <div class="slide s-welcome on" aria-roledescription="slide" aria-label="1 of {slide_tabs.count("<button")}, Welcome">
+{lead_slides}    <div class="slide s-welcome{"" if n_lead else " on"}" aria-roledescription="slide" aria-label="{n_lead + 1} of {slide_tabs.count("<button")}, Welcome">
       <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid-bg" aria-hidden="true"></div>
       <div class="wrap">
         <div>
