@@ -53,6 +53,21 @@
  ],
  "banners": [
   {
+   "tab": "ICAI leadership",
+   "kick": "ICAI national leadership, 2026-27",
+   "title": "Meet the President and Vice-President of ICAI",
+   "text": "CA. Prasanna Kumar D is the President of ICAI and CA. Mangesh P. Kinare is the Vice-President for 2026-27.",
+   "button": "Visit ICAI",
+   "link": "https://www.icai.org/",
+   "image": {
+    "src": "img/icai-president-vice-president-2026.webp",
+    "w": 1500,
+    "h": 546
+   },
+   "alt": "ICAI Bengaluru Branch (SIRC) banner with CA. Prasanna Kumar D, President, ICAI, and CA. Mangesh P. Kinare, Vice-President, ICAI",
+   "until": ""
+  },
+  {
    "tab": "WOFA 2026",
    "kick": "World Forum of Accountants",
    "title": "WOFA 2026 in Visakhapatnam",

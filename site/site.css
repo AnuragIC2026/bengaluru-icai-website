@@ -463,7 +463,11 @@ section { padding: 84px 0; position: relative; }
   .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slide .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: 110px; }
   .art { min-height: 0; }
-  .s-news .art, .s-wofa .art, .s-team .art { display: none; }
+  .s-news .art, .s-team .art { display: none; }
+  .s-wofa .wrap { gap: 20px; }
+  .s-wofa .art { display: block; order: -1; }
+  .s-wofa .banner { max-width: 560px; padding: 6px; border-radius: 16px; animation: none; }
+  .s-wofa .banner img { border-radius: 11px; }
   .orbit { display: none; }
   .chair .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .chair-av { width: 140px; height: 140px; font-size: 44px; border-radius: 26px; }
@@ -501,6 +505,8 @@ section { padding: 84px 0; position: relative; }
   .facts li { grid-template-columns: 80px minmax(0, 1fr); }
   .chair-card { padding: 22px; }
   .slide .art { display: none; }
+  .slide.s-wofa .art { display: block; }
+  .s-wofa .s-text { display: none; }
   .slide .wrap { padding-top: 48px; }
   .s-bar-in { justify-content: space-between; padding: 6px 8px 6px 16px; }
   .s-tabs { gap: 16px; align-items: center; overflow: visible; }
