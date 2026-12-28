@@ -12,6 +12,7 @@ import { openDb } from '../src/db.js'
 import { codeAt, hashPassword } from '../src/auth.js'
 import { SECTIONS, check } from '../src/schema.js'
 import { createApp } from '../src/app.js'
+import { openQueries } from '../src/queries.js'
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'icai-site-'))
 for (const d of ['media', 'releases', 'previews', 'tmp']) fs.mkdirSync(path.join(dir, d))
@@ -287,4 +288,26 @@ test('search details: every page has its own title, description and address', ()
     for (const [, h] of t.matchAll(/href="([a-z0-9-]+)(?:#[^"]*)?"/g)) assert.ok(fs.existsSync(path.join(dir, 'current', `${h}.html`)), `${f} links to ${h}`)
   }
   assert.ok(livePage('itt-results.html').includes('content="noindex'))
+})
+
+test('queries from the contact page: staff see them and mark them answered, only admins delete', async () => {
+  const store = openQueries(path.join(dir, 'queries.db'))
+  const id = store.add({ name: 'Asha Rao', email: 'asha@example.com', mobile: '', topic: 'Membership', message: 'How do I transfer my membership to Bengaluru?' })
+  const ed = await login('editor@example.com')
+  const r = await ed('GET', '/api/queries')
+  assert.equal(r.status, 200)
+  const q = r.json.list.find((x) => x.id === id)
+  assert.equal(q.topic, 'Membership')
+  assert.equal(q.answeredAt, null)
+  assert.equal((await ed('POST', `/api/queries/${id}`, { answered: true })).status, 200)
+  assert.ok(store.get(id).answered_at)
+  assert.equal(store.get(id).answered_by, 'editor@example.com')
+  assert.equal((await ed('DELETE', `/api/queries/${id}`)).status, 403, 'editors cannot delete')
+  const boss = await login('boss@example.com')
+  assert.equal((await boss('DELETE', `/api/queries/${id}`)).status, 200)
+  assert.equal(store.get(id), undefined)
+  assert.equal((await boss('POST', '/api/queries/nope', { answered: true })).status, 404)
+  const log = (await boss('GET', '/api/activity')).json.map((a) => a.action)
+  assert.ok(log.includes('Marked a query answered') && log.includes('Deleted a query'))
+  store.close()
 })

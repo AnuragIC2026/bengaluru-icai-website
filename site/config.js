@@ -2,3 +2,4 @@
 window.SITE_PORTAL = "https://event.bangaloreicai.org/"
 window.SITE_PORTAL_API = "https://event.bangaloreicai.org"
 window.SITE_PORTAL_ROUTER = "browser"
+window.SITE_QUERY_API = "/api/query"

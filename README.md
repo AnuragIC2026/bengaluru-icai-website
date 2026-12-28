@@ -57,6 +57,7 @@ Settings, all optional. The defaults are for the live server:
 | Setting | Default | What it does |
 |---|---|---|
 | `PORTAL_URL` | `https://event.bangaloreicai.org/` | where the Register buttons go |
+| `QUERY_FORM` | `live` | `demo` for the test copy: the contact page form shows, but sends nothing. |
 | `NEWSLETTER_FORM` | empty | `demo` shows the newsletter signup form. Leave it empty on the live site until the signup is connected to a mailing list (phase 2). |
 | `PORTAL_API` | same as `PORTAL_URL` | where the live events list comes from. Empty means the fallback copy only |
 | `PORTAL_ROUTER` | `browser` | `browser` for clean portal addresses (`/event/123`), `hash` for the GitHub Pages test portal (`/#/event/123`) |
@@ -69,6 +70,19 @@ Settings, all optional. The defaults are for the live server:
 **The portal subdomain is not final yet.** If it ends up as `event.bangaloreicai.org`, change `PORTAL_URL` at the top of `tools/build_website.py` and in `/etc/bengaluru-icai-website.env`, and the `connect-src` address in `deploy/nginx/bangaloreicai.conf`. Then rebuild and restart the admin.
 
 Commit the built `site/` folder after a change. On the VPS the admin runs this build itself.
+
+## Query form on the contact page
+
+The one place where the public website accepts data. `admin/src/forms.js` is a small separate service (systemd unit `icai-website-forms`, port 4101) that:
+
+- answers only `GET /api/query/start` and `POST /api/query`. Nginx lets nothing else through, and allows POST nowhere else.
+- checks the query: a hidden trap field, a token so a form sent within 3 seconds of opening is refused, 5 queries an hour per connection, 200 a day in all, at most 2 links, and length limits
+- saves it to its own database (`/var/lib/bengaluru-icai-queries/queries.db`), then emails it to `QUERY_TO` with the sender as Reply-To. Failed emails are retried every 10 minutes.
+- deletes queries older than 12 months, as the form promises. No IP addresses are stored.
+
+Staff see every query in the admin under **Queries**, reply by email and mark it answered, so nothing depends on the email alone. Only admins can delete a query.
+
+Before launch: set `FORMS_KEY` and an SMTP account (a mailbox made for this) in `/etc/bengaluru-icai-forms.env`, and send a test query.
 
 ## Test copy on GitHub Pages
 
@@ -84,16 +98,23 @@ sudo useradd --system --create-home --home-dir /var/lib/icaisitebuild --shell /b
 sudo useradd --system --home /var/lib/bengaluru-icai-website --shell /usr/sbin/nologin icaisite
 sudo install -d -o icaisitebuild -g icaisitebuild -m 755 /var/www/bangaloreicai
 sudo install -d -o icaisite -g icaisite -m 755 /var/lib/bengaluru-icai-website
+# The query form runs as its own user. It shares only the queries folder with the admin
+sudo groupadd --system icaiqueries
+sudo useradd --system --no-create-home --home /var/lib/bengaluru-icai-queries --shell /usr/sbin/nologin -g icaiqueries icaiforms
+sudo usermod -aG icaiqueries icaisite
+sudo install -d -o icaiforms -g icaiqueries -m 2770 /var/lib/bengaluru-icai-queries
 
 # 2. Code and settings
 sudo -u icaisitebuild -H git clone https://github.com/AnuragIC2026/bengaluru-icai-website.git /var/www/bangaloreicai
 cd /var/www/bangaloreicai/admin
 sudo install -m 600 ../deploy/website-admin.env.example /etc/bengaluru-icai-website.env
 sudo nano /etc/bengaluru-icai-website.env      # set DATA_KEY and ADMIN_URL
+sudo install -m 600 ../deploy/website-forms.env.example /etc/bengaluru-icai-forms.env
+sudo nano /etc/bengaluru-icai-forms.env        # set FORMS_KEY and the SMTP account
 
 # 3. Packages, then start. This also builds the public site for the first time
-sudo cp ../deploy/systemd/icai-website-admin.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable icai-website-admin
+sudo cp ../deploy/systemd/icai-website-admin.service ../deploy/systemd/icai-website-forms.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable icai-website-admin icai-website-forms
 sudo bash ../deploy/update-website.sh
 
 # 4. First login (prints a temporary password)

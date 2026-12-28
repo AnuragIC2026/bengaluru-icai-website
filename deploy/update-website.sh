@@ -28,6 +28,8 @@ chown -R "$BUILD:$BUILD" "$APP"
 chmod -R a+rX,go-w "$APP"
 
 systemctl restart icai-website-admin
+systemctl restart icai-website-forms 2>/dev/null || true
 sleep 5
 curl -fsS -o /dev/null http://127.0.0.1:4100/ && echo "Website admin is up, and the live pages are rebuilt." || { echo "It did not start, see: journalctl -u icai-website-admin -n 50"; exit 1; }
+curl -fsS -o /dev/null http://127.0.0.1:4101/api/query/start && echo "Query form is up." || echo "The query form did not answer, see: journalctl -u icai-website-forms -n 50"
 if [ -f /var/lib/aide/aide.db ]; then aide --update --config=/etc/aide/aide.conf >/dev/null 2>&1 || true; cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db; fi

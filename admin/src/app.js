@@ -11,6 +11,7 @@ import { exportContent, listItems, loadContent, newId } from './db.js'
 import { checkPassword, createLimiter, hashPassword, newSecret, otpauthUrl, passwordProblem, seal, sha, tempPassword, unseal, verifyCode } from './auth.js'
 import { savePdf, savePicture } from './uploads.js'
 import { createPublisher } from './publish.js'
+import { KEEP_MONTHS, openQueries } from './queries.js'
 
 const fail = (status, message, extra) => Object.assign(new Error(message), { status, extra })
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next)
@@ -27,6 +28,11 @@ export function createApp(cfg, db, log = console) {
   const ipTries = createLimiter(30, 15 * MIN) // per address
   const builds = createLimiter(30, 10 * MIN)
   const now = () => new Date().toISOString()
+  // Queries from the contact page (written by the form service). If the file can't be opened, the screen says so.
+  let queries = null, queriesProblem = ''
+  if (cfg.queriesDb) {
+    try { queries = openQueries(cfg.queriesDb) } catch (e) { queriesProblem = e.message; log.error(`Queries database not available: ${e.message}`) }
+  }
   const audit = (req, action, detail = '', who = req.user?.email || '') =>
     db.q('INSERT INTO audit (at, who, ip, action, detail) VALUES (?, ?, ?, ?, ?)').run(now(), who, req.ip || '', action, String(detail).slice(0, 300))
 
@@ -313,6 +319,21 @@ export function createApp(cfg, db, log = console) {
     if (!r) throw fail(404, 'That version is no longer kept.')
     loadContent(db, shape(JSON.parse(r.content)), req.user.email)
     audit(req, 'Brought back a version', r.at)
+    res.json({ ok: true })
+  })
+
+  // ---------- queries from the contact page ----------
+  const needQueries = (_req, _res, next) => (queries ? next() : next(fail(503, `The queries list is not available on this server.${queriesProblem ? ` ${queriesProblem}` : ''}`)))
+  api.get('/queries', needQueries, (_req, res) => res.json({ keepMonths: KEEP_MONTHS, list: queries.list().map((q) => ({ id: q.id, at: q.at, name: q.name, email: q.email, mobile: q.mobile, topic: q.topic, message: q.message, emailed: !!q.emailed_at, answeredAt: q.answered_at, answeredBy: q.answered_by })) }))
+  api.post('/queries/:id', needQueries, (req, res) => {
+    const done = req.body?.answered !== false
+    if (!queries.answer(req.params.id, req.user.name, done)) throw fail(404, 'That query is not there any more.')
+    audit(req, done ? 'Marked a query answered' : 'Marked a query not answered', req.params.id)
+    res.json({ ok: true })
+  })
+  api.delete('/queries/:id', needQueries, admin, (req, res) => {
+    if (!queries.remove(req.params.id)) throw fail(404, 'That query is not there any more.')
+    audit(req, 'Deleted a query', req.params.id)
     res.json({ ok: true })
   })
 

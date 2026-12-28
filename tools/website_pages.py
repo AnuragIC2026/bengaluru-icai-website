@@ -540,12 +540,30 @@ def live_tv():
 
 
 # ---------- Contact ----------
+# Topics for the query form. Keep in step with TOPICS in admin/src/queries.js.
+QUERY_TOPICS = ['Events and CPE', 'Students and courses', 'Membership', 'Payments and refunds', 'This website', 'Something else']
+
+
+def query_form():
+    """The contact page query form. It sends to the form service (admin/src/forms.js), which emails the branch."""
+    opts = '<option value="">Choose one</option>' + ''.join(f'<option>{e(t)}</option>' for t in QUERY_TOPICS)
+    return f'''<form class="mform qform" novalidate>
+<div class="fld"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" required maxlength="80" autocomplete="name"></div>
+<div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+<div class="fld"><label for="q-mobile">Mobile <span class="opt">(optional)</span></label><input id="q-mobile" name="mobile" type="tel" maxlength="16" autocomplete="tel" inputmode="tel"></div>
+<div class="fld"><label for="q-topic">About</label><select id="q-topic" name="topic" required>{opts}</select></div>
+<div class="fld full"><label for="q-message">Your query</label><textarea id="q-message" name="message" rows="5" required maxlength="2000"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="full muted small">The branch uses your details only to reply to this query, and deletes them after 12 months. See the <a href="privacy-policy.html">privacy policy</a>.</p>
+<div class="full form-foot"><button class="btn btn-primary" type="submit">Send query</button><p class="form-msg" role="status" aria-live="polite"></p></div></form>'''
+
+
 def contact():
     tabs = [('vn', 'Vasanth Nagar (Branch)', MAP_VN), ('bg', 'Basavanagudi (South Centre)', MAP_BG), ('rc', 'Race Course Road Centre', MAP_RC)]
     tb = ''.join(f'<button role="tab" id="mt-{k}" aria-controls="mp-{k}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{e(n)}</button>' for i, (k, n, _) in enumerate(tabs))
     pn = ''.join(f'<div role="tabpanel" id="mp-{k}" aria-labelledby="mt-{k}" class="map-frame big"{"" if i == 0 else " hidden"}><iframe {"src" if i == 0 else "data-src"}="{e(u)}" title="Map of {e(n)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' for i, (k, n, u) in enumerate(tabs))
     body = hero('Contact the branch', [('Contact', None)], 'Write to us, call us, or visit ICAI Bhawan at Vasanth Nagar.', kick=BRANCH,
-                ctas=[('Call 080 4394 4868', 'tel:+918043944868'), ('Leave a message', '#msg')], tone='indigo') + f'''
+                ctas=[('Call 080 4394 4868', 'tel:+918043944868'), ('Send a query', '#msg')], tone='indigo') + f'''
 <section aria-labelledby="c-h"><div class="wrap contact-grid">
   <div class="card">
     <h2 id="c-h" class="h3">Contact details</h2>
@@ -557,9 +575,9 @@ def contact():
     </ul>
   </div>
   <div class="card" id="msg">
-    <h2 class="h3">Leave a message</h2>
-    <p class="muted small">Sending opens your email app with your message filled in.</p>
-    {mailform("ct", "bangalore@icai.org", "Message from the website", [("name", "Name", "text"), ("mobile", "Mobile", "tel"), ("email", "Email", "email"), ("subject", "Subject", "text"), ("message", "Message", "textarea")], "Send message")}
+    <h2 class="h3">Send a query</h2>
+    <p class="muted small">It goes straight to the branch office, and they reply by email.</p>
+    {query_form()}
   </div>
 </div></section>
 <section class="events-sec" aria-labelledby="map-h"><div class="wrap">

@@ -202,7 +202,7 @@ async function publish() {
 }
 function frame() {
   const link = (to, label, key) => h('a', { href: `#/${to}`, 'data-key': key }, label)
-  $nav = h('nav', { 'aria-label': 'Sections' }, link('', 'Overview'),
+  $nav = h('nav', { 'aria-label': 'Sections' }, link('', 'Overview'), link('queries', 'Queries'),
     schema.groups.map((g) => h('details', {}, h('summary', {}, g), schema.sections.filter((s) => s.group === g).map((s) => link(s.key, s.label, s.key)))),
     h('details', {}, h('summary', {}, 'Settings'), link('versions', 'Past versions'), user.role === 'admin' && [link('logins', 'Logins'), link('log', 'Activity log')], link('me', 'My login')))
   $state = h('span', { class: 'state', role: 'status' })
@@ -490,6 +490,33 @@ async function versions() {
     toast('Brought back. Check the preview, then publish.')
   })))
 }
+// Queries from the contact page. Staff reply by email, then mark them answered, so nothing is left unread.
+async function queriesScreen() {
+  const { list, keepMonths } = await api('GET', '/queries')
+  let want = 'new'
+  const counts = () => ({ new: list.filter((q) => !q.answeredAt).length, done: list.filter((q) => q.answeredAt).length, all: list.length })
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' })
+  const body = h('div')
+  function draw() {
+    const c = counts()
+    seg.replaceChildren(...[['new', 'Not answered'], ['done', 'Answered'], ['all', 'All']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(k === want), onclick: () => { want = k; draw() } }, `${t} (${c[k]})`)))
+    const seen = list.filter((q) => want === 'all' || (want === 'new') === !q.answeredAt)
+    body.replaceChildren(seen.length ? h('ul', { class: 'queries' }, seen.map((q) => {
+      const reply = `mailto:${encodeURIComponent(q.email)}?subject=${encodeURIComponent(`Re: your query to ICAI Bengaluru Branch (SIRC), ${q.topic}`)}`
+      return h('li', { class: `panel q${q.answeredAt ? ' off' : ''}` },
+        h('div', { class: 'q-h' }, h('div', {}, h('b', {}, q.name), h('span', { class: 'tag' }, q.topic), !q.emailed && h('span', { class: 'tag amber', title: 'The email to the branch has not gone out yet. It is tried again every 10 minutes.' }, 'Not emailed yet'), q.answeredAt && h('span', { class: 'tag green' }, 'Answered')), h('small', { class: 'when' }, when(q.at))),
+        h('p', { class: 'q-who' }, h('a', { href: `mailto:${q.email}` }, q.email), q.mobile && [' \u00B7 ', h('a', { href: `tel:${q.mobile.replace(/\s/g, '')}` }, q.mobile)]),
+        h('p', { class: 'q-msg' }, q.message),
+        q.answeredAt && h('p', { class: 'muted small' }, `Marked answered by ${q.answeredBy}, ${when(q.answeredAt)}`),
+        h('div', { class: 'q-acts' },
+          h('a', { class: 'btn sm primary', href: reply }, 'Reply by email'),
+          h('button', { class: 'btn sm', type: 'button', onclick: busy(async () => { const done = !q.answeredAt; await api('POST', `/queries/${q.id}`, { answered: done }); q.answeredAt = done ? new Date().toISOString() : null; q.answeredBy = done ? user.name : null; toast(done ? 'Marked answered' : 'Marked not answered'); draw() }) }, q.answeredAt ? 'Mark not answered' : 'Mark answered'),
+          user.role === 'admin' && h('button', { class: 'btn sm danger', type: 'button', onclick: busy(async () => { if (!(await ask('Delete this query?', `The query from ${q.name} is removed for good.`, 'Delete'))) return; await api('DELETE', `/queries/${q.id}`); list.splice(list.indexOf(q), 1); toast('Deleted'); draw() }) }, 'Delete')))
+    })) : h('p', { class: 'empty panel' }, want === 'new' ? 'Nothing waiting. Every query has been answered.' : 'No queries here yet.'))
+  }
+  draw()
+  show(head('Queries', `Sent from the contact page of the website. Reply by email, then mark it answered. Queries are deleted by themselves after ${keepMonths} months.`), seg, body)
+}
 async function activity() {
   const list = await api('GET', '/activity')
   show(head('Activity log', 'The last 400 things done in the admin.'), h('section', { class: 'panel scroll' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, ['When', 'Who', 'What', 'IP address'].map((t) => h('th', { scope: 'col' }, t)))), h('tbody', {}, list.map((a) => h('tr', {}, h('td', { class: 'when' }, when(a.at)), h('td', {}, a.who), h('td', {}, h('b', {}, a.action), a.detail && ` ${a.detail}`), h('td', {}, a.ip)))))))
@@ -549,7 +576,7 @@ async function route() {
     if (mine !== turn) return
     const s = bySection(a)
     if (s) await (s.kind === 'single' || b ? formScreen(s, b) : listScreen(s))
-    else await ({ versions, me: myLogin, ...(user.role === 'admin' ? { logins, log: activity } : {}) }[a] || home)()
+    else await ({ versions, queries: queriesScreen, me: myLogin, ...(user.role === 'admin' ? { logins, log: activity } : {}) }[a] || home)()
   } catch (e) {
     show(h('h1', {}, 'This did not load'), h('p', { class: 'muted' }, e.message), h('p', {}, h('button', { class: 'btn', onclick: route }, 'Try again')))
   }

@@ -1,0 +1,45 @@
+[Unit]
+Description=ICAI Bengaluru Branch (SIRC) website query form
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Its own user. It shares only the queries folder with the admin, through the icaiqueries group.
+User=icaiforms
+Group=icaiqueries
+WorkingDirectory=/var/www/bangaloreicai/admin
+EnvironmentFile=/etc/bengaluru-icai-forms.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/forms.js
+Restart=on-failure
+RestartSec=3
+UMask=0007
+
+# Locked down: the only folder it can write to is the queries folder.
+# It cannot see the admin's data (logins, content) or the event portal.
+ReadWritePaths=/var/lib/bengaluru-icai-queries
+InaccessiblePaths=-/var/lib/bengaluru-icai-website -/opt/icai-events -/var/lib/bengaluru-icai-events -/var/backups -/etc/bengaluru-icai-website.env
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

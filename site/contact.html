@@ -23,7 +23,7 @@
 <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=459af10897">
+<link rel="stylesheet" href="site.css?v=b78deed4a8">
 <script src="js-on.js?v=bec61ff305"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "url": "https://bangaloreicai.org/contact", "name": "Contact, address and phone | ICAI Bengaluru Branch (SIRC)", "mainEntity": {"@type": "Organization", "@id": "https://bangaloreicai.org/#branch", "name": "ICAI Bengaluru Branch (SIRC)", "alternateName": ["ICAI Bengaluru", "ICAI Bangalore", "Bengaluru Branch of SIRC of ICAI", "Bangalore Branch of SIRC of ICAI"], "url": "https://bangaloreicai.org/", "logo": {"@type": "ImageObject", "url": "https://bangaloreicai.org/img/icai-emblem.png", "width": 181, "height": 176}, "image": "https://bangaloreicai.org/img/share.jpg", "foundingDate": "1962-04-01", "telephone": "+91-80-4394-4868", "email": "bangalore@icai.org", "address": {"@type": "PostalAddress", "streetAddress": "16/O Millers Tank Bed Area, Vasanth Nagar", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560052", "addressCountry": "IN"}, "location": [{"@type": "Place", "name": "ICAI Bhawan, Vasanth Nagar", "telephone": "+91-80-4394-4868", "address": {"@type": "PostalAddress", "streetAddress": "16/O Millers Tank Bed Area, Vasanth Nagar", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560052", "addressCountry": "IN"}}, {"@type": "Place", "name": "South Centre, Basavanagudi", "telephone": "+91-80-2662-1434", "address": {"@type": "PostalAddress", "streetAddress": "Sanjay Towers, 216 Subbarama Chetty Road, Basavanagudi", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560004", "addressCountry": "IN"}}, {"@type": "Place", "name": "Race Course Road Centre", "telephone": "+91-80-4092-9607", "address": {"@type": "PostalAddress", "streetAddress": "29/1 Race Course Road, Gandhi Nagar", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560002", "addressCountry": "IN"}}], "areaServed": {"@type": "City", "name": "Bengaluru"}, "parentOrganization": {"@type": "Organization", "name": "The Institute of Chartered Accountants of India", "url": "https://www.icai.org/"}, "sameAs": ["https://bengaluru.icai.org/", "https://www.facebook.com/bangaloreicai/", "https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bangaloreicai.org/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://bangaloreicai.org/contact"}]}]}</script>
 </head>
@@ -58,7 +58,7 @@
 <main id="main">
 <div class="band t-indigo"><div class="blobs" aria-hidden="true"><i></i> <i></i> <i></i></div><div class="grid-bg" aria-hidden="true"></div>
 <div class="wrap"><div class="band-in"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></nav>
-<span class="s-kick">ICAI Bengaluru Branch (SIRC)</span><h1>Contact the branch</h1><p>Write to us, call us, or visit ICAI Bhawan at Vasanth Nagar.</p><div class="s-btns"><a class="btn btn-grad" href="tel:+918043944868">Call 080 4394 4868</a> <a class="btn btn-glass" href="#msg">Leave a message</a></div></div></div></div></div>
+<span class="s-kick">ICAI Bengaluru Branch (SIRC)</span><h1>Contact the branch</h1><p>Write to us, call us, or visit ICAI Bhawan at Vasanth Nagar.</p><div class="s-btns"><a class="btn btn-grad" href="tel:+918043944868">Call 080 4394 4868</a> <a class="btn btn-glass" href="#msg">Send a query</a></div></div></div></div></div>
 <section aria-labelledby="c-h"><div class="wrap contact-grid">
   <div class="card">
     <h2 id="c-h" class="h3">Contact details</h2>
@@ -70,10 +70,17 @@
     </ul>
   </div>
   <div class="card" id="msg">
-    <h2 class="h3">Leave a message</h2>
-    <p class="muted small">Sending opens your email app with your message filled in.</p>
-    <form class="mform" data-mailto="bangalore@icai.org" data-subject="Message from the website" novalidate><div class="fld"><label for="ct-name">Name</label><input id="ct-name" name="name" type="text" required autocomplete="name"></div><div class="fld"><label for="ct-mobile">Mobile</label><input id="ct-mobile" name="mobile" type="tel" required autocomplete="tel"></div><div class="fld"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" required autocomplete="email"></div><div class="fld"><label for="ct-subject">Subject</label><input id="ct-subject" name="subject" type="text" required autocomplete="off"></div><div class="fld full"><label for="ct-message">Message</label><textarea id="ct-message" name="message" rows="5" required></textarea></div>
-<div class="full form-foot"><button class="btn btn-primary" type="submit">Send message</button><p class="form-msg" role="status"></p></div></form>
+    <h2 class="h3">Send a query</h2>
+    <p class="muted small">It goes straight to the branch office, and they reply by email.</p>
+    <form class="mform qform" novalidate>
+<div class="fld"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" required maxlength="80" autocomplete="name"></div>
+<div class="fld"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+<div class="fld"><label for="q-mobile">Mobile <span class="opt">(optional)</span></label><input id="q-mobile" name="mobile" type="tel" maxlength="16" autocomplete="tel" inputmode="tel"></div>
+<div class="fld"><label for="q-topic">About</label><select id="q-topic" name="topic" required><option value="">Choose one</option><option>Events and CPE</option><option>Students and courses</option><option>Membership</option><option>Payments and refunds</option><option>This website</option><option>Something else</option></select></div>
+<div class="fld full"><label for="q-message">Your query</label><textarea id="q-message" name="message" rows="5" required maxlength="2000"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="full muted small">The branch uses your details only to reply to this query, and deletes them after 12 months. See the <a href="privacy-policy">privacy policy</a>.</p>
+<div class="full form-foot"><button class="btn btn-primary" type="submit">Send query</button><p class="form-msg" role="status" aria-live="polite"></p></div></form>
   </div>
 </div></section>
 <section class="events-sec" aria-labelledby="map-h"><div class="wrap">
@@ -103,8 +110,8 @@
     <div class="foot-bottom"><span>&copy; 2026 ICAI Bengaluru Branch (SIRC)</span> <span>Under the Southern India Regional Council of The Institute of Chartered Accountants of India</span></div>
   </div>
 </footer>
-<script src="config.js?v=b008be42a3" defer></script>
+<script src="config.js?v=02080a4f4e" defer></script>
 <script src="events.js?v=b97ece260c" defer></script>
-<script src="site.js?v=c95f7bf1b1" defer></script>
+<script src="site.js?v=c31ef6ee7a" defer></script>
 </body>
 </html>

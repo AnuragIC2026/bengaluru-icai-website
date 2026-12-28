@@ -12,6 +12,8 @@ export function loadConfig(env = process.env) {
     adminUrl: (env.ADMIN_URL || `http://localhost:${env.PORT || 4100}`).replace(/\/$/, ''),
     siteUrl: (env.SITE_URL || 'https://bangaloreicai.org').replace(/\/$/, ''),
     dataDir: path.resolve(env.DATA_DIR || path.join(repo, 'admin', 'data')),
+    // Queries from the contact page, written by the form service (src/forms.js). Empty: no Queries screen.
+    queriesDb: env.QUERIES_DB ?? path.join(path.resolve(env.DATA_DIR || path.join(repo, 'admin', 'data')), 'queries.db'),
     dataKey: env.DATA_KEY || (prod ? '' : 'local-testing-only'),
     require2fa: env.REQUIRE_2FA ? env.REQUIRE_2FA === 'yes' : prod,
     // The event list is copied into the pages at every build. An empty PORTAL_API switches that off.

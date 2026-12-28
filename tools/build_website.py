@@ -35,6 +35,8 @@ INDEX = os.environ.get('INDEX', 'yes').lower() not in ('no', '0', 'false')
 # The newsletter signup isn't connected to a mailing list yet (phase 2), so the live site leaves the form out.
 # NEWSLETTER_FORM=demo shows it, for the test copy.
 NEWSLETTER_FORM = os.environ.get('NEWSLETTER_FORM', '').lower() == 'demo'
+# The contact page query form sends to the form service at /api/query. QUERY_FORM=demo, for the test copy, which has no server.
+QUERY_FORM = os.environ.get('QUERY_FORM', 'live').lower()
 # Pages and PDFs that still live on the old site. If the old site moves to a subdomain when bangaloreicai.org
 # switches to the new server, set OLD_SITE (for example https://old.bangaloreicai.org) and every old link follows.
 OLD = os.environ.get('OLD_SITE', 'https://bangaloreicai.org').rstrip('/')
@@ -632,7 +634,7 @@ exec((Path(__file__).with_name('website_pages.py')).read_text(encoding='utf-8'))
 
 def write_data_files():
     """config.js: where the portal is. events.js: fallback events, shown until the live list arrives."""
-    cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER}
+    cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER, 'SITE_QUERY_API': '' if QUERY_FORM == 'demo' else '/api/query'}
     (OUT / 'js-on.js').write_text("// Marks the page as scripted before it paints, so animated parts start hidden.\ndocument.documentElement.classList.add('js')\n", encoding='utf-8')
     (OUT / 'config.js').write_text('// Made by tools/build_website.py. Do not edit by hand.\n' + ''.join(f'window.{k} = {json.dumps(v)}\n' for k, v in cfg.items()), encoding='utf-8')
     slim = [{k: v for k, v in x.items() if k[0] != '_'} for x in EVENTS + past_for(False) + past_for(True)]

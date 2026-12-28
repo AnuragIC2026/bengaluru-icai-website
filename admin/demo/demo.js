@@ -81,6 +81,13 @@ async function upload(kind, file) {
   return { image: { src, w: bmp.width, h: bmp.height } }
 }
 
+// Sample queries from the contact page. Made up, for the demo only.
+let queries = [
+  { id: 'q1', at: ago(40), name: 'Ravi Kumar', email: 'ravi.k@example.com', mobile: '98450 11223', topic: 'Students and courses', message: 'My ITT certificate shows the wrong spelling of my name.\nWhom should I write to, and how long does a correction take?', emailed: true, answeredAt: null, answeredBy: null },
+  { id: 'q2', at: ago(300), name: 'Kavya N', email: 'kavya.n@example.com', mobile: '', topic: 'Membership', message: 'How do I transfer my membership to the Bengaluru branch?', emailed: true, answeredAt: null, answeredBy: null },
+  { id: 'q3', at: ago(1500), name: 'Meera S', email: 'meera@example.com', mobile: '', topic: 'Payments and refunds', message: 'I paid twice for the seminar on 30 December. Please refund one payment.', emailed: true, answeredAt: ago(1300), answeredBy: 'Asha Rao' },
+]
+
 // ---------- the pretend server ----------
 async function answer(method, path, body) {
   const [a, b, c] = path.split('?')[0].split('/').filter(Boolean).map(decodeURIComponent)
@@ -110,6 +117,15 @@ async function answer(method, path, body) {
       return { ok: true }
     }
     case 'POST upload': note(b === 'pdf' ? 'Uploaded a PDF' : 'Uploaded a picture', body.get('file').name); return upload(b, body.get('file'))
+    case 'GET queries': return { keepMonths: 12, list: queries }
+    case 'POST queries': {
+      const q = queries.find((x) => x.id === b)
+      q.answeredAt = body.answered === false ? null : ago(0)
+      q.answeredBy = body.answered === false ? null : ME.name
+      note(body.answered === false ? 'Marked a query not answered' : 'Marked a query answered', b)
+      return { ok: true }
+    }
+    case 'DELETE queries': queries = queries.filter((x) => x.id !== b); note('Deleted a query', b); return { ok: true }
     case 'GET users': return users
     case 'POST users':
       if (c) { users.find((u) => u.email === b).twoStep = 0; note('Reset a login', b); return { password: 'demo-only-not-real' } }

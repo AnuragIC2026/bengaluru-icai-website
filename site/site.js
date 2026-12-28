@@ -392,6 +392,50 @@
     dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1) })
   }
 
+  // ---- contact page query form: sends to the branch through the form service ----
+  const qf = $('.qform')
+  if (qf) {
+    const API = String(window.SITE_QUERY_API || '')
+    const msg = $('.form-msg', qf)
+    const say = (t, kind) => { msg.textContent = t; msg.className = `form-msg${kind ? ` ${kind}` : ''}` }
+    let token = '', asked = null
+    // The server hands out a short lived token when someone starts typing. A script that posts at once is refused.
+    const getToken = () => (asked ||= fetch(`${API}/start`, { credentials: 'omit' }).then((r) => r.json()).then((d) => { token = d.token }).catch(() => { asked = null }))
+    if (API) qf.addEventListener('focusin', getToken, { once: true })
+    qf.addEventListener('submit', async (ev) => {
+      ev.preventDefault()
+      const v = (n) => qf.elements[n].value.trim()
+      const need = [['name', v('name').length >= 2], ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))], ['topic', !!v('topic')], ['message', v('message').length >= 10]]
+      const bad = need.find(([, ok]) => !ok)
+      if (bad) {
+        const label = $(`label[for="q-${bad[0]}"]`, qf).childNodes[0].textContent.trim().toLowerCase()
+        say(bad[0] === 'message' ? 'Please write a little more about your query.' : `Please fill in ${label} correctly.`, 'bad')
+        qf.elements[bad[0]].focus()
+        return
+      }
+      if (!API) { say('This is the test copy, so nothing is sent. On the live website the query goes to the branch office.', 'good'); return }
+      const btn = $('button[type="submit"]', qf)
+      btn.disabled = true
+      say('Sending')
+      try {
+        await getToken()
+        const send = () => fetch(API, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, website: v('website'), name: v('name'), email: v('email'), mobile: v('mobile'), topic: v('topic'), message: v('message') }) })
+        let r = await send()
+        let d = await r.json().catch(() => ({}))
+        // Too quick, or an old token: get a fresh one, let it come of age (3 seconds), try once more
+        if (d.retry) { asked = null; await getToken(); await new Promise((ok) => setTimeout(ok, 3300)); r = await send(); d = await r.json().catch(() => ({})) }
+        if (!r.ok || !d.ok) throw new Error(d.error || '')
+        const to = v('email')
+        qf.reset()
+        say(`Thank you. Your query has reached the branch office, and they will reply to ${to}.`, 'good')
+      } catch (e) {
+        say(e.message || 'The query could not be sent. Please email bangalore@icai.org or call 080 4394 4868.', 'bad')
+      } finally {
+        btn.disabled = false
+      }
+    })
+  }
+
   // ---- forms that open the visitor's email app ----
   $$('form[data-mailto]').forEach((f) => {
     f.addEventListener('submit', (ev) => {

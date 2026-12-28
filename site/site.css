@@ -838,6 +838,13 @@ dialog.lb::backdrop { background: rgba(10,12,34,.88); backdrop-filter: blur(6px)
 .fld { display: grid; gap: 6px; }
 .fld.full, .mform .full { grid-column: 1 / -1; }
 .fld label { font-weight: 700; font-size: 14.5px; }
+.fld select { font: inherit; font-size: 15.5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+.fld select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(110,75,216,.15); }
+.fld .opt { font-weight: 500; color: var(--muted); }
+.qform { margin-top: 16px; }
+.qform .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-msg.bad { color: #B3261E; }
+.form-msg.good { color: #0F7A4A; }
 .fld input, .fld textarea { font: inherit; font-size: 15.5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; resize: vertical; }
 .fld input:focus, .fld textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(110,75,216,.15); }
 .form-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
