@@ -150,7 +150,7 @@ MENU = [
 ]
 
 COURSES = [
-    ('IT Training (ITT)', f'₹{e(D["fees"]["itt"])}', 'The 100 hour ICITSS IT course with module tests', 'itt.html'),
+    ('IT Training (ITT)', f'₹{e(D["fees"]["itt"])}', 'The 100-hour ICITSS IT course with module tests', 'itt.html'),
     ('Advanced ITT', f'₹{e(D["fees"]["ait"])}', 'ERP audit, IT controls, Excel for audit, databases', 'advanced-itt.html'),
     ('Orientation Course', f'₹{e(D["fees"]["orientation"])}', 'Soft skills and orientation before articleship', 'orientation.html'),
     ('GMCS I and II', f'₹{e(D["fees"]["gmcs"])}', 'Management and communication skills before qualifying', 'gmcs.html'),

@@ -377,12 +377,12 @@ def itt_pages():
     links = ''.join(f'<a class="task" href="{h}"><span class="ic">{ic(i)}</span><span><b>{t}</b><small>{s}</small></span></a>' for t, s, h, i in [
         ('Registration', 'Batches, fee and documents to send', 'itt-registration.html', 'cal'), ('Results', 'Search by name or registration number', 'itt-results.html', 'trend'),
         ('Certificate', 'Download it from the Cloud Campus portal', 'itt-certificate.html', 'award'), ('Module test and exam', 'Schedule, rules and study material', 'itt-module-test.html', 'file')])
-    main = f'''<div class="prose wide"><h2>CA Student 100 hours ICITSS, Information Technology Training</h2>{md(T["text"])}</div>
+    main = f'''<div class="prose wide"><h2>ICITSS Information Technology Training: 100 hours for CA students</h2>{md(T["text"])}</div>
 {facts(T["facts"], fee["itt"])}
 <div class="prose wide"><h3>Highlights of the course</h3><ul>{"".join(f"<li>{inline(x)}</li>" for x in T["highlights"])}</ul></div>
 <h2 class="h-sec">Everything about ITT</h2><div class="do two">{links}</div>
 <h2 class="h-sec">ITT centres</h2>{centres_html()}'''
-    course_page('itt.html', 'itt', 'Information Technology Training (ITT)', [('Students', None), ('ITT', None)], 'The 100 hour ICITSS course on information technology for CA students.',
+    course_page('itt.html', 'itt', 'Information Technology Training (ITT)', [('Students', None), ('ITT', None)], 'The 100-hour ICITSS course on information technology for CA students.',
                 'ICITSS', main, ctas_=[('Register on the portal', REG), ('Module test and exam', 'itt-module-test.html')])
 
     T = D['pIttReg']
@@ -432,7 +432,7 @@ def itt_pages():
 
     # Advanced ITT
     T = D['pAit']
-    main = f'''<div class="prose wide"><h2>CA Student 100 hours Advanced ITT</h2>{md(T["text"])}</div>
+    main = f'''<div class="prose wide"><h2>Advanced ITT: 100 hours for CA Final students</h2>{md(T["text"])}</div>
 {facts(T["facts"], fee["ait"])}
 <div class="prose wide"><h3>Highlights of the course</h3><ul>{"".join(f"<li>{inline(x)}</li>" for x in T["highlights"])}</ul></div>
 {note(inline(T["note"]))}
