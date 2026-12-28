@@ -167,12 +167,12 @@
       e.student ? '<span class="chip stu">Students</span>' : '<span class="chip">Members</span>',
       e.cpeHours ? `<span class="chip cpe">${esc(e.cpeHours)} CPE hours</span>` : '',
       e.past ? `<span class="chip closed">${heldOn(e)}</span>` : e.closed ? '<span class="chip closed">Registration closed</span>' : '',
-    ].join('')
+    ].filter(Boolean).join(' ')
     return `<li class="ev${e.student ? ' student' : ''}${e.closed ? ' is-closed' : ''}">
-      <div class="ev-date" aria-hidden="true"><b>${p.day}</b><span>${p.mon}, ${p.dow}</span></div>
+      <div class="ev-date" aria-hidden="true"><b>${p.day}</b> <span>${p.mon}, ${p.dow}</span></div>
       <div><div class="chips">${chips}</div>
         <h3><a href="${link(e)}">${esc(e.title)}</a></h3>
-        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(timeRange(e))}</span>${e.venue ? `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>${esc(e.venue)}</span>` : ''}</div>
+        <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(timeRange(e))}</span> ${e.venue ? `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>${esc(e.venue)}</span>` : ''}</div>
       </div>
       <div class="ev-act">${e.closed ? `<a class="btn btn-ghost btn-sm" href="${link(e)}">Details</a>` : `<a class="btn btn-primary btn-sm" href="${link(e)}" aria-label="Register for ${esc(e.title)}">Register</a>`}</div>
     </li>`
@@ -196,7 +196,7 @@
   if (week) {
     const next = live.filter((e) => !e.closed).slice(0, 3)
     week.innerHTML = next.length
-      ? next.map((e) => { const p = dparts(e.startDate); return `<li><div class="wk-date"><b>${p.day}</b><span>${p.mon}</span></div><div><a href="${link(e)}">${esc(e.title)}</a><small>${esc(timeRange(e))}${e.student ? ', for students' : ''}</small></div></li>` }).join('')
+      ? next.map((e) => { const p = dparts(e.startDate); return `<li><div class="wk-date"><b>${p.day}</b> <span>${p.mon}</span></div> <div><a href="${link(e)}">${esc(e.title)}</a> <small>${esc(timeRange(e))}${e.student ? ', for students' : ''}</small></div></li>` }).join('')
       : '<li class="empty">New events are added here as soon as registration opens.</li>'
   }
 

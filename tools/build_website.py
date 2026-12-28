@@ -284,7 +284,7 @@ def topbar(active):
         icon, line = MENU_META.get(label, ('', ''))
         mi = f'<span class="mi mi-{label.lower()}" aria-hidden="true">{ic(icon)}</span>' if icon else ''
         sub = f'<small>{e(line)}</small>' if line else ''
-        items.append(f'<li class="has-drop{" wide-li" if wide else ""}"><button class="nav-top" type="button" aria-expanded="false"{cur}>{mi}<span class="mt">{label}{sub}</span>{ic("chev")}</button><ul class="drop{" wide" if wide else ""}">{drop}</ul></li>')
+        items.append(f'<li class="has-drop{" wide-li" if wide else ""}"><button class="nav-top" type="button" aria-expanded="false"{cur}>{mi}<span class="mt">{label} {sub}</span>{ic("chev")}</button><ul class="drop{" wide" if wide else ""}">{drop}</ul></li>')
     return f'''
 <div class="util"><div class="wrap">
   <div class="util-l"><a href="tel:+918043944868">{ic("phone")}080 4394 4868</a><a href="mailto:bengaluru@icai.org">{ic("mail")}bengaluru@icai.org</a></div>
@@ -326,7 +326,7 @@ def footer():
     <div class="foot-grid">
       <div>
         <div class="foot-logos"><img src="img/icai-emblem.png" alt="ICAI emblem" width="58" height="56"><img src="img/ca-india.png" alt="CA India" width="75" height="56"></div>
-        <p class="foot-name">{BRANCH}<span>{INST}</span></p>
+        <p class="foot-name">{BRANCH} <span>{INST}</span></p>
         <address>ICAI Bhawan, 16/O Millers Tank Bed Area,<br>Vasanth Nagar, Bengaluru 560052<br>
         <a href="tel:+918043944868">080 4394 4868</a> / 876<br><a href="mailto:bengaluru@icai.org">bengaluru@icai.org</a></address>
         <div class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a><a href="https://play.google.com/store/apps/details?id=com.bangaloreicai.app" aria-label="Android app">{ic("android")}</a></div>
@@ -348,11 +348,23 @@ def clean_links(t):
     return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'href="{"./" if m[1] == "index" else m[1]}{m[2] or ""}"', t)
 
 
+# Screen readers, Google and copy and paste read the page as plain text. Two text tags side by side
+# (a course name and its fee, a month and its year) then run together, like "October2026".
+# A plain space between them fixes that. Inside the grid and flex layouts it doesn't show.
+INLINE = 'a|b|i|em|strong|span|small|time|abbr|label|mark'
+GLUE = re.compile(rf'(</(?:{INLINE})>)(?=(<(?:{INLINE})[\s>][^>]*))')
+
+
+def space_between(html_text):
+    # The "New" tag stays on the line of the word before it, as it did without the space
+    return GLUE.sub(lambda m: m.group(1) + ('&nbsp;' if re.match(r'<span class="?new\b', m.group(2)) else ' '), html_text)
+
+
 def page(name, title, desc, active, body, events=False):
     # No inline scripts that run, so the server can forbid them (blocks injected code). Titles come from seo.py.
     data = f'<script src="{asset("config.js")}" defer></script>\n<script src="{asset("events.js")}" defer></script>\n'
     main = f'\n<main id="main">\n{body}\n</main>'
-    rest = topbar(active) + main + footer()
+    rest = space_between(topbar(active) + main + footer())
     rest = re.sub(r'http://(?:www\.)?bangaloreicai\.org(?=[/"#?])', 'https://bangaloreicai.org', rest)
     if OLD != 'https://bangaloreicai.org':
         rest = re.sub(r'https://(?:www\.)?bangaloreicai\.org(?=[/"#?])', OLD, rest)

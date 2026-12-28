@@ -550,7 +550,7 @@ def contact():
   <div class="card">
     <h2 id="c-h" class="h3">Contact details</h2>
     <ul class="cinfo">
-      <li>{ic("pin")}<span><b>ICAI Bhawan</b>16/O Millers Tank Bed Area, Vasanth Nagar, behind Mahaveer Jain Hospital, Bengaluru 560052</span></li>
+      <li>{ic("pin")}<span><b>ICAI Bhawan</b> 16/O Millers Tank Bed Area, Vasanth Nagar, behind Mahaveer Jain Hospital, Bengaluru 560052</span></li>
       <li>{ic("phone")}<span><b>Phone</b><a href="tel:+918043944868">080 4394 4868</a> / 876</span></li>
       <li>{ic("mail")}<span><b>Email</b><a href="mailto:bengaluru@icai.org">bengaluru@icai.org</a></span></li>
       <li>{ic("users")}<span><b>Departments</b><a href="branch-contacts.html">Phone numbers and emails, department by department</a></span></li>

@@ -325,7 +325,7 @@ section { padding: 84px 0; position: relative; }
 .notices .ic svg { width: 19px; height: 19px; }
 .notices b { font-size: 16px; display: inline; }
 .notices small { display: block; color: var(--muted); font-size: 14px; }
-.notices .new { font-size: 12px; font-weight: 800; background: var(--g-green); color: #fff; padding: 2px 9px; border-radius: 99px; margin-left: 8px; vertical-align: 2px; }
+.notices .new { font-size: 12px; font-weight: 800; background: var(--g-green); color: #fff; padding: 2px 9px; border-radius: 99px; margin-left: 4px; vertical-align: 2px; }
 .notices .chev { margin-left: auto; color: #A5ACD6; flex: none; width: 18px; height: 18px; transition: transform .2s, color .2s; }
 .notices a:hover .chev { color: var(--blue); transform: translateX(3px); }
 .newsl { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; background: linear-gradient(120deg, #A2324F 0%, #D2602B 55%, #F5B53D 100%); color: #fff; border-radius: 22px; padding: 24px 26px; margin-bottom: 16px; box-shadow: 0 20px 40px -24px rgba(162,50,79,.7); }
