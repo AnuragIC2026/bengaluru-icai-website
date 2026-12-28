@@ -274,7 +274,7 @@ def gallery():
 # ---------- Members ----------
 def events_page(kind):
     is_m = kind == 'members'
-    main = f'''<div class="sec-head flat"><div><h2>{"Seminars, study circles and CPE" if is_m else "SICASA and student programmes"}</h2><p>Open events, grouped by month. Fees, CPE hours and seats are on each event page.</p></div></div>
+    main = f'''<div class="sec-head flat"><div><h2>{"Seminars, study circles and CPE" if is_m else "SICASA and student programmes"}</h2><p>Open events, grouped by month. Fees, CPE hours and seats are on each event page.</p>{updated_line()}</div></div>
 <div class="ev-months" data-events-page="{kind}">{event_months(not is_m)}</div>
 {ctas(("Open the event portal", PORTAL), ("Contact the branch", "branch-contacts.html"))}'''
     if is_m:

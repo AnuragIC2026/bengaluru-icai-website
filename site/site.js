@@ -229,6 +229,17 @@
   })
   }
 
+  // "Last change on ...": the newest updatedAt in the portal's list, as an India date
+  function showUpdated(list) {
+    const t = Math.max(...list.map((e) => Date.parse(e && e.updatedAt)).filter((n) => !isNaN(n)))
+    if (!isFinite(t)) return
+    const d = new Date(t + 330 * 60000)
+    const iso = d.toISOString().slice(0, 10)
+    $$('[data-ev-updated]').forEach((el) => {
+      el.innerHTML = `Live from the registration portal. Last change on <time datetime="${iso}">${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}</time>.`
+      el.hidden = false
+    })
+  }
   renderEvents(Array.isArray(window.SITE_EVENTS) ? window.SITE_EVENTS : [])
   // Live list from the portal. Read only, no cookies sent. If the portal is down the fallback copy stays.
   if (PORTAL_API && window.fetch) {
@@ -236,7 +247,7 @@
     const timer = ctl && setTimeout(() => ctl.abort(), 6000)
     fetch(`${PORTAL_API}/api/events`, { credentials: 'omit', signal: ctl ? ctl.signal : undefined })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((list) => { if (Array.isArray(list)) renderEvents(list) })
+      .then((list) => { if (Array.isArray(list)) { renderEvents(list); showUpdated(list) } })
       .catch(() => {})
       .finally(() => timer && clearTimeout(timer))
   }

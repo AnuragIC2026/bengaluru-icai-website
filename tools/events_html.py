@@ -16,7 +16,7 @@ def t12(t):
 def load_events():
     out = []
     raw = json.loads(Path(os.environ.get('SITE_EVENTS') or ROOT / 'data' / 'events.json').read_text(encoding='utf-8'))
-    keep = ['id', 'title', 'startDate', 'endDate', 'startTime', 'endTime', 'venue', 'categories', 'cpeHours', 'status', 'closesAt']
+    keep = ['id', 'title', 'startDate', 'endDate', 'startTime', 'endTime', 'venue', 'categories', 'cpeHours', 'status', 'closesAt', 'updatedAt']
     for ev in raw if isinstance(raw, list) else []:
         try:
             x = {k: no_dash(v) if isinstance(v, str) else v for k in keep if (v := ev.get(k)) not in (None, '')}
@@ -39,6 +39,25 @@ EVENTS = [x for x in ALL_EVENTS if not x['_past']]
 # When a list has nothing coming up, the last few events that were held show instead, newest first.
 PAST = sorted([x for x in ALL_EVENTS if x['_past']], key=lambda x: (x['_last'], str(x.get('endTime') or '')), reverse=True)
 PAST_SHOWN = 3
+
+
+def last_change():
+    """Newest change to any event on the portal, as an IST date, from the portal's updatedAt times. None if the list has none."""
+    best = None
+    for x in ALL_EVENTS:
+        try:
+            t = datetime.datetime.fromisoformat(str(x['updatedAt']).replace('Z', '+00:00'))
+        except (KeyError, ValueError):
+            continue
+        best = t if best is None or t > best else best
+    return (best + datetime.timedelta(hours=5, minutes=30)).date() if best else None
+
+
+def updated_line():
+    """Shown under the events heading, so visitors can see when the branch last changed the list. site.js keeps it current."""
+    d = last_change()
+    txt = f'Live from the registration portal. Last change on <time datetime="{d.isoformat()}">{d.day} {MONTHS[d.month - 1][:3]} {d.year}</time>.' if d else ''
+    return f'<p class="ev-updated" data-ev-updated{"" if d else " hidden"}>{txt}</p>'
 
 
 def held_on(x):

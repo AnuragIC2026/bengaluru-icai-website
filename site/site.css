@@ -273,6 +273,8 @@ section { padding: 84px 0; position: relative; }
 .ev .meta span { display: inline-flex; gap: 5px; align-items: center; }
 .ev .meta svg { width: 14px; height: 14px; }
 .ev-act { display: flex; gap: 8px; align-items: center; }
+.ev-updated { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.ev-updated[hidden] { display: none; }
 .ev-empty { background: rgba(255,255,255,.75); border: 1px dashed #C9CEE8; border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
 .ev-empty:has(+ .ev-sub), .ev-empty:has(+ .ev-month) { padding: 16px 20px; }
 .ev-sub { font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--muted); margin: 8px 4px -4px; }

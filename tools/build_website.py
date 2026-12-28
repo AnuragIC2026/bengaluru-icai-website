@@ -563,7 +563,7 @@ def home():
   <div class="wrap ev-grid">
     <div>
       <div class="sec-head">
-        <div><span class="rule" aria-hidden="true"></span><h2 id="ev-h">Upcoming events</h2><p>Fees, CPE hours and seats are on each event page.</p></div>
+        <div><span class="rule" aria-hidden="true"></span><h2 id="ev-h">Upcoming events</h2><p>Fees, CPE hours and seats are on each event page.</p>{updated_line()}</div>
         <div class="seg" role="tablist" aria-label="Events for" data-tabs>
           <button role="tab" id="et-m" aria-controls="evp-m" aria-selected="true">Members {count_badge("cnt", "members")}</button>
           <button role="tab" id="et-s" aria-controls="evp-s" aria-selected="false" tabindex="-1">Students {count_badge("cnt", "students")}</button>
