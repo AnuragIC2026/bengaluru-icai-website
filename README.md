@@ -73,7 +73,7 @@ Commit the built `site/` folder after a change. On the VPS the admin runs this b
 
 ## Old files (PDFs from the old site)
 
-`deploy/old-files.txt` lists the 26 old files the site links to at their old addresses: newsletters, activity reports, ITT study material, a form and the Budget 2025 slides. All 26 are in the backup of the old site. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`:
+`deploy/old-files.txt` lists the 117 old files the site links to at their old addresses: Branch newsletters from January 2021, SICASA newsletters from April 2022, activity reports, ITT study material, a form and the Budget 2025 slides. All 117 are in the backup of the old site (about 520 MB). The 92 newsletter PDFs were opened and checked on 30 Dec 2026: no scripts, launch actions or forms in any of them. Still scan them all with ClamAV on the server. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`:
 
 ```powershell
 $src = 'D:\ICAI\2accab07-11e2-4cbb-9726-0dca01731861\bangaloreicai.org\httpdocs'
@@ -83,6 +83,14 @@ Get-Content .\deploy\old-files.txt | Where-Object { $_ -and -not $_.StartsWith('
 ```
 
 Upload the folder to `/var/lib/bengaluru-icai-website/old` on the VPS (owner `icaisite`), then scan it: `sudo clamscan -r -i /var/lib/bengaluru-icai-website/old`. The old hosting account had a backdoor, so don't skip the scan.
+
+## Newsletter book view
+
+`newsletter-reader?f=<pdf>&t=<title>` shows a PDF from this site as a book whose pages turn. It uses pdf.js and St.PageFlip, served from `site/vendor/` (licences and versions in `site/vendor/README.md`), so nothing loads from outside and the strict CSP stays as it is (pdf.js uses its plain JavaScript image decoders, no WebAssembly). Only PDFs under `assets/uploads/`, `images/icons/`, `downloads/` or `media/` on this website open; anything else shows a message. The server sends PDFs in parts (range requests), so a phone downloads only the pages it shows. The Read buttons on the newsletter, SICASA, annual and activity report pages and the home page newsletter slide open it; Download keeps the PDF.
+
+## Gallery albums
+
+Each gallery entry in the admin is an album: name, cover, a line about it and its photos (add many at once, each with what it shows). Every album gets its own page, `gallery-<name>.html`, which is in the sitemap with its photos. The 91 albums and 252 photos came from the old site's albums.
 
 ## Query form on the contact page
 
