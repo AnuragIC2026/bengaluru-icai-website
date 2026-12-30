@@ -54,7 +54,7 @@ export function checkQuery(body) {
     message: clean(body.message, true),
   }
   if (x.name.length < 2) return [null, 'Please enter your name.']
-  if (!EMAIL.test(x.email)) return [null, 'Please enter a valid email address, so the branch can reply.']
+  if (!EMAIL.test(x.email)) return [null, 'Please enter a valid email address, so the Branch can reply.']
   if (x.mobile && !MOBILE.test(x.mobile)) return [null, 'Please enter a valid mobile number, or leave it empty.']
   if (!TOPICS.includes(x.topic)) return [null, 'Please choose what your query is about.']
   if (x.message.length < 10) return [null, 'Please write a little more about your query.']

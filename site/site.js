@@ -227,7 +227,7 @@
     if (!list.length) {
       const past = pastFor(want)
       box.innerHTML = `<p class="ev-empty">${want ? 'No student events are open right now. SICASA events are added here as soon as they open.' : 'No member events are open right now. New events are added here as soon as they open.'}</p>` +
-        (past.length ? `<div class="ev-month"><h3>Recently held</h3><ul class="ev-list">${past.map(row).join('')}</ul></div>` : '')
+        (past.length ? `<div class="ev-month"><h3>Recently Held</h3><ul class="ev-list">${past.map(row).join('')}</ul></div>` : '')
       return
     }
     const groups = new Map()
@@ -425,7 +425,7 @@
         qf.elements[bad[0]].focus()
         return
       }
-      if (!API) { say('This is the test copy, so nothing is sent. On the live website the query goes to the branch office.', 'good'); return }
+      if (!API) { say('This is the test copy, so nothing is sent. On the live website the query goes to the Branch office.', 'good'); return }
       const btn = $('button[type="submit"]', qf)
       btn.disabled = true
       say('Sending')
@@ -439,7 +439,7 @@
         if (!r.ok || !d.ok) throw new Error(d.error || '')
         const to = v('email')
         qf.reset()
-        say(`Thank you. Your query has reached the branch office, and they will reply to ${to}.`, 'good')
+        say(`Thank you. Your query has reached the Branch office, and they will reply to ${to}.`, 'good')
       } catch (e) {
         say(e.message || 'The query could not be sent. Please email bangalore@icai.org or call 080 4394 4868.', 'bad')
       } finally {
@@ -532,7 +532,7 @@
       }
       if (!API) {
         if (v('captcha').toUpperCase().replace(/\s+/g, '') !== demoAnswer) { mark('captcha', 'The letters did not match the picture. Please type the new ones.'); newPicture(); sf.elements.captcha.focus(); return }
-        say('This is the test copy, so nothing is saved. On the live website your details reach the branch and you are signed up for updates.', 'good')
+        say('This is the test copy, so nothing is saved. On the live website your details reach the Branch and you are signed up for updates.', 'good')
         newPicture()
         return
       }
@@ -552,7 +552,7 @@
         }
         const name = v('firstName'), to = v('email')
         sf.reset()
-        say(d.status === 'updated' ? `Thank you, ${name}. Your details are updated, and branch updates will go to ${to}.` : `Thank you, ${name}. You are signed up, and branch updates will go to ${to}.`, 'good')
+        say(d.status === 'updated' ? `Thank you, ${name}. Your details are updated, and Branch updates will go to ${to}.` : `Thank you, ${name}. You are signed up, and Branch updates will go to ${to}.`, 'good')
         await newPicture()
         msg.focus?.()
       } catch (e) {

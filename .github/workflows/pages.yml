@@ -53,6 +53,24 @@ jobs:
           INDEX: 'no'
           NEWSLETTER_FORM: demo
           QUERY_FORM: demo
+      # The book view reads PDFs from this website only. The test copy has none, so it copies the newest
+      # few from the old site. Older issues show a message there; on the live site every issue opens.
+      - name: Copy the newest newsletters for the book view
+        continue-on-error: true
+        run: |
+          python3 -I - <<'PY' > "$RUNNER_TEMP/pdfs.txt"
+          import json, re
+          d = json.load(open('data/content.json'))
+          pat = re.compile(r'^https://bangaloreicai\.org/(assets/uploads/newsletters/[\w-]+\.pdf)$')
+          for key, n in (('newsletters', 6), ('sicasaNewsletters', 2), ('annual', 1)):
+              got = [m[1] for x in d.get(key, []) if (m := pat.match(x.get('link', '')))]
+              print('\n'.join(got[:n]))
+          PY
+          while read -r f; do
+            [ -n "$f" ] || continue
+            mkdir -p "site/$(dirname "$f")"
+            curl -fsS --max-time 60 "https://bangaloreicai.org/$f" -o "site/$f" && head -c 4 "site/$f" | grep -q '%PDF' || { rm -f "site/$f"; echo "::warning::Could not copy $f"; }
+          done < "$RUNNER_TEMP/pdfs.txt"
       # Demo of the website admin, with sample data, at /admin-demo. Only on this test copy.
       - run: python3 admin/demo/build.py site
       - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0

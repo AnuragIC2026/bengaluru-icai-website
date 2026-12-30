@@ -69,7 +69,7 @@ test('first start puts the site live, same as a build from the repository', () =
   const out = path.join(dir, 'plain')
   execFileSync('python3', [fileURLToPath(new URL('../../tools/build_website.py', import.meta.url))], { env: { ...process.env, SITE_OUT: out, PORTAL_API: `http://127.0.0.1:${portal.address().port}` } })
   const pages = fs.readdirSync(out).filter((f) => f.endsWith('.html'))
-  assert.equal(pages.length, 40)
+  assert.equal(pages.length, 41)
   for (const f of pages) assert.equal(livePage(f), fs.readFileSync(path.join(out, f), 'utf8'), f)
 })
 

@@ -534,6 +534,13 @@ def lib_page(fname, kind, items, title, intro, kick, label):
             cards.append(f'<a class="doc" href="{e(link)}"><span class="doc-ic">{ic("file")}</span><span><b>{e(name)}</b><small>{nice_date(it["date"], True) if it.get("date") else "Background material"}</small></span>{ic("right", "chev")}</a>')
             continue
         cover = figimg(it['cover'], f'{label} {name}') if it.get('cover') else f'<span class="cover-ph"><b>{e(name)}</b><small>{e(label)}</small></span>'
+        read = reader_link(it['link'], f'{name} {label}') if kind in ('branch', 'sicasa', 'annual', 'activity') else ''
+        if read:
+            # The cover and Read open the book view. Download keeps the PDF itself.
+            cards.append(f'<div class="book has-read"><a class="book-cv" href="{e(read)}" tabindex="-1" aria-hidden="true">{cover}</a><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b>'
+                         f'<span class="book-btns"><a class="btn btn-primary btn-sm" href="{e(read)}">{ic("book")}Read<span class="sr-only"> {e(label)} {e(name)} as a book</span></a>'
+                         f'<a class="btn btn-ghost btn-sm" href="{e(link)}" download>{ic("download")}Download<span class="sr-only"> {e(label)} {e(name)}, PDF</span></a></span></span></div>')
+            continue
         kind_lbl = 'Download PDF' if link.lower().endswith('.pdf') else 'Open'
         cards.append(f'<a class="book" href="{e(link)}"><span class="book-cv">{cover}</span><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b><span class="dl">{kind_lbl} {ic("right")}</span></span></a>')
     grid = f'<div class="docs">{"".join(cards)}</div>' if kind == 'background' else f'<div class="books">{"".join(cards)}</div>'
@@ -543,6 +550,27 @@ def lib_page(fname, kind, items, title, intro, kick, label):
     crumbs = [('Students', None), ('SICASA', 'sicasa.html'), (title, None)] if kind == 'sicasa' else [('Resources', None), (title, None)]
     body = hero(title, crumbs, intro, kick=kick, tone='violet') + layout(main, 'library' if kind != 'sicasa' else 'sicasa', fname)
     page(fname, f'{title} | {BRANCH}', intro, 'resources' if kind != 'sicasa' else 'students', body)
+
+
+def reader():
+    """The newsletter book view. Which PDF to show comes in the address (?f=...&t=...), so one page serves every issue."""
+    tools = ''.join(f'<button class="rd-btn" type="button" data-rd="{k}"{" hidden" if k == "full" else ""}{" aria-pressed=\"false\"" if k == "full" else ""} aria-label="{lbl}" title="{lbl}">{ic(icon)}<span>{txt}</span></button>'
+                    for k, icon, lbl, txt in [('first', 'chevrons-left', 'First page', 'First'), ('prev', 'left', 'Previous page', 'Previous'), ('next', 'right', 'Next page', 'Next'), ('last', 'chevrons-right', 'Last page', 'Last'),
+                                              ('zoom', 'search', 'Zoom in to read small print', 'Zoom'), ('full', 'expand', 'Full screen', 'Full screen')])
+    body = f'''<section class="reader" aria-labelledby="rd-h">
+<div class="wrap">
+  <div class="rd-head"><div><nav class="crumbs rd-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="newsletters.html">Branch Newsletters</a></nav>
+  <h1 id="rd-h" class="rd-title">Newsletter</h1></div>
+  <div class="rd-acts"><a class="btn btn-ghost btn-sm" href="newsletters.html">{ic("left")}All Newsletters</a><a class="btn btn-primary btn-sm" data-rd="download" href="#" download hidden>Download PDF</a></div></div>
+  <div class="rd-bar" role="toolbar" aria-label="Turn pages">{tools}<span class="rd-count" aria-live="polite"></span></div>
+  <div class="rd-stage loading"><p class="rd-msg" role="status">Opening the newsletter</p><div class="rd-book"></div></div>
+  <p class="rd-help muted small">Turn pages with the buttons, the arrow keys, or by dragging a page corner. On a phone, swipe.</p>
+</div>
+<dialog class="rd-zoom" aria-label="Enlarged page"><button class="rd-zoom-x btn btn-primary btn-sm" type="button">Close</button><div class="rd-zoom-in"></div></dialog>
+</section>
+<noscript><div class="wrap"><p>The book view needs JavaScript. Please <a href="newsletters.html">download the newsletter</a> instead.</p></div></noscript>'''
+    page('newsletter-reader.html', f'Newsletter | {BRANCH}', 'Read the branch newsletter as a book.', 'resources', body,
+         scripts=f'<script src="{asset("vendor/page-flip-2.0.7/page-flip.browser.js")}" defer></script>\n<script type="module" src="{asset("reader.js")}"></script>\n')
 
 
 def library():
@@ -663,5 +691,5 @@ def build_inner():
     about(); committee(); roll(); chairperson(); media(); gallery()
     events_page('members'); events_page('students'); mdp(); fnfe(); member_courses(); policies(); subscription()
     sicasa(); sicasa_message(); itt_pages(); oc_gmcs()
-    library(); tube(); live_tv()
+    library(); reader(); tube(); live_tv()
     contact(); branch_contacts()

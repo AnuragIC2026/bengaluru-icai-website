@@ -7,7 +7,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 
 const run = promisify(execFile)
-const STATIC = ['site.css', 'site.js', 'favicon.ico', 'img', 'fonts']
+const STATIC = ['site.css', 'site.js', 'reader.js', 'favicon.ico', 'img', 'fonts', 'vendor']
 
 export function createPublisher(cfg) {
   const releases = path.join(cfg.dataDir, 'releases')

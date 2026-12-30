@@ -1006,3 +1006,66 @@ dialog.lb::backdrop { background: rgba(10,12,34,.88); backdrop-filter: blur(6px)
   .s-tabs { gap: 2px; }
   .s-tabs button { box-sizing: content-box; padding: 10px; background-clip: content-box; }
 }
+
+/* Newsletter cards with Read (book view) and Download */
+.book.has-read .book-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.book.has-read .book-btns .btn { flex: 1 1 auto; min-height: 40px; padding: 8px 10px; }
+.book.has-read .book-btns svg { width: 16px; height: 16px; }
+
+/* Newsletter book view */
+.reader { padding: 26px 0 40px; background: linear-gradient(180deg, #F5F6FC, #fff 60%); }
+.rd-head { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.rd-crumbs { color: var(--muted); font-size: 14px; }
+.rd-crumbs a { color: var(--violet); }
+.rd-head h1 { font-size: clamp(24px, 3.2vw, 34px); margin: 4px 0 0; }
+.rd-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.rd-acts svg { width: 16px; height: 16px; }
+.rd-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px; margin-bottom: 14px; position: sticky; top: 8px; z-index: 5; box-shadow: 0 6px 20px rgba(30, 27, 75, .06); }
+.rd-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; }
+.rd-btn:hover:not(:disabled) { border-color: var(--violet); color: var(--violet); }
+.rd-btn:disabled { opacity: .4; cursor: default; }
+.rd-btn svg { width: 18px; height: 18px; }
+.rd-btn[hidden] { display: none; }
+.rd-count { margin-left: auto; padding: 0 10px; font-weight: 700; color: var(--muted); font-size: 14.5px; }
+.rd-stage { position: relative; min-height: 60vh; display: grid; place-items: center; background: radial-gradient(ellipse at center, #2A2560, #151235); border-radius: 22px; padding: clamp(10px, 3vw, 34px); overflow: hidden; }
+.rd-book { width: 100%; max-width: 1180px; margin: auto; }
+.rd-page { background: #fff; overflow: hidden; display: grid; place-items: center; }
+.rd-page canvas { width: 100%; height: 100%; display: block; }
+.rd-ph { color: #9AA0B8; font-weight: 600; font-size: 14px; }
+.rd-msg { color: #fff; font-weight: 600; text-align: center; margin: 0; position: absolute; inset: auto 16px 50% 16px; }
+.rd-msg.bad { position: static; background: #fff; color: #B3261E; padding: 16px 18px; border-radius: 14px; max-width: 520px; }
+.rd-msg[hidden] { display: none; }
+.rd-stage.loading .rd-book { visibility: hidden; }
+.rd-help { margin-top: 10px; }
+.rd-zoom { width: min(96vw, 1400px); max-height: 94vh; padding: 0; border: 0; border-radius: 18px; background: #151235; }
+.rd-zoom::backdrop { background: rgba(10, 8, 30, .8); }
+.rd-zoom-x { position: sticky; top: 10px; float: right; margin: 10px; z-index: 2; }
+.rd-zoom-in { padding: 10px; display: grid; gap: 10px; }
+.rd-zoom-in canvas { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; }
+.reader:fullscreen { background: #151235; overflow: auto; padding: 14px 0; }
+.reader:fullscreen .rd-head, .reader:fullscreen .rd-help { display: none; }
+.reader:fullscreen .rd-stage { min-height: calc(100vh - 100px); border-radius: 0; }
+@media (max-width: 760px) {
+  .rd-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rd-btn { padding: 8px; }
+  .rd-count { width: 100%; margin: 4px 0 0; text-align: center; order: 9; }
+  .rd-stage { min-height: 50vh; border-radius: 16px; }
+}
+/* On the book view the header scrolls away, so the book has the whole screen (the phone menu still works) */
+body:has(.reader) .head:not(.menu-open) { position: relative; }
+/* Homepage newsletter slide: the real covers of the last two issues */
+.cover.cover-img { padding: 0; width: 214px; height: auto; aspect-ratio: 3 / 4; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(20, 10, 40, .45); border: 4px solid rgba(255,255,255,.9); }
+.cover.cover-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.cover-img.cover-1 { filter: saturate(.8) brightness(.9); }
+.cover-img.cover-2 { width: 236px; z-index: 1; }
+/* The ICAI leadership banner, made bigger (client feedback, 30 Dec): picture across the slide, a short line of words under it */
+@media (min-width: 761px) {
+  .s-wide .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 26px; padding-bottom: 100px; }
+  .s-wide .art { order: -1; display: flex; justify-content: center; }
+  .s-wide .banner { max-width: 980px; padding: 7px; }
+  .s-wide .wrap > div:not(.art) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: center; max-width: 980px; width: 100%; margin: 0 auto; }
+  .s-wide .s-kick { grid-column: 1 / -1; justify-self: start; margin-bottom: 6px; }
+  .s-wide .s-title { font-size: clamp(24px, 2.4vw, 32px); margin: 0; }
+  .s-wide .s-text { display: none; }
+  .s-wide .s-btns { grid-column: 2; grid-row: 2; margin: 0; }
+}

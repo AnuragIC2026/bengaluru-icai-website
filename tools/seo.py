@@ -13,6 +13,7 @@ SEO = {
     'media.html': ('In the news' + S, 'ICAI Bengaluru Branch (SIRC) in the press: newspaper clippings from Deccan Herald, Times of India and more.'),
     'gallery.html': ('Photo gallery' + S, 'Photos from seminars, conferences, national visits and celebrations at ICAI Bengaluru Branch (SIRC).'),
     'updates-subscription.html': ('UPDATES e-subscription for members' + S, 'Members of ICAI Bengaluru Branch (SIRC) can subscribe to branch updates by email, or update their mobile number, email and address.'),
+    'newsletter-reader.html': ('Newsletter book view' + S, 'Read the newsletters of ICAI Bengaluru Branch (SIRC) as a book, page by page.'),
     'member-events.html': ('CPE events and seminars in Bengaluru' + S, 'Upcoming CPE seminars, study circle meetings and workshops for Chartered Accountants in Bengaluru. Dates, venues, CPE hours and online registration.'),
     'student-events.html': ('CA student events in Bengaluru' + S, 'Upcoming SICASA seminars, conferences and programmes for CA students in Bengaluru, with dates, venues and online registration.'),
     'mdp.html': ('Management Development Programmes' + S, 'Open and in-house finance and management programmes for executives of companies, PSUs and government bodies, run by ICAI Bengaluru Branch (SIRC).'),
@@ -48,7 +49,7 @@ SEO = {
 }
 
 # Kept out of Google: students' names and marks, and a page that has no message yet.
-NOINDEX = {'404.html', 'itt-results.html'} | (set() if D['sicasaChairman'].get('message', '').strip() else {'sicasa-message.html'})
+NOINDEX = {'404.html', 'itt-results.html', 'newsletter-reader.html'} | (set() if D['sicasaChairman'].get('message', '').strip() else {'sicasa-message.html'})
 
 
 def page_url(name):

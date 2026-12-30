@@ -19,6 +19,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,6 +78,18 @@ def url(h):
     return h if re.match(r'(https?://|mailto:|tel:|#|[a-z0-9-]+\.html(#[\w-]*)?$|(media|img)/[\w./-]+$)', h) else '#'
 
 
+# A PDF on this website (old newsletters at their old addresses, or one uploaded in the admin) can open in the book view.
+OWN_PDF = re.compile(r'^(?:https?://(?:www\.)?bangaloreicai\.org/)?((?:assets/uploads|images/icons|downloads|media)/[\w./%-]+\.pdf)$', re.I)
+
+
+def reader_link(link, title):
+    """Address of the book view for this PDF, or '' when it is not one of ours."""
+    m = OWN_PDF.match(str(link or '').strip())
+    if not m or '..' in m[1]:
+        return ''
+    return 'newsletter-reader?' + urllib.parse.urlencode({'f': m[1], 't': title}, quote_via=urllib.parse.quote)
+
+
 def nice_date(iso, short=False):
     y, m, d = (int(x) for x in iso.split('-'))
     return f'{d} {MONTHS[m - 1][:3] if short else MONTHS[m - 1]} {y}'
@@ -85,6 +98,11 @@ def nice_date(iso, short=False):
 # ---------- icons (Lucide shapes, inlined) ----------
 P = {
     'phone': '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    'download': '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+    'chevrons-left': '<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>',
+    'chevrons-right': '<path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>',
+    'expand': '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    'wa': '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
     'mail': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
     'tv': '<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
     'briefcase': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
@@ -379,7 +397,81 @@ def space_between(html_text):
     return GLUE.sub(lambda m: m.group(1) + ('&nbsp;' if re.match(r'<span class="?new\b', m.group(2)) else ' '), html_text)
 
 
-def page(name, title, desc, active, body, events=False):
+# ---------- capital letters (client feedback, 30 Dec 2026) ----------
+# Headings, menus, the side menu, breadcrumbs, buttons and tabs take capital first letters, like
+# "Register for an Event". Small joining words stay small. Words already in capitals (ICAI, CPE, 2026-27) stay.
+# "Branch" always has a capital B, in every sentence too. Done on the finished page, so text typed in the admin follows it.
+SMALL = {'a', 'an', 'the', 'and', 'or', 'nor', 'but', 'for', 'of', 'in', 'on', 'at', 'to', 'by', 'with', 'as', 'via', 'vs', 'per', 'from', 'into', 'over'}
+TITLE_TAGS = {'h1', 'h2', 'h3', 'h4', 'button', 'nav', 'th'}
+TITLE_CLASS = re.compile(r'\b(btn|kick|s-kick|drop-h|util|foot-col|tabs|seg|book-btns|rd-bar)\b')
+NO_TITLE_CLASS = re.compile(r'\b(ev-list|ev-row|sr-only|q-text|person)\b')
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
+
+def _cap_word(w, first, last):
+    """One word, which may have punctuation round it and hyphens in it."""
+    m = re.match(r'^([^\w&]*)([\w\'.&#;-]*?)([^\w;]*)$', w)
+    if not m or not m[2] or m[2].startswith('&'):
+        return w
+    lead, core, tail = m.groups()
+    if not first and not last and core.lower() in SMALL and not lead.strip('('):
+        return lead + core.lower() + tail
+    if any(c.isupper() for c in core) or any(c.isdigit() for c in core) or core.startswith(('http', 'www.')) or '@' in w:
+        if core.startswith(('http', 'www.')) or re.match(r'^[a-z]+[A-Z]', core):
+            return w
+        # Each part of a hyphenated word: E-payment becomes E-Payment, 2026-27 and ICAI stay as they are
+        return lead + '-'.join(x[:1].upper() + x[1:] if x.isalpha() and x.islower() else x for x in core.split('-')) + tail
+    return lead + '-'.join(x[:1].upper() + x[1:] for x in core.split('-')) + tail
+
+
+def title_case(t):
+    words = t.split(' ')
+    real = [i for i, w in enumerate(words) if re.search(r'\w', w)]
+    out = []
+    for i, w in enumerate(words):
+        if i not in real:
+            out.append(w); continue
+        prev = words[i - 1] if i else ''
+        first = i == real[0] or prev.endswith((':', '?', '!')) or prev in ('-', '|', '/')
+        out.append(_cap_word(w, first, i == real[-1]))
+    return ' '.join(out)
+
+
+def capital_branch(t):
+    return re.sub(r'\bbranch(es)?\b', lambda m: 'Branch' + (m[1] or ''), t)
+
+
+def capitals(doc):
+    """Walks the page's tags and text: title case where TITLE_TAGS/TITLE_CLASS say, capital B in Branch everywhere."""
+    out, stack = [], []
+    for tag, text in re.findall(r'(<!--.*?-->|<[^>]+>)|([^<]+)', doc, re.S):
+        if text:
+            if stack and stack[-1][0] in ('script', 'style'):
+                out.append(text); continue
+            t = capital_branch(text)
+            if any(x[1] for x in stack) and not any(x[2] for x in stack) and t.strip():
+                t = title_case(t)
+            out.append(t); continue
+        m = re.match(r'<(/?)([a-zA-Z][\w-]*)', tag)
+        if not m or tag.startswith('<!'):
+            out.append(tag); continue
+        close, name = m[1], m[2].lower()
+        if close:
+            while stack and stack[-1][0] != name and stack[-1][0] not in ('nav', 'footer', 'main', 'body'):
+                stack.pop()
+            if stack and stack[-1][0] == name:
+                stack.pop()
+        elif name not in VOID and not tag.endswith('/>'):
+            cls = (re.search(r'\sclass="([^"]*)"', tag) or [None, ''])[1]
+            role = (re.search(r'\srole="([^"]*)"', tag) or [None, ''])[1]
+            stack.append((name, name in TITLE_TAGS or bool(TITLE_CLASS.search(cls)) or role in ('tab', 'menuitem'), bool(NO_TITLE_CLASS.search(cls))))
+        # Words people read in attributes: picture text, labels, tooltips, page descriptions
+        tag = re.sub(r'(\s(?:alt|title|aria-label|placeholder|content)=")([^"]*)(")', lambda a: a[1] + capital_branch(a[2]) + a[3], tag)
+        out.append(tag)
+    return ''.join(out)
+
+
+def page(name, title, desc, active, body, events=False, scripts=''):
     # No inline scripts that run, so the server can forbid them (blocks injected code). Titles come from seo.py.
     data = f'<script src="{asset("config.js")}" defer></script>\n<script src="{asset("events.js")}" defer></script>\n'
     main = f'\n<main id="main">\n{body}\n</main>'
@@ -387,7 +479,7 @@ def page(name, title, desc, active, body, events=False):
     rest = re.sub(r'http://(?:www\.)?bangaloreicai\.org(?=[/"#?])', 'https://bangaloreicai.org', rest)
     if OLD != 'https://bangaloreicai.org':
         rest = re.sub(r'https://(?:www\.)?bangaloreicai\.org(?=[/"#?])', OLD, rest)
-    doc = clean_links(head(name) + rest) + f'\n{data}<script src="{asset("site.js")}" defer></script>\n</body>\n</html>\n'
+    doc = capitals(clean_links(head(name) + rest)) + f'\n{data}<script src="{asset("site.js")}" defer></script>\n{scripts}</body>\n</html>\n'
     assert chr(0x2014) not in doc and chr(0x2013) not in doc, 'long dash found'
     (OUT / name).write_text(doc, encoding='utf-8')
     PAGES[name] = main
@@ -404,9 +496,12 @@ def home_slides(H, team, chair):
     news = D['newsletters']
     if news:
         def cover(n, k):
+            # The real cover of the issue, picked up from the newsletter list, so a new issue shows here by itself
+            if n.get('cover'):
+                return f'<div class="cover cover-img cover-{k}">{figimg(n["cover"], "", lazy=False)}</div>'
             month, _, year = n['title'].rpartition(' ')
             return f'<div class="cover cover-{k} glass"><small>Branch newsletter</small><b>{e(month or year)}</b><i>{e(year if month else "")}</i><div class="bars"><span></span><span></span><span></span></div></div>'
-        link = e(url(news[0]['link']))
+        link = e(reader_link(news[0]['link'], f'{news[0]["title"]} Newsletter') or url(news[0]['link']))
         covers = (cover(news[1], 1) if len(news) > 1 else '') + '\n          ' + cover(news[0], 2)
         tabs.append('Newsletter')
         out.append(('s-news', f'''        <div>
@@ -425,7 +520,8 @@ def home_slides(H, team, chair):
         im = b.get('image')
         art = f'<div class="art"><figure class="banner glass"><img src="{e(im["src"])}" alt="{e(b.get("alt") or b["title"])}" width="{int(im["w"])}" height="{int(im["h"])}" {'fetchpriority="high"' if b.get('first') and not first else 'loading="lazy"'}></figure></div>' if im else ''
         (first_tabs if b.get('first') else tabs).append(b['tab'])
-        (first if b.get('first') else out).append(('s-wofa', f'''        <div>
+        # Banners before the Welcome slide (the ICAI leadership) get the wide layout: the picture across the slide, the words below it
+        (first if b.get('first') else out).append(('s-wofa s-wide' if b.get('first') and im else 's-wofa', f'''        <div>
           {f'<span class="s-kick">{e(b["kick"])}</span>' if b.get("kick") else ""}
           <p class="s-title">{e(b["title"])}</p>
           <p class="s-text">{e(b["text"])}</p>

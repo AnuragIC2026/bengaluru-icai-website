@@ -101,7 +101,7 @@
     "w": 560,
     "h": 741
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12087"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/8622f736-89c1-45f8-8584-acc10c139005.pdf"
   },
   {
    "title": "September 2026",
@@ -110,7 +110,7 @@
     "w": 560,
     "h": 747
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12086"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/c1a111f3-2001-4d83-81a2-3276fa391458.pdf"
   },
   {
    "title": "August 2026",
@@ -119,7 +119,7 @@
     "w": 560,
     "h": 747
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12085"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/f088d357-0b0b-4c6e-b0c1-54d13f7f121c.pdf"
   },
   {
    "title": "July 2026",
@@ -128,7 +128,7 @@
     "w": 560,
     "h": 750
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12083"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/4df88bab-3252-484b-a1ea-5a7d6e07a9c1.pdf"
   },
   {
    "title": "June 2026",
@@ -137,7 +137,7 @@
     "w": 560,
     "h": 747
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12082"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/a5e85415-4abd-4fbb-919a-2b6ac06abcd8.pdf"
   },
   {
    "title": "May 2026",
@@ -146,7 +146,7 @@
     "w": 560,
     "h": 747
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12080"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/af3083c9-1a96-4475-9d11-c48d5106e781.pdf"
   },
   {
    "title": "April 2026",
@@ -155,7 +155,7 @@
     "w": 560,
     "h": 754
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12077"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/c9cf8cc9-e84e-4ff9-9642-6260083e905a.pdf"
   },
   {
    "title": "March 2026",
@@ -164,7 +164,7 @@
     "w": 560,
     "h": 746
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12076"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/fc74d8c6-39c1-4b8b-8d3c-df69874da574.pdf"
   },
   {
    "title": "February 2026",
@@ -173,7 +173,556 @@
     "w": 506,
     "h": 674
    },
-   "link": "https://bangaloreicai.org/home/newsLetterDetails?id=12075"
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/e06abd19-cf52-491a-acb3-b21557777440.pdf"
+  },
+  {
+   "title": "January 2026",
+   "cover": {
+    "src": "img/covers/4238d037-ef27-4e7f-8e37-ef926858a1e1.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/197f2f93-ed1d-411c-bfdd-bc0bda0a8777.pdf"
+  },
+  {
+   "title": "December 2025",
+   "cover": {
+    "src": "img/covers/26fb2d14-2502-471f-baa0-9060dc399802.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/1f7fbf14-fa7c-4043-b431-2d9513de6c68.pdf"
+  },
+  {
+   "title": "November 2025",
+   "cover": {
+    "src": "img/covers/afe6ddf8-0bfc-48d2-9c3d-4d8b97826ca2.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/b642dfbb-e48b-40aa-99e0-d265c511af6b.pdf"
+  },
+  {
+   "title": "October 2025",
+   "cover": {
+    "src": "img/covers/29e53036-952f-408e-8fa3-14491714e046.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/872374b1-f7a8-414e-a5c6-85a546069c1d.pdf"
+  },
+  {
+   "title": "September 2025",
+   "cover": {
+    "src": "img/covers/aed86341-2b5a-4d4b-b36b-fe31911e5a5b.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/f1d24890-a448-42d3-bba7-64c3eb3d54e3.pdf"
+  },
+  {
+   "title": "August 2025",
+   "cover": {
+    "src": "img/covers/040b312f-13a5-4ad8-994b-99e617ebf781.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/68aeb366-707c-42d1-a6ab-edd48c2fbe5d.pdf"
+  },
+  {
+   "title": "July 2025",
+   "cover": {
+    "src": "img/covers/85c055f4-66c3-4671-a7b1-8e64e76dc77a.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/b69ba324-917d-47a5-8377-90521d8a76ef.pdf"
+  },
+  {
+   "title": "June 2025",
+   "cover": {
+    "src": "img/covers/c0cd9e49-ee56-4edb-b08e-8a48a53136c0.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/d593c333-cf62-403d-a8fc-2eceb05c9a6a.pdf"
+  },
+  {
+   "title": "May 2025",
+   "cover": {
+    "src": "img/covers/abc786b9-5223-4088-85b8-59d265ef6632.webp",
+    "w": 560,
+    "h": 755
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/85c8a584-0701-4678-912b-f1daf58c05e3.pdf"
+  },
+  {
+   "title": "April 2025",
+   "cover": {
+    "src": "img/covers/b481e8b3-45a2-4fba-8b6f-3c58f1302e8d.webp",
+    "w": 560,
+    "h": 741
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/c528d4d0-2291-4db6-a8f1-94aceef1ae61.pdf"
+  },
+  {
+   "title": "March 2025",
+   "cover": {
+    "src": "img/covers/0dc4571a-eb3f-4380-bca8-8ebd373416ce.webp",
+    "w": 560,
+    "h": 742
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/9d2c7469-230e-4f83-9320-0e9064ed0388.pdf"
+  },
+  {
+   "title": "February 2025",
+   "cover": {
+    "src": "img/covers/aa101ab5-4930-49c6-9196-1b88c8ca5417.webp",
+    "w": 560,
+    "h": 748
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/072a3aec-87a4-4e54-bdac-73beba81325d.pdf"
+  },
+  {
+   "title": "January 2025",
+   "cover": {
+    "src": "img/covers/5c740fbc-bb47-4cb6-a85f-3fb3603e46e9.webp",
+    "w": 560,
+    "h": 749
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/14ef4633-ccf8-4184-9452-e39677910873.pdf"
+  },
+  {
+   "title": "December 2024",
+   "cover": {
+    "src": "img/covers/0518ec9e-29d6-4fad-8f0d-f961d9c4668e.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/e5faf702-0370-4a45-b3d6-bc85a0d6675c.pdf"
+  },
+  {
+   "title": "November 2024",
+   "cover": {
+    "src": "img/covers/de232aae-c93b-4f8e-a9ef-343ff1b9f36c.webp",
+    "w": 560,
+    "h": 741
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/1adfa5f3-134a-49c4-bf1b-227cd870e467.pdf"
+  },
+  {
+   "title": "October 2024",
+   "cover": {
+    "src": "img/covers/f797ea28-13ae-484d-8e00-1df2ab5aa551.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/1e458cec-fb7d-44bc-af6e-7eda2a5d6189.pdf"
+  },
+  {
+   "title": "September 2024",
+   "cover": {
+    "src": "img/covers/1ff08d7c-a77e-4356-aaee-2041f5e85355.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/bad6eaf4-43af-42a2-accb-dc522cb4963a.pdf"
+  },
+  {
+   "title": "August 2024",
+   "cover": {
+    "src": "img/covers/ee443739-3b3e-49a8-8a47-f57d04c1f7d8.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/2469e934-f123-484e-86e1-28c566eec5aa.pdf"
+  },
+  {
+   "title": "July 2024",
+   "cover": {
+    "src": "img/covers/a9f5ba95-6b93-4fde-bc99-6d5ba813f86c.webp",
+    "w": 560,
+    "h": 741
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/785f8fb8-853c-47a9-9a6a-65ee3137b5b6.pdf"
+  },
+  {
+   "title": "June 2024",
+   "cover": {
+    "src": "img/covers/0800cb0e-5f85-48c2-a82c-b6722f8d2214.webp",
+    "w": 560,
+    "h": 748
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/a62be46c-f980-42ba-a51a-040ec69c1ecc.pdf"
+  },
+  {
+   "title": "May 2024",
+   "cover": {
+    "src": "img/covers/e7bcc810-d60d-4ca0-a7a0-0a92ecd2f774.webp",
+    "w": 560,
+    "h": 642
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/4eaa7998-43ff-4747-9941-ebfe45ff2fbe.pdf"
+  },
+  {
+   "title": "April 2024",
+   "cover": {
+    "src": "img/covers/c588e1e3-2e60-472a-a1c7-3d062c08d5c1.webp",
+    "w": 560,
+    "h": 753
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/b29b7002-ade3-470a-b025-f9e02c763773.pdf"
+  },
+  {
+   "title": "March 2024",
+   "cover": {
+    "src": "img/covers/200f524e-9b58-4e1a-ab86-6732ed2bc819.webp",
+    "w": 560,
+    "h": 743
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/5c5f9a26-4198-4b35-9e74-4a3d6c810807.pdf"
+  },
+  {
+   "title": "February 2024",
+   "cover": {
+    "src": "img/covers/723392c8-8c79-4d6e-aa15-c685a8178b00.webp",
+    "w": 560,
+    "h": 745
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/2fea4655-1113-48de-a037-b54855419555.pdf"
+  },
+  {
+   "title": "January 2024",
+   "cover": {
+    "src": "img/covers/edd2759b-ab8e-4c3f-a442-25f63e45a0db.webp",
+    "w": 560,
+    "h": 749
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/940249a9-1e44-4b5c-9a2f-8acffa29a2f3.pdf"
+  },
+  {
+   "title": "December 2023",
+   "cover": {
+    "src": "img/covers/d0bf8993-055d-4313-8893-ecbb7aba8b55.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/f8bd540e-0f9b-44ca-8c27-bc58b3e39dfd.pdf"
+  },
+  {
+   "title": "November 2023",
+   "cover": {
+    "src": "img/covers/912c65e9-48e9-4490-b1e7-536092b7c454.webp",
+    "w": 560,
+    "h": 742
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/fc980b1b-a501-4cb8-9c9c-5a2b181fab90.pdf"
+  },
+  {
+   "title": "October 2023",
+   "cover": {
+    "src": "img/covers/b48ff1fb-d003-4d0a-9026-a45cbcaa539f.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/02f61718-8a66-4cfd-89c8-ee6d5e32f83e.pdf"
+  },
+  {
+   "title": "September 2023",
+   "cover": {
+    "src": "img/covers/46373013-f8e7-4d1a-ac61-91021efb9d9c.webp",
+    "w": 560,
+    "h": 751
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/670974dc-7596-4625-bbfa-38fe8fade8a5.pdf"
+  },
+  {
+   "title": "August 2023",
+   "cover": {
+    "src": "img/covers/3e27805d-abb5-4acb-bc08-ee1236d3e63b.webp",
+    "w": 560,
+    "h": 745
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/ff2a9536-c867-4a21-b7d2-66f25d225735.pdf"
+  },
+  {
+   "title": "July 2023",
+   "cover": {
+    "src": "img/covers/74e36f05-555f-403f-9dc3-3d74faa4a2bb.webp",
+    "w": 560,
+    "h": 742
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/d0c3828f-90dd-4b5c-86a5-78edfedb5b18.pdf"
+  },
+  {
+   "title": "June 2023",
+   "cover": {
+    "src": "img/covers/dd0eee93-762a-4cfd-aa66-284b36c543c6.webp",
+    "w": 560,
+    "h": 742
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/55c71f5d-43f2-4b5f-a82b-c1f1da64aed0.pdf"
+  },
+  {
+   "title": "May 2023",
+   "cover": {
+    "src": "img/covers/420954ba-fdd4-492a-b7f7-b4ddaad676e4.webp",
+    "w": 560,
+    "h": 742
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/dbad0a8d-22af-4997-b81e-964c2b0b052d.pdf"
+  },
+  {
+   "title": "April 2023",
+   "cover": {
+    "src": "img/covers/e40cb334-2c25-4ffb-880b-1d72f8344043.webp",
+    "w": 560,
+    "h": 740
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/32d0de74-f250-4036-9803-36e9b7aefe98.pdf"
+  },
+  {
+   "title": "March 2023",
+   "cover": {
+    "src": "img/covers/87d4b8cf-559f-46a6-98b4-d2febbd118e8.webp",
+    "w": 560,
+    "h": 750
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/e878983d-04fe-4d5e-a4ac-0b19b4fcbe34.pdf"
+  },
+  {
+   "title": "February 2023",
+   "cover": {
+    "src": "img/covers/e3099e8e-01f4-48da-a421-dbbf6dc9f635.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/e488f599-7e8a-468e-967c-28fa86442d3b.pdf"
+  },
+  {
+   "title": "January 2023",
+   "cover": {
+    "src": "img/covers/3dcd1dde-fee0-4c8a-a5cc-442347154e0a.webp",
+    "w": 560,
+    "h": 770
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/e4c01100-9f71-4f04-adab-e77fbc7f5821.pdf"
+  },
+  {
+   "title": "December 2022",
+   "cover": {
+    "src": "img/covers/cd697228-55b0-493e-8482-02cc51d5bbfb.webp",
+    "w": 560,
+    "h": 742
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/2602d051-4f75-434e-ba22-d4e5e4d88c04.pdf"
+  },
+  {
+   "title": "November 2022",
+   "cover": {
+    "src": "img/covers/4e2fda56-1b5b-42c5-9763-b6e2be9421fa.webp",
+    "w": 560,
+    "h": 749
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/324b23d5-8769-4509-9de8-63ad5192a15f.pdf"
+  },
+  {
+   "title": "October 2022",
+   "cover": {
+    "src": "img/covers/a7cb7920-a97c-40fa-9abe-95c531c5f987.webp",
+    "w": 560,
+    "h": 776
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/5058d124-971c-48f1-b8f8-e181a109d083.pdf"
+  },
+  {
+   "title": "September 2022",
+   "cover": {
+    "src": "img/covers/79904a00-46b0-4b13-a0e4-ee73b1e63577.webp",
+    "w": 560,
+    "h": 751
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/6e4fc72a-d718-4a10-baf7-3e5c23823a2d.pdf"
+  },
+  {
+   "title": "August 2022",
+   "cover": {
+    "src": "img/covers/fae1f973-a9b1-4f74-bf7b-4b8582b61b17.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/71f97ee7-47d4-4c44-873f-bb0858d992e8.pdf"
+  },
+  {
+   "title": "July 2022",
+   "cover": {
+    "src": "img/covers/a9579017-6519-4f04-83ed-f417fdb5a669.webp",
+    "w": 560,
+    "h": 755
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/b9539d60-7cc5-4433-9564-667a8ec0b51d.pdf"
+  },
+  {
+   "title": "June 2022",
+   "cover": {
+    "src": "img/covers/6a90085b-377f-4a5c-8d7e-465687b9c626.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/ca8e8f29-1acd-43dc-b4b9-063abc89d137.pdf"
+  },
+  {
+   "title": "May 2022",
+   "cover": {
+    "src": "img/covers/b3f1ac69-9e10-48c9-907e-134c5b81f078.webp",
+    "w": 560,
+    "h": 750
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/5b5b3fd0-2b62-48d3-817b-5d31185cb294.pdf"
+  },
+  {
+   "title": "April 2022",
+   "cover": {
+    "src": "img/covers/431e0f16-7b97-44fe-aa4e-08386b785adc.webp",
+    "w": 560,
+    "h": 748
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/e6435094-14d8-461f-983e-5b96aaa22504.pdf"
+  },
+  {
+   "title": "March 2022",
+   "cover": {
+    "src": "img/covers/44955c73-573c-48a6-9a83-1acbb50726fb.webp",
+    "w": 560,
+    "h": 738
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/01ed9821-c87e-4a31-b5f4-9f88a9ce236a.pdf"
+  },
+  {
+   "title": "February 2022",
+   "cover": {
+    "src": "img/covers/926e80ce-3b52-4e58-83d0-363592ee65cd.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/76cc515c-35c4-4bfe-b301-433850a3ea9c.pdf"
+  },
+  {
+   "title": "January 2022",
+   "cover": {
+    "src": "img/covers/05b7b4fa-e457-47fe-ad9f-bbac7248220d.webp",
+    "w": 560,
+    "h": 745
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/18e61251-b5f6-4042-96d0-351a070a7988.pdf"
+  },
+  {
+   "title": "December 2021",
+   "cover": {
+    "src": "img/covers/eb07b8f3-eb0c-4a24-9e01-498699933fe9.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/7c594265-3cb8-42e5-ad91-1e0cc1c7b1cb.pdf"
+  },
+  {
+   "title": "November 2021",
+   "cover": {
+    "src": "img/covers/d19bdc16-07b2-4118-994e-54613c7e60f0.webp",
+    "w": 560,
+    "h": 753
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/19a45345-acbf-4709-8bdf-7e7756979228.pdf"
+  },
+  {
+   "title": "October 2021",
+   "cover": {
+    "src": "img/covers/69026bcc-127b-477e-8601-9d924bab6f4c.webp",
+    "w": 560,
+    "h": 754
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/734b6033-8668-4930-9d07-6c3ebc793942.pdf"
+  },
+  {
+   "title": "September 2021",
+   "cover": {
+    "src": "img/covers/5b6463ee-6886-4863-b094-427c6757797b.webp",
+    "w": 560,
+    "h": 747
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/908b42b2-8998-4711-a8e4-0dd9c3c4d809.pdf"
+  },
+  {
+   "title": "August 2021",
+   "cover": {
+    "src": "img/covers/a888fd24-69f3-41b3-ba04-b724f033d44f.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/03788377-17e3-42b7-ae44-0705d057e640.pdf"
+  },
+  {
+   "title": "July 2021",
+   "cover": {
+    "src": "img/covers/2a403249-803c-4471-a001-8abc95030b08.webp",
+    "w": 560,
+    "h": 745
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/27749ab6-4c1d-4d25-944c-2a4e3d3b772e.pdf"
+  },
+  {
+   "title": "June 2021",
+   "cover": {
+    "src": "img/covers/577589dc-98a0-41ea-b310-490412fdfc23.webp",
+    "w": 560,
+    "h": 746
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/587416ec-4235-4fd4-a3a9-32e0ba12ec21.pdf"
+  },
+  {
+   "title": "May 2021",
+   "cover": {
+    "src": "img/covers/f5b16542-77e5-4e4c-ae6f-d2301cd96837.webp",
+    "w": 560,
+    "h": 731
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/385241c6-3f5f-4602-8544-33700d1087f2.pdf"
+  },
+  {
+   "title": "April 2021",
+   "cover": {
+    "src": "img/covers/3fa99ecc-b415-46b1-97ab-0cf0f6d4680f.webp",
+    "w": 560,
+    "h": 756
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/1eea5ab8-5549-4288-9e5c-d43b310c9860.pdf"
+  },
+  {
+   "title": "March 2021",
+   "cover": {
+    "src": "img/covers/b0f243c6-ef4a-4edf-9b56-1475606caf55.webp",
+    "w": 560,
+    "h": 741
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/ab2a1db7-9670-4473-98fa-ad99f9bebf11.pdf"
+  },
+  {
+   "title": "February 2021",
+   "cover": {
+    "src": "img/covers/6b8f8c49-1468-4bf3-b4ad-9d3d8bedd79f.webp",
+    "w": 560,
+    "h": 749
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/b8109b9a-1a84-4b9f-9b5f-22e8761ab462.pdf"
+  },
+  {
+   "title": "January 2021",
+   "cover": {
+    "src": "img/covers/aca68f7e-bde0-4fed-b039-487b2a7410df.webp",
+    "w": 560,
+    "h": 744
+   },
+   "link": "https://bangaloreicai.org/assets/uploads/newsletters/420b4ba7-6be6-4e25-b274-fe5d246ec631.pdf"
   }
  ],
  "sicasaNewsletters": [
