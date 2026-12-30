@@ -73,15 +73,24 @@ Commit the built `site/` folder after a change. On the VPS the admin runs this b
 
 ## Old files (PDFs from the old site)
 
-`deploy/old-files.txt` lists the 620 old files the site links to at their old addresses: Branch newsletters from January 2021, SICASA newsletters from April 2022, activity reports, ITT study material, a form, and 504 background materials (451 PDFs and 53 PowerPoint files, 2011 to 2025). All 620 are in the backup of the old site (a little over 1 GB in all). The 92 newsletter PDFs were opened and checked on 30 Dec 2026: no scripts, launch actions or forms in any of them. The background materials were not opened here, so the ClamAV scan on the server matters most for them. Scan everything before the site goes live.
+`deploy/old-files.txt` lists the 618 old files the site links to at their old addresses: Branch newsletters from January 2021, SICASA newsletters from April 2022, activity reports, ITT study material, a form, and 502 background materials (449 PDFs and 53 PowerPoint files, 2011 to 2025). All 618 are in the backup of the old site (a little over 1 GB in all).
 
-The background materials list came from the old site's Background Materials page (713 entries). Left out: 148 ZIP files, and Word, Excel, old .ppt and other files, since the server only serves PDF and PowerPoint (.pptx) from the old folders. If the Branch wants any of those back, unpack or convert them to PDF and upload them through the admin. One old link pointed at the wrong folder (Article on FEMA, September 2011); it now points at the file's real place. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`:
+**Checked on 30 Dec 2026, all 618 files** (`tools/check_old_files.py`): every PDF and PowerPoint was opened and looked through for scripts, launch actions, auto-run actions, hidden attachments, forms that send data, web code (PHP, script tags) inside or after the file, macros, ActiveX, programs inside, and files that are not what their name says. Results:
+- No JavaScript, macros, ActiveX or programs in any file. No web code or backdoor code in any of them.
+- One PDF (`2016.02.26_NBFC.pdf`) had 4 "launch" links that try to open another file (`SAC format -DNBS-Bengaluru-dtd-10Sept2015.pdf`). Not harmful by itself, but a launch action is how some PDF attacks work, so they are taken out. The cleaned copy, same 52 pages and text, is in `deploy/old-files-fixed/`; the copy step below uses it in place of the backup's file.
+- Four PowerPoints carry embedded objects: two hold four PDFs between them (checked, clean) and two hold think-cell chart data. Eight have charts linked to the author's own Excel file (for example `C:\Users\...\Slide supportings.xlsx` or a SharePoint address). PowerPoint only asks "update links?" and the file is not on the reader's computer; nothing runs.
+- Two PDFs were cut off during an old upload and do not open, on the old site either ("Forensic Audit", April 2011 and "SOX and Carbon Credits", June 2012). They are taken off the list.
+
+ClamAV (virus signatures) could not run here because its update site was not reachable. Run it on the server after copying: it checks for known viruses, which the checks above do not.
+
+The background materials list came from the old site's Background Materials page (713 entries). Left out: 148 ZIP files, and Word, Excel, old .ppt and other files, since the server only serves PDF and PowerPoint (.pptx) from the old folders. If the Branch wants any of those back, unpack or convert them to PDF and upload them through the admin. One old link pointed at the wrong folder (Article on FEMA, September 2011); it now points at the file's real place. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`, then puts the cleaned files from `deploy\old-files-fixed` over them:
 
 ```powershell
 $src = 'D:\ICAI\2accab07-11e2-4cbb-9726-0dca01731861\bangaloreicai.org\httpdocs'
 Get-Content .\deploy\old-files.txt | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object {
   $to = Join-Path 'C:\old-files' $_; New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
   Copy-Item (Join-Path $src $_) $to }
+Copy-Item -Recurse -Force .\deploy\old-files-fixed\* 'C:\old-files\'
 ```
 
 Upload the folder to `/var/lib/bengaluru-icai-website/old` on the VPS (owner `icaisite`), then scan it: `sudo clamscan -r -i /var/lib/bengaluru-icai-website/old`. The old hosting account had a backdoor, so don't skip the scan.

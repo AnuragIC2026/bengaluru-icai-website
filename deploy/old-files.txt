@@ -374,7 +374,6 @@
 /assets/uploads/newsletters/ff2a9536-c867-4a21-b7d2-66f25d225735.pdf
 /downloads/2011/april/14.04.11.pdf
 /downloads/2011/april/20.04.11.pdf
-/downloads/2011/april/27.04.11.pdf
 /downloads/2011/august/03_08_2011.pdf
 /downloads/2011/february/02022011.pdf
 /downloads/2011/february/0902011.pdf
@@ -399,7 +398,6 @@
 /downloads/2012/july/18_07_12.pdf
 /downloads/2012/may/09_05_12.pdf
 /downloads/2012/may/09_06_12.pdf
-/downloads/2012/may/13_06_12.pdf
 /downloads/2012/may/16_05_12.pdf
 /downloads/2012/may/20_06_12.pdf
 /downloads/2012/may/23_05_12.pdf
