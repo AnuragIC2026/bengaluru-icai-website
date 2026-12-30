@@ -202,7 +202,7 @@ async function publish() {
 }
 function frame() {
   const link = (to, label, key) => h('a', { href: `#/${to}`, 'data-key': key }, label)
-  $nav = h('nav', { 'aria-label': 'Sections' }, link('', 'Overview'), link('queries', 'Queries'),
+  $nav = h('nav', { 'aria-label': 'Sections' }, link('', 'Overview'), link('queries', 'Queries'), link('subscribers', 'Subscribers'),
     schema.groups.map((g) => h('details', {}, h('summary', {}, g), schema.sections.filter((s) => s.group === g).map((s) => link(s.key, s.label, s.key)))),
     h('details', {}, h('summary', {}, 'Settings'), link('versions', 'Past versions'), user.role === 'admin' && [link('logins', 'Logins'), link('log', 'Activity log')], link('me', 'My login')))
   $state = h('span', { class: 'state', role: 'status' })
@@ -517,6 +517,40 @@ async function queriesScreen() {
   draw()
   show(head('Queries', `Sent from the contact page of the website. Reply by email, then mark it answered. Queries are deleted by themselves after ${keepMonths} months.`), seg, body)
 }
+// Members signed up for branch updates from the e-subscription page
+async function subscribersScreen() {
+  const { list } = await api('GET', '/subscribers')
+  const count = h('span', { class: 'muted' })
+  const search = h('input', { type: 'search', placeholder: 'Search by name, number, city or email', 'aria-label': 'Search subscribers', class: 'search' })
+  const tbody = h('tbody')
+  function draw() {
+    const t = search.value.trim().toLowerCase()
+    const seen = list.filter((x) => !t || [x.membershipNo, x.surname, x.firstName, x.middleName, x.city, x.email, x.mobile].join(' ').toLowerCase().includes(t))
+    count.textContent = `${seen.length} of ${list.length} members`
+    tbody.replaceChildren(...(seen.length ? seen.map((x) => h('tr', {},
+      h('td', {}, x.membershipNo),
+      h('td', {}, h('b', {}, [x.firstName, x.middleName, x.surname].filter(Boolean).join(' ')), h('small', { class: 'muted', style: 'display:block' }, `${x.address}, ${x.city}`)),
+      h('td', {}, h('a', { href: `mailto:${x.email}` }, x.email), h('small', { class: 'muted', style: 'display:block' }, x.mobile)),
+      h('td', {}, x.emailUpdates ? 'Yes' : 'No'),
+      h('td', {}, h('small', {}, when(x.updated))),
+      h('td', {}, user.role === 'admin' && h('button', { class: 'btn sm danger', type: 'button', onclick: busy(async () => {
+        if (!(await ask('Remove this member?', `${x.firstName} ${x.surname} (${x.membershipNo}) stops getting branch updates and is removed from the list.`, 'Remove'))) return
+        await api('DELETE', `/subscribers/${encodeURIComponent(x.membershipNo)}`); list.splice(list.indexOf(x), 1); toast('Removed'); draw()
+      }) }, 'Remove')))) : [h('tr', {}, h('td', { colspan: 6, class: 'empty' }, list.length ? 'No one matches that search.' : 'No one has signed up yet.'))]))
+  }
+  search.addEventListener('input', draw)
+  draw()
+  show(head('Subscribers', 'Members who signed up for branch updates on the e-subscription page. Signing up again with the same membership number updates their details.'),
+    h('div', { class: 'bar' }, search, count, h('button', { class: 'btn primary', type: 'button', onclick: busy(async () => {
+      // Fetched, then saved, so a lapsed login shows a message instead of a broken download
+      const r = await fetch('/api/subscribers.csv', { credentials: 'same-origin', headers: { 'x-requested-with': 'fetch' } })
+      if (!r.ok) { toast(r.status === 401 ? 'Please log in again.' : 'The list could not be downloaded. Please try again.'); return }
+      const name = (r.headers.get('content-disposition') || '').match(/filename="(.+?)"/)?.[1] || 'branch-updates-subscribers.csv'
+      const a = h('a', { href: URL.createObjectURL(await r.blob()), download: name })
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+    }) }, 'Download for Excel')),
+    h('div', { class: 'panel tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, ...['M. No.', 'Name and address', 'Email and mobile', 'Email updates', 'Last updated', ''].map((t) => h('th', {}, t)))), tbody)))
+}
 async function activity() {
   const list = await api('GET', '/activity')
   show(head('Activity log', 'The last 400 things done in the admin.'), h('section', { class: 'panel scroll' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, ['When', 'Who', 'What', 'IP address'].map((t) => h('th', { scope: 'col' }, t)))), h('tbody', {}, list.map((a) => h('tr', {}, h('td', { class: 'when' }, when(a.at)), h('td', {}, a.who), h('td', {}, h('b', {}, a.action), a.detail && ` ${a.detail}`), h('td', {}, a.ip)))))))
@@ -576,7 +610,7 @@ async function route() {
     if (mine !== turn) return
     const s = bySection(a)
     if (s) await (s.kind === 'single' || b ? formScreen(s, b) : listScreen(s))
-    else await ({ versions, queries: queriesScreen, me: myLogin, ...(user.role === 'admin' ? { logins, log: activity } : {}) }[a] || home)()
+    else await ({ versions, queries: queriesScreen, subscribers: subscribersScreen, me: myLogin, ...(user.role === 'admin' ? { logins, log: activity } : {}) }[a] || home)()
   } catch (e) {
     show(h('h1', {}, 'This did not load'), h('p', { class: 'muted' }, e.message), h('p', {}, h('button', { class: 'btn', onclick: route }, 'Try again')))
   }

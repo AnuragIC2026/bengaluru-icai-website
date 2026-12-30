@@ -5,7 +5,10 @@
 //
 //   GET  /api/query/start   a short lived token, so a form filled in by a script in under 3 seconds is refused
 //   POST /api/query         the query itself, as JSON
+//   GET  /api/captcha       a picture captcha for the e-subscription page (see captcha.js)
+//   POST /api/subscribe     a member signing up for branch updates, or updating their details
 import crypto from 'node:crypto'
+import dns from 'node:dns/promises'
 import http from 'node:http'
 import { pathToFileURL } from 'node:url'
 import { TOPICS } from './queries.js'
@@ -61,7 +64,60 @@ export function checkQuery(body) {
   return [x, '']
 }
 
-export function createForms(cfg, store, mailer, log = console) {
+const NAME = /^[\p{L}][\p{L}\p{M} .'-]*$/u
+// Indian mobile numbers: 10 digits starting 6 to 9, with or without +91, 91 or 0 in front
+export function mobileNumber(v) {
+  let d = String(v || '').replace(/[\s()-]/g, '')
+  if (d.startsWith('+91')) d = d.slice(3)
+  else if (d.length === 12 && d.startsWith('91')) d = d.slice(2)
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1)
+  return /^[6-9]\d{9}$/.test(d) ? `+91 ${d.slice(0, 5)} ${d.slice(5)}` : ''
+}
+
+export function checkSubscription(body) {
+  const x = {
+    membershipNo: clean(body.membershipNo).replace(/\s/g, ''),
+    surname: clean(body.surname), firstName: clean(body.firstName), middleName: clean(body.middleName),
+    address: clean(body.address), city: clean(body.city),
+    mobile: mobileNumber(body.mobile), email: clean(body.email).toLowerCase(),
+    emailUpdates: body.emailUpdates === true, consent: body.consent === true,
+  }
+  if (!/^\d{6}$/.test(x.membershipNo)) return [null, 'Please enter your 6 digit ICAI membership number.', 'membershipNo']
+  if (!x.surname || !NAME.test(x.surname) || x.surname.length > 60) return [null, 'Please enter your surname.', 'surname']
+  if (!x.firstName || !NAME.test(x.firstName) || x.firstName.length > 60) return [null, 'Please enter your first name.', 'firstName']
+  if (x.middleName && (!NAME.test(x.middleName) || x.middleName.length > 60)) return [null, 'Please check your middle name, or leave it empty.', 'middleName']
+  if (x.address.length < 5 || x.address.length > 300) return [null, 'Please enter your professional address as per ICAI records.', 'address']
+  if (x.city.length < 2 || x.city.length > 60) return [null, 'Please enter your city.', 'city']
+  if (!x.mobile) return [null, 'Please enter a valid 10 digit Indian mobile number.', 'mobile']
+  if (!EMAIL.test(x.email)) return [null, 'Please enter a valid email address.', 'email']
+  if (!x.consent) return [null, 'Please tick the declaration to subscribe.', 'consent']
+  return [x, '', '']
+}
+
+// Does the email's domain accept mail? Catches typos like gmial.com. Never blocks a member because of our own DNS:
+// the big providers are not looked up at all, and if a lookup fails, gmail.com is tried too. If that also fails,
+// the problem is on our side, so the address is accepted.
+const KNOWN_MAIL = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co.in', 'yahoo.in', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com', 'rediffmail.com', 'icai.org', 'icai.in', 'zoho.com', 'zohomail.in', 'proton.me', 'protonmail.com'])
+export async function domainTakesMail(email, resolve = dns.resolveMx) {
+  const domain = email.split('@')[1]
+  if (KNOWN_MAIL.has(domain)) return true
+  const look = async (d) => {
+    let timer
+    try {
+      const mx = await Promise.race([resolve(d), new Promise((_, no) => { timer = setTimeout(() => no(Object.assign(new Error('slow'), { code: 'ETIMEOUT' })), 4000) })])
+      return Array.isArray(mx) && mx.some((m) => m && m.exchange) ? 'yes' : 'no'
+    } catch (e) {
+      return ['ENOTFOUND', 'ENODATA', 'NXDOMAIN'].includes(e.code) ? 'no' : 'unsure'
+    } finally { clearTimeout(timer) }
+  }
+  const r = await look(domain)
+  if (r !== 'no') return true
+  return (await look('gmail.com')) !== 'yes' ? true : false
+}
+
+export function createForms(cfg, store, mailer, log = console, extra = {}) {
+  const captcha = extra.captcha || null
+  const mailCheck = extra.domainTakesMail || domainTakesMail
   const sign = (t) => crypto.createHmac('sha256', cfg.key).update(`query:${t}`).digest('base64url')
   const token = () => { const t = Date.now(); return `${t}.${sign(t)}` }
   const tokenOk = (v) => {
@@ -105,22 +161,48 @@ export function createForms(cfg, store, mailer, log = console) {
 
   const ORIGIN_OK = (o) => !cfg.prod && (!o || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) || cfg.origins.includes(o)
 
+  async function readJson(req, res) {
+    if (!ORIGIN_OK(req.headers.origin)) { json(res, 403, { error: 'This form can only be sent from the website.' }); return null }
+    if (!String(req.headers['content-type'] || '').startsWith('application/json')) { json(res, 415, { error: 'Send the form as JSON.' }); return null }
+    let raw = ''
+    for await (const chunk of req) {
+      raw += chunk
+      if (raw.length > 8192) { json(res, 413, { error: 'That is too long.' }); return null }
+    }
+    let body
+    try { body = JSON.parse(raw) } catch { body = null }
+    if (!body || typeof body !== 'object') { json(res, 400, { error: 'The form did not arrive properly. Please try again.' }); return null }
+    return body
+  }
+
+  // The e-subscription page: a member signs up for branch updates, or updates their details
+  async function subscribe(req, res, ip) {
+    if (!captcha) return json(res, 503, { error: `Sign ups are not open right now. Please email ${cfg.to}.` })
+    const body = await readJson(req, res)
+    if (!body) return
+    if (body.website) return json(res, 200, { ok: true, status: 'new' })
+    const c = captcha.check(body.captchaToken, body.captcha)
+    if (c === 'fast') return json(res, 400, { error: 'Please wait a moment and send it again.', retry: true })
+    if (c !== 'ok') return json(res, 400, { error: c === 'wrong' ? 'The letters did not match the picture. Please type the new ones.' : 'Please type the letters in the new picture.', newCaptcha: true, field: 'captcha' })
+    const [x, problem, field] = checkSubscription(body)
+    if (!x) return json(res, 422, { error: problem, field, newCaptcha: true })
+    if (!(await mailCheck(x.email))) return json(res, 422, { error: `${x.email.split('@')[1]} does not seem to receive email. Please check the address.`, field: 'email', newCaptcha: true })
+    if (store.signupsToday() >= cfg.perDay * 3) return json(res, 503, { error: `The page is busy right now. Please email ${cfg.to} instead.` })
+    if (tooMany(ip)) return json(res, 429, { error: `Too many sign ups from this connection. Please email ${cfg.to} instead.` })
+    const status = store.subscribe(x)
+    json(res, 200, { ok: true, status })
+  }
+
   async function handle(req, res) {
     const url = new URL(req.url, 'http://x')
     const ip = req.socket.remoteAddress === '127.0.0.1' || req.socket.remoteAddress === '::1' ? String(req.headers['x-real-ip'] || req.socket.remoteAddress) : req.socket.remoteAddress
     if (url.pathname === '/api/query/start' && req.method === 'GET') return json(res, 200, { token: token() })
+    if (url.pathname === '/api/captcha' && req.method === 'GET') return captcha ? json(res, 200, await captcha.make()) : json(res, 503, { error: 'Not available' })
+    if (url.pathname === '/api/subscribe' && req.method === 'POST') return subscribe(req, res, ip)
     if (url.pathname !== '/api/query') return json(res, 404, { error: 'Not found' })
     if (req.method !== 'POST') return json(res, 405, { error: 'Not allowed' })
-    if (!ORIGIN_OK(req.headers.origin)) return json(res, 403, { error: 'This form can only be sent from the website.' })
-    if (!String(req.headers['content-type'] || '').startsWith('application/json')) return json(res, 415, { error: 'Send the form as JSON.' })
-    let raw = ''
-    for await (const chunk of req) {
-      raw += chunk
-      if (raw.length > 8192) return json(res, 413, { error: 'That is too long.' })
-    }
-    let body
-    try { body = JSON.parse(raw) } catch { return json(res, 400, { error: 'The form did not arrive properly. Please try again.' }) }
-    if (!body || typeof body !== 'object') return json(res, 400, { error: 'The form did not arrive properly. Please try again.' })
+    const body = await readJson(req, res)
+    if (!body) return
     // The hidden "website" box is empty for people. Anything filled in it is a bot: answer as if all went well.
     if (body.website) return json(res, 200, { ok: true })
     if (!tokenOk(body.token)) return json(res, 400, { error: 'Please wait a moment and send it again.', retry: true })
@@ -150,7 +232,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const nodemailer = (await import('nodemailer')).default
     mailer = nodemailer.createTransport({ ...cfg.smtp, requireTLS: !cfg.smtp.secure })
   } else console.warn('No SMTP settings: queries are saved and shown in the admin, but not emailed.')
-  const f = createForms(cfg, store, mailer)
+  const sharp = (await import('sharp')).default
+  const { createCaptcha } = await import('./captcha.js')
+  const captcha = createCaptcha(cfg.key, (svg) => sharp(Buffer.from(svg)).png({ palette: true }).toBuffer())
+  const f = createForms(cfg, store, mailer, console, { captcha })
   store.purge()
   setInterval(() => f.retry(), 10 * MIN).unref()
   setInterval(() => store.purge(), 24 * 60 * MIN).unref()

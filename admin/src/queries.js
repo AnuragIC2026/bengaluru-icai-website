@@ -19,6 +19,11 @@ export function openQueries(file) {
       topic TEXT NOT NULL, message TEXT NOT NULL, emailed_at TEXT, tries INTEGER NOT NULL DEFAULT 0,
       answered_at TEXT, answered_by TEXT);
     CREATE INDEX IF NOT EXISTS queries_at ON queries (at);
+    -- Members signed up for branch updates (the e-subscription page). One row per membership number.
+    CREATE TABLE IF NOT EXISTS subscribers (
+      membership_no TEXT PRIMARY KEY, surname TEXT NOT NULL, first_name TEXT NOT NULL, middle_name TEXT NOT NULL,
+      address TEXT NOT NULL, city TEXT NOT NULL, mobile TEXT NOT NULL, email TEXT NOT NULL,
+      email_updates INTEGER NOT NULL, consent_at TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
   `)
   process.umask(umask)
   const cache = new Map()
@@ -42,6 +47,21 @@ export function openQueries(file) {
     countToday: () => q("SELECT COUNT(*) AS n FROM queries WHERE at >= ?").get(new Date(Date.now() - 86_400_000).toISOString()).n,
     // The form tells people their details are deleted after 12 months, so they are.
     purge: () => q('DELETE FROM queries WHERE at < ?').run(new Date(Date.now() - KEEP_MONTHS * 30.5 * 86_400_000).toISOString()).changes,
+    // Signing up again with the same membership number updates the details, so the page also works as "update my contact details"
+    subscribe(x) {
+      const now = new Date().toISOString()
+      const had = !!q('SELECT 1 FROM subscribers WHERE membership_no = ?').get(x.membershipNo)
+      q(`INSERT INTO subscribers (membership_no, surname, first_name, middle_name, address, city, mobile, email, email_updates, consent_at, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(membership_no) DO UPDATE SET surname = excluded.surname, first_name = excluded.first_name, middle_name = excluded.middle_name,
+           address = excluded.address, city = excluded.city, mobile = excluded.mobile, email = excluded.email,
+           email_updates = excluded.email_updates, consent_at = excluded.consent_at, updated_at = excluded.updated_at`)
+        .run(x.membershipNo, x.surname, x.firstName, x.middleName, x.address, x.city, x.mobile, x.email, x.emailUpdates ? 1 : 0, now, now, now)
+      return had ? 'updated' : 'new'
+    },
+    subscribers: () => q('SELECT * FROM subscribers ORDER BY updated_at DESC').all(),
+    unsubscribe: (no) => q('DELETE FROM subscribers WHERE membership_no = ?').run(String(no)).changes > 0,
+    signupsToday: () => q('SELECT COUNT(*) AS n FROM subscribers WHERE updated_at >= ?').get(new Date(Date.now() - 86_400_000).toISOString()).n,
     close: () => db.close(),
   }
 }

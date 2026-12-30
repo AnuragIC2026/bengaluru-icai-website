@@ -88,6 +88,13 @@ let queries = [
   { id: 'q3', at: ago(1500), name: 'Meera S', email: 'meera@example.com', mobile: '', topic: 'Payments and refunds', message: 'I paid twice for the seminar on 30 December. Please refund one payment.', emailed: true, answeredAt: ago(1300), answeredBy: 'Asha Rao' },
 ]
 
+// Sample sign ups from the UPDATES e-subscription page. Made up, for the demo only.
+let subscribers = [
+  { membershipNo: '212345', surname: 'Rao', firstName: 'Asha', middleName: '', address: '12, 3rd Cross, Jayanagar 4th Block', city: 'Bengaluru', mobile: '+91 98450 12345', email: 'asha.rao@example.com', emailUpdates: true, signedUp: ago(90), updated: ago(90) },
+  { membershipNo: '254321', surname: 'Kumar', firstName: 'Ravi', middleName: 'S', address: '4th Floor, Brigade Towers, Brigade Road', city: 'Bengaluru', mobile: '+91 70123 45678', email: 'ravi.kumar@example.com', emailUpdates: true, signedUp: ago(800), updated: ago(200) },
+  { membershipNo: '238877', surname: 'Hegde', firstName: 'Kavya', middleName: '', address: '22, 1st Main, Malleshwaram', city: 'Bengaluru', mobile: '+91 99001 22334', email: 'kavya.h@example.com', emailUpdates: false, signedUp: ago(2600), updated: ago(2600) },
+]
+
 // ---------- the pretend server ----------
 async function answer(method, path, body) {
   const [a, b, c] = path.split('?')[0].split('/').filter(Boolean).map(decodeURIComponent)
@@ -126,6 +133,14 @@ async function answer(method, path, body) {
       return { ok: true }
     }
     case 'DELETE queries': queries = queries.filter((x) => x.id !== b); note('Deleted a query', b); return { ok: true }
+    case 'GET subscribers': return { list: subscribers }
+    case 'GET subscribers.csv': {
+      note('Downloaded the subscribers list', `${subscribers.length} members`)
+      const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+      const rows = [['Membership No.', 'Surname', 'First name', 'Middle name', 'Professional address', 'City', 'Mobile', 'Email', 'Updates via email'], ...subscribers.map((x) => [x.membershipNo, x.surname, x.firstName, x.middleName, x.address, x.city, x.mobile.replace(/^\+91 /, ''), x.email, x.emailUpdates ? 'Yes' : 'No'])]
+      return { raw: '\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n', type: 'text/csv; charset=utf-8', file: 'branch-updates-subscribers-demo.csv' }
+    }
+    case 'DELETE subscribers': subscribers = subscribers.filter((x) => x.membershipNo !== b); note('Removed a member from branch updates', b); return { ok: true }
     case 'GET users': return users
     case 'POST users':
       if (c) { users.find((u) => u.email === b).twoStep = 0; note('Reset a login', b); return { password: 'demo-only-not-real' } }
@@ -172,6 +187,7 @@ window.fetch = async (url, opts = {}) => {
     [status, data] = e.reply || [500, { error: 'The demo could not do that. Reload the page to start again.' }]
     if (!e.reply) console.error(e)
   }
+  if (data && data.raw) return new Response(data.raw, { status, headers: { 'content-type': data.type, 'content-disposition': `attachment; filename="${data.file}"` } })
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } })
 }
 

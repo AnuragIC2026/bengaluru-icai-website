@@ -448,6 +448,121 @@
     })
   }
 
+  // ---- UPDATES e-subscription: members sign up for branch updates (form service, /api/subscribe) ----
+  const sf = $('.subform')
+  if (sf) {
+    const API = String(window.SITE_FORMS_API || '')
+    const msg = $('.form-msg', sf)
+    const img = $('.cap-img', sf)
+    const say = (t, kind) => { msg.textContent = t; msg.className = `form-msg${kind ? ` ${kind}` : ''}` }
+    const v = (n) => sf.elements[n].value.trim()
+    const errOf = (n) => $(`#s-${n}-e`, sf)
+    const mark = (n, text) => {
+      const el = sf.elements[n]
+      errOf(n).textContent = text || ''
+      if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid')
+    }
+    // Common slips in email addresses, so we can ask "did you mean ...?"
+    const TYPO = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.in': 'gmail.com', 'gnail.com': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahoo.co': 'yahoo.co.in', 'yahoo.con': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'rediffmail.co': 'rediffmail.com', 'icai.or': 'icai.org' }
+    const NAME = /^[\p{L}][\p{L}\p{M} .'-]*$/u
+    const mobile = (t) => { const d = t.replace(/[\s()-]/g, '').replace(/^\+?91(?=\d{10}$)/, '').replace(/^0(?=\d{10}$)/, ''); return /^[6-9]\d{9}$/.test(d) ? d : '' }
+    const rules = {
+      membershipNo: () => /^\d{6}$/.test(v('membershipNo')) ? '' : 'Enter your 6 digit membership number.',
+      surname: () => !v('surname') ? 'Enter your surname.' : NAME.test(v('surname')) ? '' : 'Use letters only.',
+      firstName: () => !v('firstName') ? 'Enter your first name.' : NAME.test(v('firstName')) ? '' : 'Use letters only.',
+      middleName: () => !v('middleName') || NAME.test(v('middleName')) ? '' : 'Use letters only.',
+      address: () => v('address').length >= 5 ? '' : 'Enter your professional address as per ICAI record.',
+      city: () => v('city').length >= 2 ? '' : 'Enter your professional city.',
+      mobile: () => mobile(v('mobile')) ? '' : 'Enter a 10 digit Indian mobile number, starting with 6, 7, 8 or 9.',
+      email: () => {
+        const t = v('email').toLowerCase()
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(t)) return 'Enter a valid email address, like name@gmail.com.'
+        const dom = t.split('@')[1]
+        return TYPO[dom] ? `Did you mean ${t.split('@')[0]}@${TYPO[dom]}? Please check the address.` : ''
+      },
+      consent: () => sf.elements.consent.checked ? '' : 'Please tick to agree before you submit.',
+      captcha: () => /^[A-Za-z0-9]{5}$/.test(v('captcha').replace(/\s+/g, '')) ? '' : 'Type the 5 letters and numbers from the picture.',
+    }
+    // Check a field when the visitor leaves it, and again as they fix it
+    Object.keys(rules).forEach((n) => {
+      const el = sf.elements[n]
+      el.addEventListener('blur', () => { if (el.type === 'checkbox' || el.value.trim()) mark(n, rules[n]()) })
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { if (errOf(n).textContent) mark(n, rules[n]()) })
+    })
+    sf.elements.membershipNo.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6) })
+
+    // The captcha picture. On the test copy there is no server, so a picture is drawn here and nothing is sent.
+    let capToken = '', demoAnswer = ''
+    const demoPicture = () => {
+      const A = 'ACDEFHJKLMNPRTUVWXY34679'
+      demoAnswer = Array.from({ length: 5 }, () => A[Math.floor(Math.random() * A.length)]).join('')
+      const c = document.createElement('canvas'); c.width = 220; c.height = 70
+      const g = c.getContext('2d')
+      g.fillStyle = '#f4f2fb'; g.fillRect(0, 0, 220, 70)
+      for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,40,120,${Math.random() * 0.25})`; g.fillRect(Math.random() * 220, Math.random() * 70, 2, 2) }
+      g.font = 'bold 34px sans-serif'; g.textBaseline = 'middle'
+      ;[...demoAnswer].forEach((ch, i) => { g.save(); g.translate(26 + i * 38, 36 + (Math.random() * 10 - 5)); g.rotate(Math.random() * 0.5 - 0.25); g.fillStyle = '#2a1f5c'; g.fillText(ch, -10, 0); g.restore() })
+      g.strokeStyle = 'rgba(42,31,92,.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 20 + Math.random() * 30); g.bezierCurveTo(70, Math.random() * 70, 150, Math.random() * 70, 220, 20 + Math.random() * 30); g.stroke()
+      return c.toDataURL('image/png')
+    }
+    let loading = null
+    const newPicture = () => (loading ||= (async () => {
+      sf.elements.captcha.value = ''
+      try {
+        if (!API) { img.src = demoPicture() } else {
+          const r = await fetch(`${API}/captcha`, { credentials: 'omit', cache: 'no-store' })
+          const d = await r.json()
+          if (!r.ok || !d.image) throw new Error()
+          capToken = d.token; img.src = d.image
+        }
+        img.hidden = false
+      } catch { mark('captcha', 'The picture did not load. Choose New picture to try again.') } finally { loading = null }
+    })())
+    newPicture()
+    $('.cap-new', sf).addEventListener('click', () => { mark('captcha', ''); newPicture().then(() => sf.elements.captcha.focus()) })
+
+    sf.addEventListener('submit', async (ev) => {
+      ev.preventDefault()
+      say('')
+      const bad = Object.keys(rules).map((n) => [n, rules[n]()]).filter(([n, t]) => { mark(n, t); return t })
+      if (bad.length) {
+        say(bad.length === 1 ? 'Please fix the field marked in red.' : `Please fix the ${bad.length} fields marked in red.`, 'bad')
+        sf.elements[bad[0][0]].focus()
+        return
+      }
+      if (!API) {
+        if (v('captcha').toUpperCase().replace(/\s+/g, '') !== demoAnswer) { mark('captcha', 'The letters did not match the picture. Please type the new ones.'); newPicture(); sf.elements.captcha.focus(); return }
+        say('This is the test copy, so nothing is saved. On the live website your details reach the branch and you are signed up for updates.', 'good')
+        newPicture()
+        return
+      }
+      const btn = $('button[type="submit"]', sf)
+      btn.disabled = true
+      say('Sending')
+      const body = () => JSON.stringify({ captchaToken: capToken, captcha: v('captcha'), website: v('website'), membershipNo: v('membershipNo'), surname: v('surname'), firstName: v('firstName'), middleName: v('middleName'), address: v('address'), city: v('city'), mobile: v('mobile'), email: v('email'), emailUpdates: sf.elements.emailUpdates.checked, consent: sf.elements.consent.checked })
+      const send = async () => { const r = await fetch(`${API}/subscribe`, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: body() }); return [r, await r.json().catch(() => ({}))] }
+      try {
+        let [r, d] = await send()
+        // Typed very fast: the server wants the picture to be at least 2 seconds old
+        if (d.retry) { await new Promise((ok) => setTimeout(ok, 2200)); [r, d] = await send() }
+        if (!r.ok || !d.ok) {
+          if (d.newCaptcha) await newPicture()
+          if (d.field && sf.elements[d.field]) { mark(d.field, d.error); sf.elements[d.field].focus() }
+          throw new Error(d.error || '')
+        }
+        const name = v('firstName'), to = v('email')
+        sf.reset()
+        say(d.status === 'updated' ? `Thank you, ${name}. Your details are updated, and branch updates will go to ${to}.` : `Thank you, ${name}. You are signed up, and branch updates will go to ${to}.`, 'good')
+        await newPicture()
+        msg.focus?.()
+      } catch (e) {
+        say(e.message || 'It could not be sent. Please try again, or email bangalore@icai.org.', 'bad')
+      } finally {
+        btn.disabled = false
+      }
+    })
+  }
+
   // ---- forms that open the visitor's email app ----
   $$('form[data-mailto]').forEach((f) => {
     f.addEventListener('submit', (ev) => {

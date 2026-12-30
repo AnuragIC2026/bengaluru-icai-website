@@ -172,3 +172,9 @@ dialog .acts { margin-top: 20px; justify-content: flex-end; }
 .seg { display: inline-flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
 .seg button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); padding: 7px 12px; border-radius: 9px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--line-2); color: var(--ink, #12174A); }
+/* Subscribers list */
+.bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 6px 0 14px; }
+.bar .search { flex: 1 1 280px; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.bar .btn { margin-left: auto; }
+.tbl-wrap { overflow-x: auto; padding: 0; }
+.tbl td .empty, .tbl td.empty { text-align: center; color: var(--muted); padding: 28px; }

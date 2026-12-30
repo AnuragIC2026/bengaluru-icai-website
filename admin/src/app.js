@@ -337,6 +337,24 @@ export function createApp(cfg, db, log = console) {
     res.json({ ok: true })
   })
 
+  // ---------- members subscribed to branch updates (the e-subscription page) ----------
+  const subRow = (x) => ({ membershipNo: x.membership_no, surname: x.surname, firstName: x.first_name, middleName: x.middle_name, address: x.address, city: x.city, mobile: x.mobile, email: x.email, emailUpdates: !!x.email_updates, signedUp: x.created_at, updated: x.updated_at })
+  api.get('/subscribers', needQueries, (_req, res) => res.json({ list: queries.subscribers().map(subRow) }))
+  // A spreadsheet of everyone, for sending updates. Opens in Excel (UTF-8 with BOM so names in any language show right).
+  api.get('/subscribers.csv', needQueries, (req, res) => {
+    const cell = (v) => { const t = String(v ?? ''); return /^[=+\-@\t\r]/.test(t) ? `"'${t.replace(/"/g, '""')}"` : `"${t.replace(/"/g, '""')}"` }
+    const head = ['Membership No.', 'Surname', 'First name', 'Middle name', 'Professional address', 'City', 'Mobile', 'Email', 'Updates via email', 'Signed up', 'Last updated']
+    const rows = queries.subscribers().map(subRow).map((x) => [x.membershipNo, x.surname, x.firstName, x.middleName, x.address, x.city, x.mobile.replace(/^\+91 /, ''), x.email, x.emailUpdates ? 'Yes' : 'No', x.signedUp.slice(0, 10), x.updated.slice(0, 10)])
+    audit(req, 'Downloaded the subscribers list', `${rows.length} members`)
+    res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="branch-updates-subscribers-${new Date().toISOString().slice(0, 10)}.csv"`, 'Cache-Control': 'no-store' })
+    res.send('\uFEFF' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n')
+  })
+  api.delete('/subscribers/:no', needQueries, admin, (req, res) => {
+    if (!queries.unsubscribe(req.params.no)) throw fail(404, 'That member is not on the list any more.')
+    audit(req, 'Removed a member from branch updates', req.params.no)
+    res.json({ ok: true })
+  })
+
   // ---------- admin only ----------
   api.get('/activity', admin, (_req, res) => res.json(db.q('SELECT at, who, ip, action, detail FROM audit ORDER BY id DESC LIMIT 400').all()))
   api.get('/users', admin, (_req, res) => res.json(db.q('SELECT email, name, role, must_change, totp IS NOT NULL AS twoStep, last_login FROM users ORDER BY name').all()))

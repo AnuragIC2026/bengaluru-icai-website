@@ -72,7 +72,7 @@ MAP_RC = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5335.24857821924
 GROUPS = {
     'about': ('About the branch', [('About the branch', 'about.html'), ('Managing Committee', 'committee.html'), ('Roll of Honour', 'roll-of-honour.html'),
                                    ("Chairperson's desk", 'chairperson.html'), ('Media corner', 'media.html'), ('Gallery', 'gallery.html')]),
-    'members': ('For members', [('Members events', 'member-events.html'), ('Management Development', 'mdp.html'), ('Finance for Non-Finance Executives', 'fnfe.html'),
+    'members': ('For members', [('Members events', 'member-events.html'), ('UPDATES e-subscription', 'updates-subscription.html'), ('Management Development', 'mdp.html'), ('Finance for Non-Finance Executives', 'fnfe.html'),
                                 ('Member courses', 'member-courses.html'), ('E-payment terms', 'payment-terms.html'), ('Privacy policy', 'privacy-policy.html'),
                                 ('Cancellation policy', 'cancellation-policy.html'), ('Refund policy', 'refund-policy.html')]),
     'sicasa': ('SICASA', [('About SICASA', 'sicasa.html'), ("Chairman's message", 'sicasa-message.html'), ('SICASA newsletters', 'sicasa-newsletters.html'),
@@ -272,9 +272,55 @@ def gallery():
 
 
 # ---------- Members ----------
+# Shown on the Members events page, so members find the e-subscription page (like Ahmedabad's)
+SUBSCRIBE_NOTE = f'<div class="callout sub-note">{ic("mail")}<div><b>Get branch updates by email.</b> Programmes, professional updates and announcements, straight to your inbox. <a href="updates-subscription.html">Subscribe to UPDATES e-subscription</a>. Already subscribed? Use the same page to update your contact details.</div></div>'
+
+
+def subscription():
+    """UPDATES e-subscription: members sign up for branch updates, or update their details. Modelled on ICAI Ahmedabad's page.
+    It sends to the form service (admin/src/forms.js, /api/subscribe), which checks a picture captcha."""
+    def fld(id_, label, kind='text', req=True, hint='', attrs='', full=False):
+        star = '<span class="req" aria-hidden="true">*</span>' if req else ' <span class="opt">(optional)</span>'
+        h = f'<small class="hint" id="s-{id_}-h">{hint}</small>' if hint else ''
+        ctrl = (f'<textarea id="s-{id_}" name="{id_}" rows="3"{" required" if req else ""} aria-describedby="s-{id_}-e{" s-" + id_ + "-h" if hint else ""}" {attrs}></textarea>' if kind == 'textarea'
+                else f'<input id="s-{id_}" name="{id_}" type="{kind}"{" required" if req else ""} aria-describedby="s-{id_}-e{" s-" + id_ + "-h" if hint else ""}" {attrs}>')
+        return f'<div class="fld{" full" if full else ""}"><label for="s-{id_}">{label}{star}</label>{ctrl}{h}<small class="err" id="s-{id_}-e" role="alert"></small></div>'
+    form = f'''<form class="mform subform" novalidate>
+{fld("membershipNo", "Membership No.", attrs='inputmode="numeric" maxlength="14" autocomplete="off"', hint="6 digits, as on your ICAI membership")}
+{fld("surname", "Surname", attrs='maxlength="60" autocomplete="family-name"')}
+{fld("firstName", "First Name", attrs='maxlength="60" autocomplete="given-name"')}
+{fld("middleName", "Middle Name", req=False, attrs='maxlength="60" autocomplete="additional-name"')}
+{fld("address", "Professional Address as per ICAI Record", kind="textarea", attrs='maxlength="300" autocomplete="street-address"', full=True)}
+{fld("city", "Professional City as per ICAI Record", attrs='maxlength="60" autocomplete="address-level2"')}
+{fld("mobile", "Mobile No.", kind="tel", attrs='maxlength="16" inputmode="tel" autocomplete="tel"', hint="Preferably WhatsApp enabled")}
+{fld("email", "Email-Id", kind="email", attrs='maxlength="120" autocomplete="email"', hint="Preferably Gmail", full=False)}
+<div class="full"><table class="sub-tbl"><caption class="sr-only">Updates you want</caption><thead><tr><th scope="col">Tick</th><th scope="col">Sr. No.</th><th scope="col">Subscription</th></tr></thead>
+<tbody><tr><td><input id="s-emailUpdates" name="emailUpdates" type="checkbox" checked></td><td>1</td><td><label for="s-emailUpdates">ICAI Bengaluru Updates via Email</label></td></tr></tbody></table></div>
+<div class="full consent"><input id="s-consent" name="consent" type="checkbox" required aria-describedby="s-consent-e"><label for="s-consent">I agree that {BRANCH} may use my email address and mobile number to send me official communications, updates and notifications. I declare that I am a member of {BRANCH}.<span class="req" aria-hidden="true">*</span></label><small class="err" id="s-consent-e" role="alert"></small></div>
+<div class="full cap"><span class="cap-l" id="s-cap-l">Type the letters you see in the picture<span class="req" aria-hidden="true">*</span></span>
+<div class="cap-row"><img class="cap-img" alt="Picture of letters to type. If you cannot read it, choose New picture." width="220" height="70" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" hidden><button class="btn btn-ghost cap-new" type="button">New picture</button>
+<input id="s-captcha" name="captcha" type="text" required maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-labelledby="s-cap-l" aria-describedby="s-captcha-e"></div>
+<small class="err" id="s-captcha-e" role="alert"></small>
+<small class="hint">Cannot read it? Choose New picture, or email <a href="mailto:bangalore@icai.org">bangalore@icai.org</a> with your details.</small></div>
+<div class="hp" aria-hidden="true"><label for="s-website">Leave this empty</label><input id="s-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="full form-foot"><button class="btn btn-primary" type="submit">Submit</button><p class="form-msg" role="status" aria-live="polite"></p></div>
+</form>'''
+    main = f'''<div class="prose wide"><h2>About this facility</h2>
+<p>This facility keeps members informed, at regular intervals, about changes in the profession and about the branch's programmes. Fill in your details as per ICAI records and tick the updates you want.</p>
+<p>Signed up before? Submit the form again with the same membership number to update your mobile number, email or address.</p></div>
+{note("The updates are shared for information. The branch, its office bearers, Managing Committee members and contributors do not guarantee that they are accurate or complete.")}
+<p class="muted small"><span class="req" aria-hidden="true">*</span> marks fields you must fill in.</p>
+{form}
+<p class="muted small">To stop the updates, email <a href="mailto:bangalore@icai.org">bangalore@icai.org</a> with your membership number. See the <a href="privacy-policy.html">privacy policy</a> for how the branch uses your details.</p>'''
+    body = hero('UPDATES e-subscription', [('Members', None), ('UPDATES e-subscription', None)], 'Get regular updates from the branch by email: programmes, professional updates and announcements.',
+                kick='For members of the branch', tone='indigo') + layout(main, 'members', 'updates-subscription.html')
+    page('updates-subscription.html', f'UPDATES e-subscription | {BRANCH}', 'Members of ICAI Bengaluru Branch (SIRC) can subscribe to branch updates by email, or update their contact details.', 'members', body)
+
+
 def events_page(kind):
     is_m = kind == 'members'
     main = f'''<div class="sec-head flat"><div><h2>{"Seminars, study circles and CPE" if is_m else "SICASA and student programmes"}</h2><p>Open events, grouped by month. Fees, CPE hours and seats are on each event page.</p>{updated_line()}</div></div>
+{SUBSCRIBE_NOTE if is_m else ""}
 <div class="ev-months" data-events-page="{kind}">{event_months(not is_m)}</div>
 {ctas(("Open the event portal", PORTAL), ("Contact the branch", "branch-contacts.html"))}'''
     if is_m:
@@ -615,7 +661,7 @@ def branch_contacts():
 
 def build_inner():
     about(); committee(); roll(); chairperson(); media(); gallery()
-    events_page('members'); events_page('students'); mdp(); fnfe(); member_courses(); policies()
+    events_page('members'); events_page('students'); mdp(); fnfe(); member_courses(); policies(); subscription()
     sicasa(); sicasa_message(); itt_pages(); oc_gmcs()
     library(); tube(); live_tv()
     contact(); branch_contacts()

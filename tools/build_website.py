@@ -137,7 +137,7 @@ def ic(name, cls=''):
 MENU = [
     ('About', 'about', [('About the branch', 'about.html'), ('Managing Committee', 'committee.html'), ('Roll of Honour', 'roll-of-honour.html'),
                         ("Chairperson's desk", 'chairperson.html'), ('Media corner', 'media.html'), ('Gallery', 'gallery.html')], False),
-    ('Members', 'members', [('Members events', 'member-events.html'), ('Register for an event', PORTAL), ('Know your CPE hours', 'https://cpe.icai.org/'),
+    ('Members', 'members', [('Members events', 'member-events.html'), ('UPDATES e-subscription', 'updates-subscription.html'), ('Register for an event', PORTAL), ('Know your CPE hours', 'https://cpe.icai.org/'),
                             ('Management Development (MDP)', 'mdp.html'), ('Finance for Non-Finance Executives', 'fnfe.html'), ('Member courses', 'member-courses.html'),
                             ('All forms', 'https://icai.org/new_post.html?post_id=1564&c_id=89'), ('E-payment terms', 'payment-terms.html')], False),
     ('Students', 'students', [('#', 'SICASA'), ('About SICASA', 'sicasa.html'), ("SICASA Chairman's message", 'sicasa-message.html'), ('SICASA newsletters', 'sicasa-newsletters.html'),
@@ -578,6 +578,7 @@ def home():
     </div>
     <aside class="side">
       <div class="card"><h3>ICAI quick links</h3><div class="ql">{quick}</div></div>
+      <div class="card sub-card"><h3>Branch updates by email</h3><p>Members can subscribe to UPDATES e-subscription for programmes and professional updates from the branch.</p><a class="btn btn-primary" href="updates-subscription.html">Subscribe now</a></div>
       <div class="card"><h3>Need help?</h3><ul class="helpl">
         <li><a href="tel:+918043944868">{ic("phone")}Call 080 4394 4868</a></li>
         <li><a href="mailto:bangalore@icai.org">{ic("mail")}bangalore@icai.org</a></li>
@@ -635,7 +636,7 @@ exec((Path(__file__).with_name('website_pages.py')).read_text(encoding='utf-8'))
 
 def write_data_files():
     """config.js: where the portal is. events.js: fallback events, shown until the live list arrives."""
-    cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER, 'SITE_QUERY_API': '' if QUERY_FORM == 'demo' else '/api/query'}
+    cfg = {'SITE_PORTAL': PORTAL, 'SITE_PORTAL_API': PORTAL_API, 'SITE_PORTAL_ROUTER': PORTAL_ROUTER, 'SITE_QUERY_API': '' if QUERY_FORM == 'demo' else '/api/query', 'SITE_FORMS_API': '' if QUERY_FORM == 'demo' else '/api'}
     (OUT / 'js-on.js').write_text("// Marks the page as scripted before it paints, so animated parts start hidden.\ndocument.documentElement.classList.add('js')\n", encoding='utf-8')
     (OUT / 'config.js').write_text('// Made by tools/build_website.py. Do not edit by hand.\n' + ''.join(f'window.{k} = {json.dumps(v)}\n' for k, v in cfg.items()), encoding='utf-8')
     slim = [{k: v for k, v in x.items() if k[0] != '_'} for x in EVENTS + past_for(False) + past_for(True)]
@@ -673,7 +674,7 @@ def search_files():
         h = hashlib.sha256(text.encode()).hexdigest()[:16]
         if seen.get(n, [''])[0] != h:
             seen[n] = [h, TODAY]
-        pics = dict.fromkeys(x for x in re.findall(r'<img [^>]*?src="([^"]+)"', PAGES[n]) if not x.startswith('img/people/chatgpt'))
+        pics = dict.fromkeys(x for x in re.findall(r'<img [^>]*?src="([^"]+)"', PAGES[n]) if not x.startswith(('img/people/chatgpt', 'data:')))
         urls += f'  <url><loc>{page_url(n)}</loc>' + (f'<lastmod>{seen[n][1]}</lastmod>' if book else '') + ''.join(f'<image:image><image:loc>{SITE_URL}/{x}</image:loc></image:image>' for x in pics) + '</url>\n'
     if book:
         Path(book).write_text(json.dumps(seen))
