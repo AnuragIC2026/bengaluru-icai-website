@@ -32,9 +32,9 @@ const dl = btn('download')
 if (file) { dl.href = file.href; dl.hidden = false }
 
 function failed(e) {
-  console.error(e)
   stage.classList.remove('loading')
   const missing = e && (e.name === 'MissingPDFException' || e.status === 404 || /Missing PDF|404/.test(String(e.message)))
+  if (!missing) console.error(e)
   say(missing ? 'This newsletter could not be found. It may have moved: please see the list of newsletters.' : 'The book view could not open this newsletter. You can still download it with the button above.', true)
 }
 
