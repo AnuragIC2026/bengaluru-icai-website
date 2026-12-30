@@ -98,3 +98,25 @@
 /assets/uploads/newsletters/ab2a1db7-9670-4473-98fa-ad99f9bebf11.pdf
 /assets/uploads/newsletters/b8109b9a-1a84-4b9f-9b5f-22e8761ab462.pdf
 /assets/uploads/newsletters/420b4ba7-6be6-4e25-b274-fe5d246ec631.pdf
+# SICASA newsletters 2022 to January 2025 (added 30 Dec 2026)
+/assets/uploads/newsletters/1ef7ebf8-bb1d-4833-b070-2d2c83a59e4d.pdf
+/assets/uploads/newsletters/2cc02b9b-d464-4ea1-ace2-9d7e16ea0f85.pdf
+/assets/uploads/newsletters/bb0368d6-7cb1-4cb0-877c-fd61cdfb8d41.pdf
+/assets/uploads/newsletters/e96bc18e-99cd-4133-86a9-2b858f88a5e9.pdf
+/assets/uploads/newsletters/f9ab2f2a-ef28-4eaf-a04b-0e4c69c678d6.pdf
+/assets/uploads/newsletters/fc888af8-d499-48cb-a600-c7e56ce3efa0.pdf
+/assets/uploads/newsletters/c86d2883-0f85-4148-b5d0-a9a57569a539.pdf
+/assets/uploads/newsletters/9a5413b4-9176-4ed5-b0f3-5721a074c96d.pdf
+/assets/uploads/newsletters/81d9a55a-4e62-413a-b4ce-2cbdc8f352fa.pdf
+/assets/uploads/newsletters/a8d11fc9-61f9-4949-9561-8d33cb1eecb7.pdf
+/assets/uploads/newsletters/0a8d15f6-2b4c-41df-9791-143c5ee06c9d.pdf
+/assets/uploads/newsletters/53a0181f-7fc6-4c50-974a-dbb7298cfa68.pdf
+/assets/uploads/newsletters/2ace1a5d-8b90-4157-b994-36333db3f990.pdf
+/assets/uploads/newsletters/24665d76-629c-433a-8f0f-a4979c1c6387.pdf
+/assets/uploads/newsletters/c6f428e2-26c4-45a8-92f9-c9b8bdec7d63.pdf
+/assets/uploads/newsletters/965aa761-03cb-4ae7-82c2-1b92c70c42a8.pdf
+/assets/uploads/newsletters/83c3623e-b50f-47cb-ae57-2b46e6a039eb.pdf
+/assets/uploads/newsletters/6a0f6c8c-5d86-4c6a-93a1-4a1d1a1ab16f.pdf
+/assets/uploads/newsletters/c3404b9c-67e3-4c41-8b38-572e0d405367.pdf
+/assets/uploads/newsletters/0b87036c-be0c-4b10-a955-cb9d21413041.pdf
+/assets/uploads/newsletters/2aa42265-eb77-414f-81fd-28c95fd62084.pdf
