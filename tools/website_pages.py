@@ -567,13 +567,61 @@ def oc_gmcs():
 
 
 # ---------- Library ----------
+def year_groups(items):
+    """Split a newest-first list into years. An item with no date goes with its neighbours, as '2018 to 2020' when they differ."""
+    def year_of(it):
+        if it.get('date'):
+            return it['date'][:4]
+        m = re.search(r'/(?:images/icons|downloads)/(20\d\d)/', str(it.get('link', '')))   # old files sit in a folder per year
+        return m[1] if m else ''
+    yrs = [year_of(it) for it in items]
+    groups = []
+    for i, it in enumerate(items):
+        y = yrs[i]
+        if not y:
+            before = next((yrs[j] for j in range(i - 1, -1, -1) if yrs[j]), '')
+            after = next((yrs[j] for j in range(i + 1, len(yrs)) if yrs[j]), '')
+            y = before if before == after or not after else after if not before else f'{after} to {before}'
+            y = y or 'Other materials'
+        if not groups or groups[-1][0] != y:
+            groups.append((y, []))
+        groups[-1][1].append(it)
+    return groups
+
+
+def doc_card(it):
+    link = url(it['link'])
+    ext = link.rsplit('.', 1)[-1].upper() if '.' in link.rsplit('/', 1)[-1] else ''
+    ext = ext if ext in ('PDF', 'PPTX', 'PPT', 'DOCX', 'XLSX') else ''
+    what = {'PDF': 'PDF', 'PPTX': 'PowerPoint', 'PPT': 'PowerPoint'}.get(ext, 'Link')
+    when = nice_date(it['date'], True) if it.get('date') else 'Background material'
+    badge = f'<span class="doc-ic doc-x{" pp" if ext.startswith("PP") else ""}" aria-hidden="true">{ext}</span>' if ext else f'<span class="doc-ic">{ic("file")}</span>'
+    return f'<a class="doc" href="{e(link)}"{" download" if ext in ("PPTX", "PPT", "DOCX", "XLSX") else ""}>{badge}<span><b>{e(it["title"])}</b><small>{when}<span class="sr-only">, {what}</span></small></span></a>'
+
+
 def lib_page(fname, kind, items, title, intro, kick, label):
+    if kind == 'background':
+        groups = year_groups(items)
+        ids = {}
+        def gid(y):
+            ids[y] = ids.get(y, 0) + 1
+            base = 'y' + re.sub(r'\W+', '-', y.lower())
+            return base if ids[y] == 1 else f'{base}-{ids[y]}'
+        blocks, jump = [], []
+        for y, its in groups:
+            i = gid(y)
+            jump.append(f'<a href="#{i}">{e(y)}</a>')
+            blocks.append(f'<div class="yr-grp" id="{i}"><h2 class="h-sec yr-h">{e(y)}</h2><div class="docs">{"".join(doc_card(it) for it in its)}</div></div>')
+        main = f'''<div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search</span><input type="search" placeholder="Search by topic or speaker" data-search="#lib .doc"></label><span class="muted count" data-count-of="#lib .doc">{len(items)} materials</span></div>
+<nav class="yr-jump" aria-label="Go to a year">{"".join(jump)}</nav>
+<div id="lib">{"".join(blocks)}</div><p class="empty-msg" hidden>Nothing matches your search.</p>
+{note('PDFs open in your browser. PowerPoint files download to your device. Looking for something older? <a href="branch-contacts.html">Ask the Branch office</a>.')}'''
+        body = hero(title, [('Resources', None), (title, None)], intro, kick=kick, tone='violet') + layout(main, 'library', fname)
+        page(fname, f'{title} | {BRANCH}', intro, 'resources', body)
+        return
     cards = []
     for it in items:
         name, link = it['title'], url(it['link'])
-        if kind == 'background':
-            cards.append(f'<a class="doc" href="{e(link)}"><span class="doc-ic">{ic("file")}</span><span><b>{e(name)}</b><small>{nice_date(it["date"], True) if it.get("date") else "Background material"}</small></span>{ic("right", "chev")}</a>')
-            continue
         cover = figimg(it['cover'], f'{label} {name}') if it.get('cover') else f'<span class="cover-ph"><b>{e(name)}</b><small>{e(label)}</small></span>'
         read = reader_link(it['link'], f'{name} {label}') if kind in ('branch', 'sicasa', 'annual', 'activity') else ''
         if read:
@@ -584,7 +632,7 @@ def lib_page(fname, kind, items, title, intro, kick, label):
             continue
         kind_lbl = 'Download PDF' if link.lower().endswith('.pdf') else 'Open'
         cards.append(f'<a class="book" href="{e(link)}"><span class="book-cv">{cover}</span><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b><span class="dl">{kind_lbl} {ic("right")}</span></span></a>')
-    grid = f'<div class="docs">{"".join(cards)}</div>' if kind == 'background' else f'<div class="books">{"".join(cards)}</div>'
+    grid = f'<div class="books">{"".join(cards)}</div>'
     main = f'''<div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search</span><input type="search" placeholder="Search by keyword" data-search="#lib .book, #lib .doc"></label><span class="muted count" data-count-of="#lib .book, #lib .doc">{len(items)} items</span></div>
 <div id="lib">{grid}</div><p class="empty-msg" hidden>Nothing matches your search.</p>
 {note('Looking for an older issue? <a href="branch-contacts.html">Ask the branch office</a>.')}'''
@@ -617,7 +665,7 @@ def reader():
 def library():
     lib_page('newsletters.html', 'branch', D['newsletters'], 'Branch newsletters', 'Read and download the monthly newsletters of the branch.', 'Periodicals', 'Newsletter')
     lib_page('sicasa-newsletters.html', 'sicasa', D['sicasaNewsletters'], 'SICASA newsletters', 'Read and download the SICASA newsletters of the Bengaluru Branch.', 'Periodicals', 'SICASA newsletter')
-    lib_page('background-materials.html', 'background', D['background'], 'Background materials', 'Notes and presentations from branch seminars and programmes.', 'Reference materials', 'Background material')
+    lib_page('background-materials.html', 'background', D['background'], 'Background materials', 'Notes and presentations from Branch seminars, study circles and programmes, from 2011 onwards.', 'Reference materials', 'Background material')
     lib_page('annual-reports.html', 'annual', D['annual'], 'Annual reports', 'Annual reports and financial statements of the branch.', 'Reports', 'Annual report')
     lib_page('activity-reports.html', 'activity', D['activity'], 'Activity reports', 'Yearly activity reports of the branch.', 'Reports', 'Activity report')
 

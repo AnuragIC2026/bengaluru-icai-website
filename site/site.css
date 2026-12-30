@@ -819,6 +819,14 @@ dialog.lb::backdrop { background: rgba(10,12,34,.88); backdrop-filter: blur(6px)
 .doc > span:nth-child(2) { flex: 1; display: grid; }
 .doc small { color: var(--muted); font-weight: 600; }
 .doc .chev { width: 16px; height: 16px; opacity: .45; }
+.doc .doc-x, .doc:nth-child(n) .doc-x { font-size: 11px; font-weight: 800; letter-spacing: .04em; background: var(--blue); }
+.doc .doc-x.pp, .doc:nth-child(n) .doc-x.pp { background: var(--orange-ink); }
+.doc b { overflow-wrap: anywhere; }
+.yr-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.yr-jump a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
+.yr-jump a:hover, .yr-jump a:focus-visible { border-color: var(--blue); color: var(--blue); }
+.yr-grp + .yr-grp { margin-top: 26px; }
+.yr-h { margin: 0 0 12px; }
 .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
 .album { text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform .3s, box-shadow .3s; }
 .album:hover { transform: translateY(-5px); box-shadow: var(--shadow); }

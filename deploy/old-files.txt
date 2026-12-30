@@ -1,16 +1,601 @@
 # Old files the new site still links to, at their old addresses.
 # They come from the backup of the old site (httpdocs folder). Copy each one to
 # /var/lib/bengaluru-icai-website/old/<same path> on the VPS, then scan them with ClamAV.
+# Branch newsletters January 2021 to October 2026, for the newsletter archive and book view (added 30 Dec 2026)
+# SICASA newsletters 2022 to January 2025 (added 30 Dec 2026)
+/assets/uploads/newsletters/01402197-6d8a-4499-8a58-2ca5f673e68d.pdf
+/assets/uploads/newsletters/017da39b-d6f2-491e-9dbd-0812770c0215.pdf
+/assets/uploads/newsletters/01940984-8e73-440c-a3c6-a1a31300867c.pdf
+/assets/uploads/newsletters/01eb208c-0b55-4de9-b6fb-247cbfe47658.pdf
+/assets/uploads/newsletters/01ed9821-c87e-4a31-b5f4-9f88a9ce236a.pdf
+/assets/uploads/newsletters/02f61718-8a66-4cfd-89c8-ee6d5e32f83e.pdf
+/assets/uploads/newsletters/0343f69c-1f19-41c6-8218-8c2f5a47eb7c.pdf
+/assets/uploads/newsletters/03788377-17e3-42b7-ae44-0705d057e640.pdf
+/assets/uploads/newsletters/042868b8-c3e3-4f0d-8a9d-a7e8a06a17ca.pptx
+/assets/uploads/newsletters/04390eda-bfa6-4199-9df9-d977c74bd784.pdf
+/assets/uploads/newsletters/0558e615-659d-4e43-8325-ccc76d1c1284.pdf
+/assets/uploads/newsletters/05b61c87-eb66-4108-aeed-f5cbad7f48e8.pdf
+/assets/uploads/newsletters/05c93589-c89e-4cf4-b4e1-29bb5e025a8a.pdf
+/assets/uploads/newsletters/05fb0c4d-0068-4de5-acdb-6b3e1e31dd9f.pdf
+/assets/uploads/newsletters/072a3aec-87a4-4e54-bdac-73beba81325d.pdf
+/assets/uploads/newsletters/07505be5-81bd-4705-96cb-4db08a45b81f.pdf
+/assets/uploads/newsletters/0863397f-8e27-4823-a4e9-80bb85501465.pdf
+/assets/uploads/newsletters/08e94639-8d03-40c8-9d1b-4dd9a5553400.pdf
+/assets/uploads/newsletters/095f0fd0-1e2e-4361-9c91-60cd3e1fae0a.pdf
+/assets/uploads/newsletters/099f75c2-5269-48d6-b3e1-d870bb4dff5b.pdf
+/assets/uploads/newsletters/0a04fd9e-376e-4160-956b-4b4f064a7054.pdf
+/assets/uploads/newsletters/0a8d15f6-2b4c-41df-9791-143c5ee06c9d.pdf
+/assets/uploads/newsletters/0b7f35ce-3d12-407f-9d59-22aecd4861a6.pdf
+/assets/uploads/newsletters/0b87036c-be0c-4b10-a955-cb9d21413041.pdf
+/assets/uploads/newsletters/0cb8ba7c-7814-4519-8431-885224605268.pdf
+/assets/uploads/newsletters/0e6fd4a3-f463-44e7-8e0c-6cb365417b3c.pptx
+/assets/uploads/newsletters/0e9f9dee-f6f0-488f-a8fa-7688496dedad.pptx
+/assets/uploads/newsletters/0efea03e-b759-45a6-ba21-06615f98f9f4.pdf
 /assets/uploads/newsletters/108723f6-ecff-4741-8aa1-7ff8314af5e7.pdf
+/assets/uploads/newsletters/10bc0f17-d316-407e-89fa-ec0f0ffce403.pdf
+/assets/uploads/newsletters/141bd76e-8992-431b-9816-e3ad5d9cf973.pptx
+/assets/uploads/newsletters/1455e758-2479-466a-9551-884486c04804.pdf
+/assets/uploads/newsletters/146310de-6bf2-4af3-81ba-fb13a9258f67.pdf
+/assets/uploads/newsletters/147a8008-5306-4865-9469-a1055e0ad67e.pdf
+/assets/uploads/newsletters/14ef4633-ccf8-4184-9452-e39677910873.pdf
+/assets/uploads/newsletters/153d2e6f-cdbc-45b1-abdd-950b353f6358.pptx
+/assets/uploads/newsletters/15d444e7-93e0-4e19-96d3-aceaf46c9243.pdf
+/assets/uploads/newsletters/18e61251-b5f6-4042-96d0-351a070a7988.pdf
+/assets/uploads/newsletters/1967f3c6-b517-4ea7-b534-ac6d08a7aa33.pdf
+/assets/uploads/newsletters/197f2f93-ed1d-411c-bfdd-bc0bda0a8777.pdf
+/assets/uploads/newsletters/19a45345-acbf-4709-8bdf-7e7756979228.pdf
+/assets/uploads/newsletters/1a88bd5d-a8db-4088-a34d-dffa4d8ba253.pdf
+/assets/uploads/newsletters/1adfa5f3-134a-49c4-bf1b-227cd870e467.pdf
+/assets/uploads/newsletters/1c9ed149-7539-42dc-8cb0-4a3b651e5c45.pdf
+/assets/uploads/newsletters/1d2d373a-317c-4276-b506-5008bb2f7e6c.pdf
+/assets/uploads/newsletters/1d87e046-c6dd-4993-ad52-41f65fba2c4e.pdf
+/assets/uploads/newsletters/1e458cec-fb7d-44bc-af6e-7eda2a5d6189.pdf
+/assets/uploads/newsletters/1eea5ab8-5549-4288-9e5c-d43b310c9860.pdf
+/assets/uploads/newsletters/1ef7ebf8-bb1d-4833-b070-2d2c83a59e4d.pdf
+/assets/uploads/newsletters/1f7fbf14-fa7c-4043-b431-2d9513de6c68.pdf
 /assets/uploads/newsletters/200b10f9-e871-43b0-996f-a2f009e2c807.pdf
+/assets/uploads/newsletters/214412ca-93be-4b7d-b591-a0fe563999cc.pdf
+/assets/uploads/newsletters/21aa9ee5-bb93-4fff-b8dd-860ff7de9a28.pdf
+/assets/uploads/newsletters/223b5fb6-c349-4ee4-9ed6-10d510cbf9ad.pptx
+/assets/uploads/newsletters/2290a096-857e-47a9-8277-32cc2e5b11cb.pdf
+/assets/uploads/newsletters/22d31084-d663-4497-bb99-2b1d9a4f6909.pdf
+/assets/uploads/newsletters/23b7393c-941f-4cf7-b156-51fe9b4e2a86.pdf
+/assets/uploads/newsletters/23e188d5-61ee-44c0-8e67-ffe4dc3ff27d.pdf
+/assets/uploads/newsletters/24665d76-629c-433a-8f0f-a4979c1c6387.pdf
+/assets/uploads/newsletters/2469e934-f123-484e-86e1-28c566eec5aa.pdf
+/assets/uploads/newsletters/25c9075e-367c-437e-967c-840d7c8a47ec.pptx
+/assets/uploads/newsletters/2602d051-4f75-434e-ba22-d4e5e4d88c04.pdf
+/assets/uploads/newsletters/2637717d-4c87-47a9-b224-8d5cd100e5db.pdf
+/assets/uploads/newsletters/27749ab6-4c1d-4d25-944c-2a4e3d3b772e.pdf
+/assets/uploads/newsletters/284477db-b9a1-47d6-a0f8-f204a115c941.pdf
+/assets/uploads/newsletters/2852a996-033d-4bfc-9349-9f07349af031.pdf
+/assets/uploads/newsletters/2876e585-1bbe-4362-a21d-351eda75e4a2.pdf
+/assets/uploads/newsletters/29a8c7f0-a8a5-44f8-baf5-b6a038227b3c.pdf
+/assets/uploads/newsletters/2aa42265-eb77-414f-81fd-28c95fd62084.pdf
+/assets/uploads/newsletters/2ace1a5d-8b90-4157-b994-36333db3f990.pdf
+/assets/uploads/newsletters/2cc02b9b-d464-4ea1-ace2-9d7e16ea0f85.pdf
+/assets/uploads/newsletters/2cfe440d-ec86-4ed4-974b-f5f38fc83acc.pdf
+/assets/uploads/newsletters/2d6efbdd-72f1-4a1f-ac6f-4bce587badf8.pptx
+/assets/uploads/newsletters/2dfc12aa-285d-4a0f-a338-6919e5e0eb46.pdf
+/assets/uploads/newsletters/2e094573-2631-417e-b61b-492c8b90a84e.pdf
+/assets/uploads/newsletters/2fd64a31-503d-4e48-9a85-5fa7b14d9f30.pdf
+/assets/uploads/newsletters/2fea4655-1113-48de-a037-b54855419555.pdf
+/assets/uploads/newsletters/30ffa0f5-ea6e-42ad-a1e2-c5accf2e3a7b.pdf
+/assets/uploads/newsletters/324b23d5-8769-4509-9de8-63ad5192a15f.pdf
+/assets/uploads/newsletters/32d0de74-f250-4036-9803-36e9b7aefe98.pdf
+/assets/uploads/newsletters/331d9eb1-11c9-49bb-ae36-57a873eca3ac.pptx
 /assets/uploads/newsletters/343299ed-0f02-4aa1-ab86-3be0b5093ca9.pptx
+/assets/uploads/newsletters/363f59ef-8cd1-4c10-8e7d-9ce69e8863eb.pptx
+/assets/uploads/newsletters/385241c6-3f5f-4602-8544-33700d1087f2.pdf
+/assets/uploads/newsletters/3933d50c-7e2d-4654-a367-b8018510d92c.pdf
+/assets/uploads/newsletters/3a1bd730-e74a-477b-9f7f-421199c1a9c7.pdf
+/assets/uploads/newsletters/3ac5b0e4-28f0-4662-a755-7682628182e1.pdf
+/assets/uploads/newsletters/3c42eeda-750a-4ae5-9e44-931ced2e4360.pdf
+/assets/uploads/newsletters/3daa7923-85c3-4513-a811-9be751034416.pdf
+/assets/uploads/newsletters/3e2ce0dd-9a77-4641-bd66-09a5c6f317eb.pdf
+/assets/uploads/newsletters/3e876a65-ee3e-42ae-bbb9-5e7a37d53c04.pdf
+/assets/uploads/newsletters/4062fb50-a36e-478c-94da-60196935b334.pdf
+/assets/uploads/newsletters/419290c6-665f-4db3-871e-3d1dc41ea9f1.pptx
+/assets/uploads/newsletters/420b4ba7-6be6-4e25-b274-fe5d246ec631.pdf
+/assets/uploads/newsletters/42ba53f4-1733-414c-8076-44bd1a31ec76.pdf
+/assets/uploads/newsletters/45c5c64d-1808-409a-a51e-85f8982a979f.pdf
+/assets/uploads/newsletters/46b4bdaf-c210-4808-b4a1-273df8d232ec.pdf
+/assets/uploads/newsletters/46dfbd34-48a3-4a53-a9de-c8be78c44ad0.pdf
+/assets/uploads/newsletters/484c6c8a-c8f9-4f44-90a0-33836db2e93a.pdf
+/assets/uploads/newsletters/489a66b5-5c39-4beb-a24c-36a3dd7b2114.pdf
+/assets/uploads/newsletters/48e47275-9f12-4c07-b51a-9571debbd19d.pdf
+/assets/uploads/newsletters/49063651-79a3-4ea9-bf72-f7b9c8467242.pdf
+/assets/uploads/newsletters/4a94a9c3-a26f-4a2e-b779-78c3c628917a.pdf
+/assets/uploads/newsletters/4b51a23d-9a08-4b56-bbe8-960c16d57561.pdf
+/assets/uploads/newsletters/4b575495-099e-4978-866f-d3cd6edf8c3b.pdf
+/assets/uploads/newsletters/4b9516d2-9837-4d60-8ba3-8f35bdbd30e0.pdf
+/assets/uploads/newsletters/4c539fd2-3195-432d-a5d5-846b368b54de.pdf
+/assets/uploads/newsletters/4df88bab-3252-484b-a1ea-5a7d6e07a9c1.pdf
+/assets/uploads/newsletters/4eaa7998-43ff-4747-9941-ebfe45ff2fbe.pdf
+/assets/uploads/newsletters/4eb7a161-46ed-4258-b902-4fece63ec1fd.pdf
+/assets/uploads/newsletters/4f30b26f-72bc-4ab5-8497-9913616745ed.pdf
+/assets/uploads/newsletters/5003c928-971a-439d-bbca-ca2f2f8d5005.PPTX
+/assets/uploads/newsletters/5058d124-971c-48f1-b8f8-e181a109d083.pdf
+/assets/uploads/newsletters/5065b150-dd12-4c6f-bbac-0973a28b84d5.pptx
+/assets/uploads/newsletters/5365ebc3-2dda-4da3-b7b9-cc1b10826041.pdf
+/assets/uploads/newsletters/53a0181f-7fc6-4c50-974a-dbb7298cfa68.pdf
+/assets/uploads/newsletters/54060e7c-1750-4a5c-b52e-fd2388f5b8b9.pdf
+/assets/uploads/newsletters/54bed072-2b1d-4313-b524-71c358d00e1a.pdf
+/assets/uploads/newsletters/557c3ac6-b6ae-4c00-b759-823864c55da9.pdf
+/assets/uploads/newsletters/55c71f5d-43f2-4b5f-a82b-c1f1da64aed0.pdf
+/assets/uploads/newsletters/578652b2-1bf9-4dbc-88f3-b77810ccc1f6.pptx
+/assets/uploads/newsletters/57ce70df-4b45-45dd-abd0-c71017ba54ef.pdf
+/assets/uploads/newsletters/5839ed89-773e-42ad-b48c-ca78b05e7b3d.pdf
+/assets/uploads/newsletters/587416ec-4235-4fd4-a3a9-32e0ba12ec21.pdf
+/assets/uploads/newsletters/5ae0b253-341b-466c-88de-536704b4e751.pptx
+/assets/uploads/newsletters/5b31bf5c-eee4-4f52-a677-1743866656b6.pptx
+/assets/uploads/newsletters/5b5b3fd0-2b62-48d3-817b-5d31185cb294.pdf
+/assets/uploads/newsletters/5c466831-5e01-4694-8827-c80f9ff65c23.pdf
+/assets/uploads/newsletters/5c5f9a26-4198-4b35-9e74-4a3d6c810807.pdf
+/assets/uploads/newsletters/5dc51f23-7445-4a8e-9e48-e4e6ab2f2354.pdf
+/assets/uploads/newsletters/5de0918a-ac55-4e7d-a2e0-ee1b284c36d5.pdf
+/assets/uploads/newsletters/5e211849-ff9b-4551-8a8e-6d79aac22bcb.pdf
+/assets/uploads/newsletters/5e748278-7acb-4ab1-9afc-81e7c4cb19a4.pdf
+/assets/uploads/newsletters/5f28a2a9-5a6a-4c7c-82da-3a03c1b0731c.pdf
+/assets/uploads/newsletters/5f4de750-64e3-4554-9dea-1aff1d88d81d.pdf
+/assets/uploads/newsletters/5f946a13-cdbc-4f96-9b8a-68565c7403b2.pdf
+/assets/uploads/newsletters/5f9aec8c-b0d1-487f-ab98-257c99ad4410.pdf
+/assets/uploads/newsletters/606b9bf9-68a0-4688-86e1-f4435f8c3034.pdf
+/assets/uploads/newsletters/616e993c-9214-4199-a87e-a356bbfba085.pdf
+/assets/uploads/newsletters/61c59a83-d939-46d9-8ebe-4aac1826a5d2.pdf
+/assets/uploads/newsletters/61f95489-ceb6-407b-854c-919c5ccb9797.pdf
+/assets/uploads/newsletters/624d4377-70fe-44ce-9857-0e4ffa593b83.pdf
+/assets/uploads/newsletters/633790c2-dc36-48bf-891f-1940d5a6e674.pdf
+/assets/uploads/newsletters/670974dc-7596-4625-bbfa-38fe8fade8a5.pdf
+/assets/uploads/newsletters/6726985d-0a58-49d5-9e0e-49148ad99a91.pptx
+/assets/uploads/newsletters/674cea7c-41e5-4a6b-b2cf-6511424fdb0f.pptx
+/assets/uploads/newsletters/6756fb6b-43ff-4b7d-b4d2-d3c4a559afd8.pdf
+/assets/uploads/newsletters/67da4377-2dbc-4012-ae91-bb0078700fc8.pdf
+/assets/uploads/newsletters/68aeb366-707c-42d1-a6ab-edd48c2fbe5d.pdf
+/assets/uploads/newsletters/6a0f6c8c-5d86-4c6a-93a1-4a1d1a1ab16f.pdf
+/assets/uploads/newsletters/6a31749d-2f2f-49ea-93af-95fcb41e7ea7.pptx
+/assets/uploads/newsletters/6a5ea7fa-c848-4886-8084-cef452363859.pptx
+/assets/uploads/newsletters/6bca709b-7f55-48fc-8e44-630f739e89d1.pdf
+/assets/uploads/newsletters/6bf16b52-c18d-4feb-bc70-43b64182d019.pdf
+/assets/uploads/newsletters/6cf43582-6b1c-4426-bab9-7f078af74feb.pdf
+/assets/uploads/newsletters/6de2abaa-ca1c-446b-944d-31913a90077e.pdf
+/assets/uploads/newsletters/6e4fc72a-d718-4a10-baf7-3e5c23823a2d.pdf
+/assets/uploads/newsletters/6eeaae57-7ea2-4de1-80f6-08c30d7c9256.pdf
+/assets/uploads/newsletters/6ef04339-cb37-4811-ae76-3c4c0ac32188.pdf
+/assets/uploads/newsletters/70cbbec6-2fe3-434e-be80-30dc8bc708fe.pdf
+/assets/uploads/newsletters/71f97ee7-47d4-4c44-873f-bb0858d992e8.pdf
+/assets/uploads/newsletters/72ec8602-2b72-4c59-8d40-bd48b9464f27.pdf
+/assets/uploads/newsletters/734b6033-8668-4930-9d07-6c3ebc793942.pdf
+/assets/uploads/newsletters/739830e9-cf5f-43b5-abba-9c72c3a58472.pdf
+/assets/uploads/newsletters/74847441-25b1-438c-b780-28ff312697df.pptx
+/assets/uploads/newsletters/75330ba2-24a3-43bb-9e04-0b0088fe6d31.pptx
+/assets/uploads/newsletters/76895af9-2060-4bb5-9050-031fb51504cd.pptx
+/assets/uploads/newsletters/76cc515c-35c4-4bfe-b301-433850a3ea9c.pdf
+/assets/uploads/newsletters/779b300f-aad2-4c37-a21b-ae0860b00252.pdf
+/assets/uploads/newsletters/785f8fb8-853c-47a9-9a6a-65ee3137b5b6.pdf
+/assets/uploads/newsletters/7a3062bf-9e2c-469c-93bc-b124619d78bc.pdf
+/assets/uploads/newsletters/7b5d7452-0a4b-4cdb-8545-c954e70063ad.pdf
+/assets/uploads/newsletters/7c594265-3cb8-42e5-ad91-1e0cc1c7b1cb.pdf
+/assets/uploads/newsletters/7d2f5359-466b-4fd5-a699-546f641e266e.pdf
 /assets/uploads/newsletters/7eb07b9a-efb1-4312-adc2-5ab3ae93d6be.pdf
+/assets/uploads/newsletters/7f32c6b0-aad2-4c0a-b0b9-54ed6da21cae.pdf
+/assets/uploads/newsletters/7f8bbde2-cbf7-49c9-b3ba-065a10616d44.pdf
+/assets/uploads/newsletters/800c432f-3cd5-4efe-9a19-97c99b330dc1.pdf
+/assets/uploads/newsletters/80537a60-22cb-408a-ba4a-d1f32332ce44.pdf
+/assets/uploads/newsletters/805fc34f-189d-43b1-a8dc-c3408e736373.pdf
+/assets/uploads/newsletters/813f31b9-dad8-4b97-8ef7-c247b8bc0bdd.pdf
+/assets/uploads/newsletters/81d9a55a-4e62-413a-b4ce-2cbdc8f352fa.pdf
+/assets/uploads/newsletters/82148225-27d3-4fbd-8091-52419153fa34.pptx
+/assets/uploads/newsletters/8228adfb-13d3-42e1-90fe-2937e6368fff.pdf
+/assets/uploads/newsletters/830ad573-2691-45c4-995e-d7450d6b8046.pdf
+/assets/uploads/newsletters/8316aa89-dac4-4191-8c77-77f80f8935d4.pptx
+/assets/uploads/newsletters/83c3623e-b50f-47cb-ae57-2b46e6a039eb.pdf
+/assets/uploads/newsletters/84d384c0-09ae-47b6-a1e6-f088c367d1ab.pdf
+/assets/uploads/newsletters/850ece45-8607-433f-85ea-8254ce50c303.pdf
+/assets/uploads/newsletters/859cac70-0a90-4ca6-9a6f-b9805e6b3833.pdf
+/assets/uploads/newsletters/85c8a584-0701-4678-912b-f1daf58c05e3.pdf
+/assets/uploads/newsletters/85ecf8de-599e-45ab-b8e5-97f542760339.pdf
+/assets/uploads/newsletters/8622f736-89c1-45f8-8584-acc10c139005.pdf
+/assets/uploads/newsletters/867e4704-ef0d-4951-a9d4-7368579d2f9b.pdf
+/assets/uploads/newsletters/872374b1-f7a8-414e-a5c6-85a546069c1d.pdf
+/assets/uploads/newsletters/87e1f11f-c8f9-44ad-bb0a-6e0609678de2.pptx
+/assets/uploads/newsletters/87f79720-7614-4b67-8e0a-587e318edbc3.pdf
+/assets/uploads/newsletters/880f74f3-3af2-42e9-9c9b-3487cf286c1c.pdf
+/assets/uploads/newsletters/88eeca22-9781-4e44-8403-bc951cdf961e.pdf
+/assets/uploads/newsletters/8a78e03f-8c33-48ef-abb0-5811feda2326.pptx
+/assets/uploads/newsletters/8b38ef31-17ac-4266-b9a0-b9601d311a69.pdf
+/assets/uploads/newsletters/8be51742-883e-4cdd-bd0d-f8f683740244.pdf
+/assets/uploads/newsletters/8c87ebf6-b323-4b35-8280-548bc99b97a8.pdf
+/assets/uploads/newsletters/8c949b6e-d5bd-46ea-b1bc-3dfbd978e3af.pdf
+/assets/uploads/newsletters/8d53861b-1a19-4305-ab9d-133374872a1c.pdf
+/assets/uploads/newsletters/8ddb4795-11a7-4c8b-b760-d9146b09096c.pdf
+/assets/uploads/newsletters/8e393f12-f23c-4b8b-8cd2-ef03ad0f27da.pptx
+/assets/uploads/newsletters/8f4d893f-d7fb-46c9-8837-9fbf27dde69d.pdf
+/assets/uploads/newsletters/9087475b-b53f-43ff-969b-c242666dbb8b.pptx
+/assets/uploads/newsletters/908b42b2-8998-4711-a8e4-0dd9c3c4d809.pdf
+/assets/uploads/newsletters/90943ca1-1b44-42be-9fd8-e6a61079be0f.pdf
+/assets/uploads/newsletters/9175d671-3552-478c-8a52-ad8cccafcaa5.pdf
+/assets/uploads/newsletters/917f8a92-0911-4330-aa1a-dc38ede4acb8.pptx
+/assets/uploads/newsletters/940249a9-1e44-4b5c-9a2f-8acffa29a2f3.pdf
+/assets/uploads/newsletters/9406d7e8-9059-47b2-868b-7854497b219e.pdf
+/assets/uploads/newsletters/94d0a629-74d6-42dd-a82a-3adbb3593d38.pdf
+/assets/uploads/newsletters/965aa761-03cb-4ae7-82c2-1b92c70c42a8.pdf
+/assets/uploads/newsletters/96c20ffd-0f6d-4389-b048-30aeb3425e33.pdf
+/assets/uploads/newsletters/979d0a94-c2a0-4d46-91f8-664d69917994.pdf
+/assets/uploads/newsletters/997a420a-00db-4e32-9a1f-3993527c1903.pdf
+/assets/uploads/newsletters/9a5413b4-9176-4ed5-b0f3-5721a074c96d.pdf
+/assets/uploads/newsletters/9a76a542-ee4e-439f-ab21-7cf8de2a9737.pdf
+/assets/uploads/newsletters/9cc87c0e-cba4-4f49-b8ec-a2a610ce3d9c.pdf
+/assets/uploads/newsletters/9d2c7469-230e-4f83-9320-0e9064ed0388.pdf
+/assets/uploads/newsletters/9d357da8-b1c0-42a2-a3e1-114c80581e3a.pdf
+/assets/uploads/newsletters/9ebbcb18-e782-48cb-8af8-7e37718dfa87.pptx
+/assets/uploads/newsletters/9f17864a-cd81-40b2-ae6c-05f393866494.pdf
+/assets/uploads/newsletters/9f66e192-91fe-4d7b-b7c1-a7275190d9ae.pdf
+/assets/uploads/newsletters/a2280af6-da16-476e-9f93-5748f7331db3.pdf
+/assets/uploads/newsletters/a246b724-897f-4ecb-b558-3e4ba53e04ce.pdf
+/assets/uploads/newsletters/a2610f19-5e87-4b29-a573-de3d2f0f5300.pdf
+/assets/uploads/newsletters/a2e0b3a2-03e5-412c-b6a8-59fa3fbd9495.pdf
+/assets/uploads/newsletters/a43e3994-6805-45c1-88e5-4b57b7821f16.pptx
+/assets/uploads/newsletters/a48fe1c9-5e9d-4128-8a56-530eb6498ecc.pdf
+/assets/uploads/newsletters/a5e85415-4abd-4fbb-919a-2b6ac06abcd8.pdf
+/assets/uploads/newsletters/a62be46c-f980-42ba-a51a-040ec69c1ecc.pdf
+/assets/uploads/newsletters/a6c53f57-c1ff-4035-9a27-982d81afe321.pdf
+/assets/uploads/newsletters/a72b98ab-82cf-46ad-b04a-b5d0f313c199.pdf
+/assets/uploads/newsletters/a7f5c328-7e7d-4f9d-b4a5-157aec0c314e.pdf
+/assets/uploads/newsletters/a8d11fc9-61f9-4949-9561-8d33cb1eecb7.pdf
+/assets/uploads/newsletters/aa77faf8-e888-4e58-8550-93ea441ae917.pptx
+/assets/uploads/newsletters/ab2a1db7-9670-4473-98fa-ad99f9bebf11.pdf
+/assets/uploads/newsletters/ac46ecff-b7e5-40e0-bed2-1ddb1f45d74d.pdf
+/assets/uploads/newsletters/ac60adae-a003-4cc2-aef2-6a21538aa8df.pdf
+/assets/uploads/newsletters/af3083c9-1a96-4475-9d11-c48d5106e781.pdf
+/assets/uploads/newsletters/aff52ae7-f2ec-4e7a-ab0c-c75c74de5375.pdf
+/assets/uploads/newsletters/b16f5684-3df6-4fa4-a240-49c3e52aac5e.pdf
+/assets/uploads/newsletters/b1c9fcb0-4ede-4f2d-8621-b32d62cb1f51.pptx
+/assets/uploads/newsletters/b29b7002-ade3-470a-b025-f9e02c763773.pdf
+/assets/uploads/newsletters/b3ce896a-541d-417d-8e37-6cb53d891229.pdf
+/assets/uploads/newsletters/b52d3a07-3bc9-4ea0-b767-7f98979d8365.pdf
+/assets/uploads/newsletters/b5771658-5cea-4aa5-9ca3-ce61b2d38067.pptx
+/assets/uploads/newsletters/b5ea0b57-c015-453b-b84a-d00fb940daa2.pdf
+/assets/uploads/newsletters/b642dfbb-e48b-40aa-99e0-d265c511af6b.pdf
+/assets/uploads/newsletters/b69ba324-917d-47a5-8377-90521d8a76ef.pdf
+/assets/uploads/newsletters/b785b634-5fbd-4d54-8a60-2bf57146bbe0.pdf
+/assets/uploads/newsletters/b7f931b4-c502-427f-90a8-db6cf86f6242.pptx
+/assets/uploads/newsletters/b8109b9a-1a84-4b9f-9b5f-22e8761ab462.pdf
+/assets/uploads/newsletters/b86d6670-3168-42a7-ba08-a5cf5c84cd70.pdf
+/assets/uploads/newsletters/b8785898-b0ed-4b54-b639-8f90146db4e1.pdf
+/assets/uploads/newsletters/b8b0c1a8-0552-479b-8c21-d09fde26ac28.pdf
+/assets/uploads/newsletters/b9539d60-7cc5-4433-9564-667a8ec0b51d.pdf
+/assets/uploads/newsletters/b9815a3b-0dde-48a8-8a48-7ea36e5b07cc.pptx
+/assets/uploads/newsletters/ba769c8f-ab1a-4bd5-9a61-67d27d41daee.pdf
+/assets/uploads/newsletters/bad6eaf4-43af-42a2-accb-dc522cb4963a.pdf
+/assets/uploads/newsletters/bb0368d6-7cb1-4cb0-877c-fd61cdfb8d41.pdf
+/assets/uploads/newsletters/bb7362f4-cd5d-4a91-94cf-a76033d7ddb0.pdf
+/assets/uploads/newsletters/bc6865f1-89a6-4cd3-9382-3faf6a9105bc.pptx
+/assets/uploads/newsletters/bdf4f2c3-362c-4c98-b7d1-9207a2230eaf.pdf
+/assets/uploads/newsletters/bdfe74a4-9ae5-4589-b54c-0ce91724d192.pdf
+/assets/uploads/newsletters/be29e60a-414f-4148-9a9a-581eb99f68c2.pptx
+/assets/uploads/newsletters/be30ad65-1c4c-4726-9dfc-4cd74883c613.pptx
+/assets/uploads/newsletters/be9f58fb-36bc-4214-8837-9ac97655ca6c.pdf
+/assets/uploads/newsletters/c1a111f3-2001-4d83-81a2-3276fa391458.pdf
+/assets/uploads/newsletters/c262d432-225a-4578-b123-f4ffb667e7b8.pdf
+/assets/uploads/newsletters/c2e3bffd-2f0c-44fc-8f43-d8fa6c6ccd4a.pdf
+/assets/uploads/newsletters/c33fab1f-d469-4be6-a522-3f24c7290514.pptx
+/assets/uploads/newsletters/c3404b9c-67e3-4c41-8b38-572e0d405367.pdf
+/assets/uploads/newsletters/c42f01b3-246f-43eb-82ae-5284a71a30d7.pdf
+/assets/uploads/newsletters/c4c636c8-ab7a-4dc4-978b-5f7d128c5036.pptx
+/assets/uploads/newsletters/c4df4cdc-d1a0-40bf-8d9f-a712957b19c2.pdf
+/assets/uploads/newsletters/c500bc7f-71ef-4fb2-95db-67a4e978d84d.pdf
+/assets/uploads/newsletters/c50d197b-4206-4c3e-ac1f-eee41145e9e7.pdf
+/assets/uploads/newsletters/c528d4d0-2291-4db6-a8f1-94aceef1ae61.pdf
+/assets/uploads/newsletters/c5fbc8c3-f3c7-49f6-8a02-a10faddb9e38.pdf
+/assets/uploads/newsletters/c6f428e2-26c4-45a8-92f9-c9b8bdec7d63.pdf
+/assets/uploads/newsletters/c7f2bd46-8ac4-457c-998b-9d31243e9996.pdf
+/assets/uploads/newsletters/c86d2883-0f85-4148-b5d0-a9a57569a539.pdf
+/assets/uploads/newsletters/c9cb210a-890a-4015-9c80-044df1b4e5f8.pdf
+/assets/uploads/newsletters/c9cf8cc9-e84e-4ff9-9642-6260083e905a.pdf
+/assets/uploads/newsletters/ca8e8f29-1acd-43dc-b4b9-063abc89d137.pdf
 /assets/uploads/newsletters/ca9b3824-719d-40b1-a09d-435c393067dd.pdf
+/assets/uploads/newsletters/cac7989a-e8aa-47da-9c5c-7b786b13dfa7.pdf
+/assets/uploads/newsletters/caddfee6-929e-4854-8433-dbc2683266f6.pdf
+/assets/uploads/newsletters/cc1ce7ca-152a-4054-8507-26b788c54ddf.pdf
+/assets/uploads/newsletters/cc7f8997-f8b5-479e-82e2-3f04ba100b47.pdf
+/assets/uploads/newsletters/cd51a419-6f6a-4c74-b1b6-76cf08ebcaac.pdf
+/assets/uploads/newsletters/ce84be7d-a9e3-452f-a5a3-297f40e24fb6.pdf
+/assets/uploads/newsletters/ce858f89-522c-4df5-b3ff-52c6190fef44.pdf
+/assets/uploads/newsletters/d0b79f1f-7bc6-46ef-8d2e-894e08e938d3.pdf
+/assets/uploads/newsletters/d0c3828f-90dd-4b5c-86a5-78edfedb5b18.pdf
+/assets/uploads/newsletters/d2969c86-8879-4de1-9021-87306cd10d8d.pdf
+/assets/uploads/newsletters/d3cab2d9-0c51-46f2-af33-98be377d5015.pdf
+/assets/uploads/newsletters/d4192a94-f6a0-44ad-bf73-038c04cf0238.pdf
+/assets/uploads/newsletters/d4402b3b-f8c1-43bc-ab69-6d843b6ff8e4.pptx
+/assets/uploads/newsletters/d593c333-cf62-403d-a8fc-2eceb05c9a6a.pdf
+/assets/uploads/newsletters/d6300348-e569-4ad2-a5c5-c7b9c38e6b78.pdf
+/assets/uploads/newsletters/d84761c0-0488-41b3-9e76-4d6d697b277d.pdf
+/assets/uploads/newsletters/d890d92f-7af0-4cb3-b4a5-ea852c1ff57d.pdf
+/assets/uploads/newsletters/d8da8ecd-c6c2-4e6a-9dce-385cf15d037f.pdf
+/assets/uploads/newsletters/d9c2be85-e87f-4e82-903e-6d47bfe7a22f.pdf
+/assets/uploads/newsletters/d9e226da-cd82-4e50-8e55-0d3b9f5e9cd6.pdf
+/assets/uploads/newsletters/d9e5ce67-2bd4-47df-94ea-99a136cd723f.pdf
+/assets/uploads/newsletters/dbad0a8d-22af-4997-b81e-964c2b0b052d.pdf
 /assets/uploads/newsletters/ddc72f75-9e56-41bd-a416-1dee058ed3ad.pdf
+/assets/uploads/newsletters/de230c12-1eb6-44c0-a83c-86c15f294225.pdf
+/assets/uploads/newsletters/dfb621af-d33f-4040-8341-b499e4957f76.pptx
+/assets/uploads/newsletters/e06abd19-cf52-491a-acb3-b21557777440.pdf
+/assets/uploads/newsletters/e0b69e8d-5829-473e-b7f8-97ba25391bb2.pdf
+/assets/uploads/newsletters/e11eb0c8-28ea-4666-842f-9d82b0d32a05.pdf
+/assets/uploads/newsletters/e1da4f5c-8179-4b27-a63e-e545cdca7fd2.pdf
+/assets/uploads/newsletters/e2dea642-8352-44c1-af16-f5c2ec80a67f.pdf
+/assets/uploads/newsletters/e30464cd-a397-4265-af0e-0fdeac70b996.pdf
+/assets/uploads/newsletters/e32bce8f-6b18-42df-ab75-0f356352da7d.pptx
+/assets/uploads/newsletters/e38d5b45-938c-4865-bdc6-545abbf4887a.pdf
+/assets/uploads/newsletters/e488f599-7e8a-468e-967c-28fa86442d3b.pdf
+/assets/uploads/newsletters/e4c01100-9f71-4f04-adab-e77fbc7f5821.pdf
+/assets/uploads/newsletters/e53ead9a-621c-44b6-bc30-a0ba8141c267.pptx
+/assets/uploads/newsletters/e5faf702-0370-4a45-b3d6-bc85a0d6675c.pdf
+/assets/uploads/newsletters/e6435094-14d8-461f-983e-5b96aaa22504.pdf
+/assets/uploads/newsletters/e878983d-04fe-4d5e-a4ac-0b19b4fcbe34.pdf
+/assets/uploads/newsletters/e94e9a52-ea62-4cf3-9e37-df590c6cd642.pdf
+/assets/uploads/newsletters/e96bc18e-99cd-4133-86a9-2b858f88a5e9.pdf
+/assets/uploads/newsletters/e9e07471-b26a-4e5b-b4f2-47f3df08bd94.pdf
+/assets/uploads/newsletters/eafe60a7-c97c-4dd1-a450-393c8602fb46.pdf
+/assets/uploads/newsletters/eb1cd216-741f-463a-bc4b-b2dd1451426f.pdf
+/assets/uploads/newsletters/eb5fbcca-ef4e-439c-bdf8-7d4acc40a9c3.pdf
+/assets/uploads/newsletters/ec0e3e50-036e-4549-b269-6c0804774c04.pptx
+/assets/uploads/newsletters/ec30a52b-77f6-464d-b0de-669e817feddf.pdf
+/assets/uploads/newsletters/ec8cf61c-9e1b-4bf2-b02a-ad2fd8a60ab2.pdf
+/assets/uploads/newsletters/edea80e3-0e95-43dd-baf6-a0d8f10748d0.pdf
+/assets/uploads/newsletters/ee58d4e0-3178-4dc8-b8cb-bdaca95bab76.pdf
+/assets/uploads/newsletters/ef8c6a46-b4ef-4081-97af-125c70918aa7.pdf
+/assets/uploads/newsletters/f0118326-cbef-4e6c-91d6-ca069da459d0.pdf
+/assets/uploads/newsletters/f088d357-0b0b-4c6e-b0c1-54d13f7f121c.pdf
+/assets/uploads/newsletters/f11e7d87-680e-4611-8c76-bd01ffadbd12.pdf
+/assets/uploads/newsletters/f1bc4ceb-51f3-41cd-b597-4817300b3d84.pdf
+/assets/uploads/newsletters/f1d24890-a448-42d3-bba7-64c3eb3d54e3.pdf
+/assets/uploads/newsletters/f1fdd794-0fa0-4438-8dd2-ad2790eeb5f5.pptx
+/assets/uploads/newsletters/f27a3982-a267-4cd0-b13f-a6edadfa7a6b.pdf
+/assets/uploads/newsletters/f471004d-d988-4f76-bf0b-35d87f47082d.pdf
+/assets/uploads/newsletters/f6454597-bcbf-432a-b36f-dd71c283fc31.pdf
+/assets/uploads/newsletters/f7e67866-b8d8-4776-8b7f-c5d7574842b8.pdf
+/assets/uploads/newsletters/f8ba2441-dcdb-447a-bd84-cf71b690137e.pdf
+/assets/uploads/newsletters/f8bd540e-0f9b-44ca-8c27-bc58b3e39dfd.pdf
+/assets/uploads/newsletters/f954683c-e93f-4507-b0b0-a53f1094c186.pdf
+/assets/uploads/newsletters/f9ab2f2a-ef28-4eaf-a04b-0e4c69c678d6.pdf
+/assets/uploads/newsletters/f9c35255-36ff-4667-abb7-11511bd2e736.pdf
 /assets/uploads/newsletters/f9c6c72d-26ef-4273-b15f-c30b75670fbd.pdf
+/assets/uploads/newsletters/fa2ae189-2003-4116-96a9-bfffa51d9a7f.pptx
+/assets/uploads/newsletters/fa59abb9-f01e-4144-8ff2-3c0e173bc681.pdf
+/assets/uploads/newsletters/fb11b1ea-2f80-4861-b5cd-2a3c3b9be588.pdf
+/assets/uploads/newsletters/fc74d8c6-39c1-4b8b-8d3c-df69874da574.pdf
+/assets/uploads/newsletters/fc888af8-d499-48cb-a600-c7e56ce3efa0.pdf
+/assets/uploads/newsletters/fc980b1b-a501-4cb8-9c9c-5a2b181fab90.pdf
+/assets/uploads/newsletters/fd7a4be8-c37e-4bff-8bfe-5e2e2b68ac3d.pdf
 /assets/uploads/newsletters/fd8e3e04-1f9d-479b-a9b2-ce51678a5143.pdf
+/assets/uploads/newsletters/fdcd417a-b885-4f88-a0f2-d99871266e2d.pdf
+/assets/uploads/newsletters/ff2a9536-c867-4a21-b7d2-66f25d225735.pdf
+/downloads/2011/april/14.04.11.pdf
+/downloads/2011/april/20.04.11.pdf
+/downloads/2011/april/27.04.11.pdf
+/downloads/2011/august/03_08_2011.pdf
+/downloads/2011/february/02022011.pdf
+/downloads/2011/february/0902011.pdf
+/downloads/2011/february/23022011.pdf
+/downloads/2011/january/05_01_11.pdf
+/downloads/2011/january/EES2011.pdf
+/downloads/2011/may/04.05.11.pdf
+/downloads/2011/may/07.05.11.pdf
+/downloads/2011/may/11.05.11.pdf
+/downloads/2011/may/25.05.11.pdf
+/downloads/2011/october/08.10.11.pdf
+/downloads/2011/october/12.10.11.pdf
+/downloads/2011/october/29.10.11.pdf
+/downloads/2011/september/07.09.11.pdf
+/downloads/2011/september/Article on FEMA-Sept 2011.pdf
+/downloads/2012/april/18_04_12.pdf
+/downloads/2012/december/02.01.2013_Accounting_by_Electronic_commerce_Entities.pdf
+/downloads/2012/december/18.01.2013_Export_Import_Of_Services_Under_Negative.pptx
+/downloads/2012/december/28.12.2012_Letter_of_Credit_Mechanism.pptx
+/downloads/2012/december/29.12.2012_RBI_Regulations_for_Banking_Licenses.pptx
+/downloads/2012/july/04_07_12.pdf
+/downloads/2012/july/18_07_12.pdf
+/downloads/2012/may/09_05_12.pdf
+/downloads/2012/may/09_06_12.pdf
+/downloads/2012/may/13_06_12.pdf
+/downloads/2012/may/16_05_12.pdf
+/downloads/2012/may/20_06_12.pdf
+/downloads/2012/may/23_05_12.pdf
 /downloads/itt.pdf
 /downloads/ittsouth-1.pdf
+/images/icons/08-11-13.pdf
+/images/icons/2013/03_04_13.pdf
+/images/icons/2013/03_7_13.pdf
+/images/icons/2013/05_06_13.pdf
+/images/icons/2013/06-11-13.pdf
+/images/icons/2013/08-10-13.pdf
+/images/icons/2013/08_05_13.pdf
+/images/icons/2013/09-11-13.pdf
+/images/icons/2013/10_7_13.pdf
+/images/icons/2013/12_04_13.pdf
+/images/icons/2013/13_02_2013.pdf
+/images/icons/2013/13_04_13.pdf
+/images/icons/2013/15_06_13.pdf
+/images/icons/2013/17_04_13.pdf
+/images/icons/2013/17_07_13.pdf
+/images/icons/2013/19_07_13.pdf
+/images/icons/2013/23-10-13.pdf
+/images/icons/2013/23_1_13_MA.pdf
+/images/icons/2013/24_04_13.pdf
+/images/icons/2013/cybe_fraud_and_role_of_auditors.pdf
+/images/icons/2013/fraud_control.pdf
+/images/icons/2013/paradigm_shift_in_taxing_services.pdf
+/images/icons/2013/recent_amendments_to_fdi_policy_regulations.pdf
+/images/icons/2013/snapshot_on_ifrs_10_11_12.pdf
+/images/icons/2013/work_life_balance.pdf
+/images/icons/2014/announcement/CPT_COACHING_CLASSES_15052014.pdf
+/images/icons/2014/backgroundmaterial/12032014.pdf
+/images/icons/2014/backgroundmaterial/14032014.pdf
+/images/icons/2014/backgroundmaterial/15_02_2014.pdf
+/images/icons/2014/backgroundmaterial/16052014session2.pdf
+/images/icons/2014/backgroundmaterial/17052014_CA_B_P_RAO.pdf
+/images/icons/2014/backgroundmaterial/17052014_CA_Chethan_Venugopal.pdf
+/images/icons/2014/backgroundmaterial/17052014_CA_GURU_PRASAD.pdf
+/images/icons/2014/backgroundmaterial/19_02_14.pdf
+/images/icons/2014/backgroundmaterial/2014.10.09.pdf
+/images/icons/2014/backgroundmaterial/2014.12.02.pdf
+/images/icons/2014/backgroundmaterial/20140528.pdf
+/images/icons/2014/backgroundmaterial/20140612.pdf
+/images/icons/2014/backgroundmaterial/20140626a.pdf
+/images/icons/2014/backgroundmaterial/20140709.pdf
+/images/icons/2014/backgroundmaterial/20140716.pdf
+/images/icons/2014/backgroundmaterial/20140718.pdf
+/images/icons/2014/backgroundmaterial/20140719.1.pdf
+/images/icons/2014/backgroundmaterial/20140719.4.pdf
+/images/icons/2014/backgroundmaterial/20140730.pdf
+/images/icons/2014/backgroundmaterial/20140801.3.pdf
+/images/icons/2014/backgroundmaterial/20140802.4.pdf
+/images/icons/2014/backgroundmaterial/20140802.5.pdf
+/images/icons/2014/backgroundmaterial/20140802.6.pdf
+/images/icons/2014/backgroundmaterial/20140806.pdf
+/images/icons/2014/backgroundmaterial/20140820.pdf
+/images/icons/2014/backgroundmaterial/20140903.pdf
+/images/icons/2014/backgroundmaterial/20140911.pdf
+/images/icons/2014/backgroundmaterial/20140917.pdf
+/images/icons/2014/backgroundmaterial/20140924.pdf
+/images/icons/2014/backgroundmaterial/20141001.pdf
+/images/icons/2014/backgroundmaterial/20141008.pdf
+/images/icons/2014/backgroundmaterial/20141105.pdf
+/images/icons/2014/backgroundmaterial/20141119.pdf
+/images/icons/2014/backgroundmaterial/20141126b.pdf
+/images/icons/2014/backgroundmaterial/20141217.pdf
+/images/icons/2014/backgroundmaterial/21022014.pdf
+/images/icons/2014/backgroundmaterial/22022014.2.pdf
+/images/icons/2014/backgroundmaterial/26022014.pdf
+/images/icons/2014/backgroundmaterial/28022014.pdf
+/images/icons/2014/backgroundmaterial/28032014.1.pdf
+/images/icons/2014/backgroundmaterial/28032014.3.pdf
+/images/icons/2014/backgroundmaterial/28032014.4.pdf
+/images/icons/2014/backgroundmaterial/Insidertradingprint.pdf
+/images/icons/2014/backgroundmaterial/UB.pdf
+/images/icons/2015/Backgroundmaterial/15_01_Jan/2015.01.07.pdf
+/images/icons/2015/Backgroundmaterial/15_01_Jan/2015.01.21.pdf
+/images/icons/2015/Backgroundmaterial/15_02_Feb/2015.02.11.pdf
+/images/icons/2015/Backgroundmaterial/15_02_Feb/2015.02.19.pdf
+/images/icons/2015/Backgroundmaterial/15_02_Feb/2015.02.20.pdf
+/images/icons/2015/Backgroundmaterial/15_02_Feb/2015.02.27.pdf
+/images/icons/2015/Backgroundmaterial/15_03_Mar/2015.03.06.pdf
+/images/icons/2015/Backgroundmaterial/15_04_April/2015.04.08.pdf
+/images/icons/2015/Backgroundmaterial/15_04_April/2015.04.11.pdf
+/images/icons/2015/Backgroundmaterial/15_04_April/2015.04.15_1.pdf
+/images/icons/2015/Backgroundmaterial/15_04_April/2015.04.15_2.pdf
+/images/icons/2015/Backgroundmaterial/15_04_April/2015.04.17.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.06.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.09.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.09_2.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.13.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.15.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.20-Private Equity_VC.pdf
+/images/icons/2015/Backgroundmaterial/15_05_May/2015.05.22.pdf
+/images/icons/2015/Backgroundmaterial/15_06_June/2015.06.10.pdf
+/images/icons/2015/Backgroundmaterial/15_06_June/2015.06.24.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.22.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.25_1.Rafeq.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.25_2.Nithin.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.25_5.Saleem.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.28_Muralikrishna.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.29.pdf
+/images/icons/2015/Backgroundmaterial/15_07_July/2015.07.31.pdf
+/images/icons/2015/announcement/15_01_Jan/20150114.pdf
+/images/icons/2015/announcement/15_09_Sept/2015.09.02.pdf
+/images/icons/2016/Announcement/16_01_Jan/2016.01.27 - PPT IFRS Basics.pdf
+/images/icons/2016/Announcement/16_05_May/2016.05.11_ESOP-Accounting and Disclosures.pdf
+/images/icons/2016/Announcement/16_05_May/2016.05.18_Rule 6 - CENVAT Credit.pdf
+/images/icons/2016/Announcement/16_05_May/2016.05.21.pdf
+/images/icons/2016/Announcement/16_06_June/2016.06.01_Practical aspects of filing Form 15CA_15CB.pdf
+/images/icons/2016/Announcement/16_06_June/2016.06.04_Ramya.pdf
+/images/icons/2016/Announcement/16_06_June/2016.06.10_latest caselaw analysis.pdf
+/images/icons/2016/Announcement/16_06_June/2016.06.11_Minimum Alternate Tax (MAT).pdf
+/images/icons/2016/Announcement/16_07_July/2016.07.21_Latest updates in Transfer Pricing.pdf
+/images/icons/2016/Announcement/16_07_July/2016.07.27.pdf
+/images/icons/2016/Announcement/16_08_Aug/2016.08.17_Critical Issues in Tax Audit.pdf
+/images/icons/2016/Announcement/16_09_Sept/2016.09.07.pdf
+/images/icons/2016/Announcement/16_12_Dec/2016.12.24_Vivek Mallya.pdf
+/images/icons/2016/Announcement/16_12_Dec/Mohan R Lavi - GST .pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/Aisvarya Shah PPT- Risk Based Auditing in Information Technologies Environment.pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/M.A.Nadeem - RBAITE.pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/Murali Krishna Yadav - International Taxation PPT.pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/Prashasti Neeta Prashant Lohiya..pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/Satyam Shrey Gupta - Ind AS-IFRS How is India Meeting Global Reporting Standards.pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/Swathi PS - IND AS  IFRS.pdf
+/images/icons/2016/Announcement/16_12_Dec/Utkarsh/jyot Baxi - Companies Act 2013 -What a Drastic Change Role of CA.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.02.10_Input Tax Credit.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.02.26_NBFC.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.01_Union_Budget.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.02_PAN QUOTING.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.08_IFC.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.09.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.15_1.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.16_Reassessment and Revision.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.19_Tax audit issues in bank audit.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.03.30 - IAS 17    LEASES - Presentation.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.04.06_Corporate Valuation.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.04.12 Amendments in Karnataka State Budget 2016-17 and Recent Pronouncements.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.04.16_Article 17.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.04.19_Financial and Economical Perspectives of Union Budget - 2016.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.04.20_Ineligible Input Credits US 11 of KVAT.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.04.27_NOTIFICATION and CIRCULARS 2015 and 2016.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.05.04.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.06.15_Recent Changes in FEMA and FDI Policy.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.06.22_Impact assessment of Insolvency and Bankruptcy Code 2016.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.06.25_AS Real Estate.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.06.25_TDS and TCS Updates.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.06.29_PENALTY and prosecution.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.07.08.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.08.06_Dayanand.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.08.06_Deepak.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.10.14_Basics of Transfer Pricing.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.10.15_GST Impact on Trading Sector_Madhur Harlalka.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.10.19_GST-SME.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/2016.11.23_Practical Approach to Data Analytics.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/GST/1. Pankaj S Jain.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/GST/3. KARTHIK SUNDARAM - GST-Valuation.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/GST/4. Badrinath NR - Place of supply.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/GST/5. CA. Vishnumurthy S - MODEL INTEGRATED GOODS AND SERVICES TAX LAW (IGST).pdf
+/images/icons/2016/Announcement/Backgroudmaterial/GST/7. CA Sandesh S Kutnikar - E-Commerce_Job_Work.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/GST/GST - Important issueS under the Revised Model under GST Law.pdf
+/images/icons/2016/Announcement/Backgroudmaterial/KVAT VAT Audit- Branch of ICAI 7th Dec-1.pdf
+/images/icons/2017/Announcement/17_06_June/GST_Structure3.pdf
+/images/icons/2017/Background_Material/07.01.2017_ Business Models and Transactions of the Digital economy Auditing Challenges -  R.Vittal Raj.pdf
+/images/icons/2017/Background_Material/07.01.2017_Robotic Process Automation and Audit Impact - An overview - Ms. Deepa Seshadri.pdf
+/images/icons/2017/Background_Material/19012017_GST.pdf
+/images/icons/2017/Background_Material/2017.01.07_Automated solutions for Paperless office by CA Guru Prasad.pdf
+/images/icons/2017/Background_Material/2017.01.07_Automating Analytics using AI - Babu Jayendran.pdf
+/images/icons/2017/Background_Material/2017.01.07_Mobile apps & Social media for a Digital CA. Sachin Kumar.pdf
+/images/icons/2017/Background_Material/2017.01.07_Presentation on Data Analytics at TechnologySummit CA A.Rafeq.pdf
+/images/icons/2017/Background_Material/2017.01.07_Protecting digital data through Cyber Security - E Narasimhan.pdf
+/images/icons/2017/Background_Material/2017.01.13 - TDS_Presentation.pdf
+/images/icons/2017/Background_Material/2017.01.27_HOW TO TAKE UP CHALLENGES - CA. Dr. Vishnu Bharath Alampalli.pdf
+/images/icons/2017/Background_Material/2017.01.27_Office Management and Practise Development.pdf
+/images/icons/2017/Background_Material/2017.02.08_Rudra murthy_Derivatives Demystified.pdf
+/images/icons/2017/Background_Material/2017.02.15_One Day Seminar on GST for Students HANISH S.pdf
+/images/icons/2017/Background_Material/2017.02.22 PAN Quoting and Reporting of financial transactions CA HANISH JAIN.pdf
+/images/icons/2017/Background_Material/2017.03.14_Empowered Approach to CA Exams_Madhukar N hiregange.pdf
+/images/icons/2017/Background_Material/2017.04.05_An insight into GAAR - Sandeep Jhunjhunwala.pdf
+/images/icons/2017/Background_Material/2017.04.15_ISSUES IN 269ST AND 271DA..pdf
+/images/icons/2017/Background_Material/2017.04.22_FAQs on ICDS.pdf
+/images/icons/2017/Background_Material/2017.04.29_GST Impact on Service Sector_Madhur Harlalka.pdf
+/images/icons/2017/Background_Material/2017.05.03_BEPS Overview and India perspective.pdf
+/images/icons/2017/Background_Material/2017.05.06_Ind-AS Awareeness Programme.pdf
+/images/icons/2017/Background_Material/2017.05.12_GSTN.pdf
+/images/icons/2017/Background_Material/2017.05.17_F1 Case_CA. Narendra Jain.pdf
+/images/icons/2017/Background_Material/2017.07.12_FOREIGN_INVESTMENTS_IN_INDIA.pdf
+/images/icons/2017/Background_Material/2017.08.23_Recent Amendments in Assessment Procedure and JDA.pdf
+/images/icons/2017/Background_Material/2017.09.09_Discussion on Input Tax Credit_CA Badrinath.pdf
+/images/icons/2017/Background_Material/2017.09.09_GST key updates and practial issues_CA Annapurna kabra.pdf
+/images/icons/2017/Background_Material/2017.12.06_Tax and Regulatory aspects relating to LLPS.pdf
+/images/icons/2017/Background_Material/20170113_TDS.pdf
+/images/icons/2017/Background_Material/20170719_Ashok_Opportunities for CAs in public finance.pdf
+/images/icons/2017/Background_Material/20170831_GST_ Practical Issues_Hanish.pdf
+/images/icons/2017/Background_Material/20170913_Vasuki_Professinal Ethics.pdf
+/images/icons/2018/Background_Material/2018.02.02_Budget presentation 2018-19 - Final.pdf
 /images/icons/Activity Report/Activity Report 2011.pdf
 /images/icons/Activity Report/Activity Report 2012.pdf
 /images/icons/Activity Report/Activity Report 2013.pdf
@@ -27,96 +612,14 @@
 /images/icons/ITT/4. Core Banking Solution.pdf
 /images/icons/ITT/5. Computer Assisted Audit Technique (CAAT).pdf
 /images/icons/ITT/6. Accounting Package.pdf
-# Branch newsletters January 2021 to October 2026, for the newsletter archive and book view (added 30 Dec 2026)
-/assets/uploads/newsletters/8622f736-89c1-45f8-8584-acc10c139005.pdf
-/assets/uploads/newsletters/c1a111f3-2001-4d83-81a2-3276fa391458.pdf
-/assets/uploads/newsletters/f088d357-0b0b-4c6e-b0c1-54d13f7f121c.pdf
-/assets/uploads/newsletters/4df88bab-3252-484b-a1ea-5a7d6e07a9c1.pdf
-/assets/uploads/newsletters/a5e85415-4abd-4fbb-919a-2b6ac06abcd8.pdf
-/assets/uploads/newsletters/af3083c9-1a96-4475-9d11-c48d5106e781.pdf
-/assets/uploads/newsletters/c9cf8cc9-e84e-4ff9-9642-6260083e905a.pdf
-/assets/uploads/newsletters/fc74d8c6-39c1-4b8b-8d3c-df69874da574.pdf
-/assets/uploads/newsletters/e06abd19-cf52-491a-acb3-b21557777440.pdf
-/assets/uploads/newsletters/197f2f93-ed1d-411c-bfdd-bc0bda0a8777.pdf
-/assets/uploads/newsletters/1f7fbf14-fa7c-4043-b431-2d9513de6c68.pdf
-/assets/uploads/newsletters/b642dfbb-e48b-40aa-99e0-d265c511af6b.pdf
-/assets/uploads/newsletters/872374b1-f7a8-414e-a5c6-85a546069c1d.pdf
-/assets/uploads/newsletters/f1d24890-a448-42d3-bba7-64c3eb3d54e3.pdf
-/assets/uploads/newsletters/68aeb366-707c-42d1-a6ab-edd48c2fbe5d.pdf
-/assets/uploads/newsletters/b69ba324-917d-47a5-8377-90521d8a76ef.pdf
-/assets/uploads/newsletters/d593c333-cf62-403d-a8fc-2eceb05c9a6a.pdf
-/assets/uploads/newsletters/85c8a584-0701-4678-912b-f1daf58c05e3.pdf
-/assets/uploads/newsletters/c528d4d0-2291-4db6-a8f1-94aceef1ae61.pdf
-/assets/uploads/newsletters/9d2c7469-230e-4f83-9320-0e9064ed0388.pdf
-/assets/uploads/newsletters/072a3aec-87a4-4e54-bdac-73beba81325d.pdf
-/assets/uploads/newsletters/14ef4633-ccf8-4184-9452-e39677910873.pdf
-/assets/uploads/newsletters/e5faf702-0370-4a45-b3d6-bc85a0d6675c.pdf
-/assets/uploads/newsletters/1adfa5f3-134a-49c4-bf1b-227cd870e467.pdf
-/assets/uploads/newsletters/1e458cec-fb7d-44bc-af6e-7eda2a5d6189.pdf
-/assets/uploads/newsletters/bad6eaf4-43af-42a2-accb-dc522cb4963a.pdf
-/assets/uploads/newsletters/2469e934-f123-484e-86e1-28c566eec5aa.pdf
-/assets/uploads/newsletters/785f8fb8-853c-47a9-9a6a-65ee3137b5b6.pdf
-/assets/uploads/newsletters/a62be46c-f980-42ba-a51a-040ec69c1ecc.pdf
-/assets/uploads/newsletters/4eaa7998-43ff-4747-9941-ebfe45ff2fbe.pdf
-/assets/uploads/newsletters/b29b7002-ade3-470a-b025-f9e02c763773.pdf
-/assets/uploads/newsletters/5c5f9a26-4198-4b35-9e74-4a3d6c810807.pdf
-/assets/uploads/newsletters/2fea4655-1113-48de-a037-b54855419555.pdf
-/assets/uploads/newsletters/940249a9-1e44-4b5c-9a2f-8acffa29a2f3.pdf
-/assets/uploads/newsletters/f8bd540e-0f9b-44ca-8c27-bc58b3e39dfd.pdf
-/assets/uploads/newsletters/fc980b1b-a501-4cb8-9c9c-5a2b181fab90.pdf
-/assets/uploads/newsletters/02f61718-8a66-4cfd-89c8-ee6d5e32f83e.pdf
-/assets/uploads/newsletters/670974dc-7596-4625-bbfa-38fe8fade8a5.pdf
-/assets/uploads/newsletters/ff2a9536-c867-4a21-b7d2-66f25d225735.pdf
-/assets/uploads/newsletters/d0c3828f-90dd-4b5c-86a5-78edfedb5b18.pdf
-/assets/uploads/newsletters/55c71f5d-43f2-4b5f-a82b-c1f1da64aed0.pdf
-/assets/uploads/newsletters/dbad0a8d-22af-4997-b81e-964c2b0b052d.pdf
-/assets/uploads/newsletters/32d0de74-f250-4036-9803-36e9b7aefe98.pdf
-/assets/uploads/newsletters/e878983d-04fe-4d5e-a4ac-0b19b4fcbe34.pdf
-/assets/uploads/newsletters/e488f599-7e8a-468e-967c-28fa86442d3b.pdf
-/assets/uploads/newsletters/e4c01100-9f71-4f04-adab-e77fbc7f5821.pdf
-/assets/uploads/newsletters/2602d051-4f75-434e-ba22-d4e5e4d88c04.pdf
-/assets/uploads/newsletters/324b23d5-8769-4509-9de8-63ad5192a15f.pdf
-/assets/uploads/newsletters/5058d124-971c-48f1-b8f8-e181a109d083.pdf
-/assets/uploads/newsletters/6e4fc72a-d718-4a10-baf7-3e5c23823a2d.pdf
-/assets/uploads/newsletters/71f97ee7-47d4-4c44-873f-bb0858d992e8.pdf
-/assets/uploads/newsletters/b9539d60-7cc5-4433-9564-667a8ec0b51d.pdf
-/assets/uploads/newsletters/ca8e8f29-1acd-43dc-b4b9-063abc89d137.pdf
-/assets/uploads/newsletters/5b5b3fd0-2b62-48d3-817b-5d31185cb294.pdf
-/assets/uploads/newsletters/e6435094-14d8-461f-983e-5b96aaa22504.pdf
-/assets/uploads/newsletters/01ed9821-c87e-4a31-b5f4-9f88a9ce236a.pdf
-/assets/uploads/newsletters/76cc515c-35c4-4bfe-b301-433850a3ea9c.pdf
-/assets/uploads/newsletters/18e61251-b5f6-4042-96d0-351a070a7988.pdf
-/assets/uploads/newsletters/7c594265-3cb8-42e5-ad91-1e0cc1c7b1cb.pdf
-/assets/uploads/newsletters/19a45345-acbf-4709-8bdf-7e7756979228.pdf
-/assets/uploads/newsletters/734b6033-8668-4930-9d07-6c3ebc793942.pdf
-/assets/uploads/newsletters/908b42b2-8998-4711-a8e4-0dd9c3c4d809.pdf
-/assets/uploads/newsletters/03788377-17e3-42b7-ae44-0705d057e640.pdf
-/assets/uploads/newsletters/27749ab6-4c1d-4d25-944c-2a4e3d3b772e.pdf
-/assets/uploads/newsletters/587416ec-4235-4fd4-a3a9-32e0ba12ec21.pdf
-/assets/uploads/newsletters/385241c6-3f5f-4602-8544-33700d1087f2.pdf
-/assets/uploads/newsletters/1eea5ab8-5549-4288-9e5c-d43b310c9860.pdf
-/assets/uploads/newsletters/ab2a1db7-9670-4473-98fa-ad99f9bebf11.pdf
-/assets/uploads/newsletters/b8109b9a-1a84-4b9f-9b5f-22e8761ab462.pdf
-/assets/uploads/newsletters/420b4ba7-6be6-4e25-b274-fe5d246ec631.pdf
-# SICASA newsletters 2022 to January 2025 (added 30 Dec 2026)
-/assets/uploads/newsletters/1ef7ebf8-bb1d-4833-b070-2d2c83a59e4d.pdf
-/assets/uploads/newsletters/2cc02b9b-d464-4ea1-ace2-9d7e16ea0f85.pdf
-/assets/uploads/newsletters/bb0368d6-7cb1-4cb0-877c-fd61cdfb8d41.pdf
-/assets/uploads/newsletters/e96bc18e-99cd-4133-86a9-2b858f88a5e9.pdf
-/assets/uploads/newsletters/f9ab2f2a-ef28-4eaf-a04b-0e4c69c678d6.pdf
-/assets/uploads/newsletters/fc888af8-d499-48cb-a600-c7e56ce3efa0.pdf
-/assets/uploads/newsletters/c86d2883-0f85-4148-b5d0-a9a57569a539.pdf
-/assets/uploads/newsletters/9a5413b4-9176-4ed5-b0f3-5721a074c96d.pdf
-/assets/uploads/newsletters/81d9a55a-4e62-413a-b4ce-2cbdc8f352fa.pdf
-/assets/uploads/newsletters/a8d11fc9-61f9-4949-9561-8d33cb1eecb7.pdf
-/assets/uploads/newsletters/0a8d15f6-2b4c-41df-9791-143c5ee06c9d.pdf
-/assets/uploads/newsletters/53a0181f-7fc6-4c50-974a-dbb7298cfa68.pdf
-/assets/uploads/newsletters/2ace1a5d-8b90-4157-b994-36333db3f990.pdf
-/assets/uploads/newsletters/24665d76-629c-433a-8f0f-a4979c1c6387.pdf
-/assets/uploads/newsletters/c6f428e2-26c4-45a8-92f9-c9b8bdec7d63.pdf
-/assets/uploads/newsletters/965aa761-03cb-4ae7-82c2-1b92c70c42a8.pdf
-/assets/uploads/newsletters/83c3623e-b50f-47cb-ae57-2b46e6a039eb.pdf
-/assets/uploads/newsletters/6a0f6c8c-5d86-4c6a-93a1-4a1d1a1ab16f.pdf
-/assets/uploads/newsletters/c3404b9c-67e3-4c41-8b38-572e0d405367.pdf
-/assets/uploads/newsletters/0b87036c-be0c-4b10-a955-cb9d21413041.pdf
-/assets/uploads/newsletters/2aa42265-eb77-414f-81fd-28c95fd62084.pdf
+/images/icons/program/05_09_12.pdf
+/images/icons/program/07_11_12.pdf
+/images/icons/program/10_10_12.pdf
+/images/icons/program/14_09_12.pdf
+/images/icons/program/16_11_12.pdf
+/images/icons/program/17_10_12.pdf
+/images/icons/program/20_10_12.pdf
+/images/icons/program/22_08_12.pdf
+/images/icons/program/26_09_12.pdf
+/images/icons/program/31_10_12.pdf
+/images/icons/program/xbrl_revised_schedule_vi.pdf

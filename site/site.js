@@ -349,6 +349,9 @@
       })
       if (empty) empty.hidden = n > 0
       if (counter) counter.textContent = `${n} ${label}`
+      // Year groups: hide a year with nothing left in it, and the year links while searching
+      $$('.yr-grp', scope).forEach((g) => { g.hidden = !!q && !$$(sel, g).some((el) => !el.hidden) })
+      $$('.yr-jump', scope).forEach((j) => { j.hidden = !!q })
     })
   })
 

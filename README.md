@@ -73,7 +73,9 @@ Commit the built `site/` folder after a change. On the VPS the admin runs this b
 
 ## Old files (PDFs from the old site)
 
-`deploy/old-files.txt` lists the 117 old files the site links to at their old addresses: Branch newsletters from January 2021, SICASA newsletters from April 2022, activity reports, ITT study material, a form and the Budget 2025 slides. All 117 are in the backup of the old site (about 520 MB). The 92 newsletter PDFs were opened and checked on 30 Dec 2026: no scripts, launch actions or forms in any of them. Still scan them all with ClamAV on the server. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`:
+`deploy/old-files.txt` lists the 620 old files the site links to at their old addresses: Branch newsletters from January 2021, SICASA newsletters from April 2022, activity reports, ITT study material, a form, and 504 background materials (451 PDFs and 53 PowerPoint files, 2011 to 2025). All 620 are in the backup of the old site (a little over 1 GB in all). The 92 newsletter PDFs were opened and checked on 30 Dec 2026: no scripts, launch actions or forms in any of them. The background materials were not opened here, so the ClamAV scan on the server matters most for them. Scan everything before the site goes live.
+
+The background materials list came from the old site's Background Materials page (713 entries). Left out: 148 ZIP files, and Word, Excel, old .ppt and other files, since the server only serves PDF and PowerPoint (.pptx) from the old folders. If the Branch wants any of those back, unpack or convert them to PDF and upload them through the admin. One old link pointed at the wrong folder (Article on FEMA, September 2011); it now points at the file's real place. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`:
 
 ```powershell
 $src = 'D:\ICAI\2accab07-11e2-4cbb-9726-0dca01731861\bangaloreicai.org\httpdocs'
