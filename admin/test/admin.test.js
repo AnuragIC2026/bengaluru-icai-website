@@ -69,7 +69,7 @@ test('first start puts the site live, same as a build from the repository', () =
   const out = path.join(dir, 'plain')
   execFileSync('python3', [fileURLToPath(new URL('../../tools/build_website.py', import.meta.url))], { env: { ...process.env, SITE_OUT: out, PORTAL_API: `http://127.0.0.1:${portal.address().port}` } })
   const pages = fs.readdirSync(out).filter((f) => f.endsWith('.html'))
-  assert.equal(pages.length, 41)
+  assert.equal(pages.length, 132)
   for (const f of pages) assert.equal(livePage(f), fs.readFileSync(path.join(out, f), 'utf8'), f)
 })
 
@@ -280,7 +280,7 @@ test('search details: every page has its own title, description and address', ()
   for (const f of fs.readdirSync(path.join(dir, 'current')).filter((x) => x.endsWith('.html') && x !== '404.html')) {
     const t = livePage(f)
     const title = t.match(/<title>(.*?)<\/title>/)[1]
-    assert.ok(title.length < 75 && !titles.has(title), f)
+    assert.ok(title.replace(/&[a-z0-9#]+;/gi, 'x').length < 75 && !titles.has(title), f)
     titles.add(title)
     const address = t.match(/rel="canonical" href="(.*?)"/)[1]
     assert.equal(map.includes(`<loc>${address}</loc>`), !t.includes('content="noindex'), f)

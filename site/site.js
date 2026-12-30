@@ -300,7 +300,7 @@
   // ---- count up the branch numbers when they come into view ----
   const nums = $$('[data-to]')
   if (nums.length && 'IntersectionObserver' in window && !reduce) {
-    const fmt = (n, el) => (el.hasAttribute('data-plain') ? String(n) : n.toLocaleString('en-IN')) + (el.dataset.suffix || '')
+    const fmt = (n, el) => (el.dataset.prefix || '') + (el.hasAttribute('data-plain') ? String(n) : n.toLocaleString('en-IN')) + (el.dataset.suffix || '')
     const io2 = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return

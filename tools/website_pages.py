@@ -172,10 +172,7 @@ def about():
   <div><span class="rule" aria-hidden="true"></span><h2 id="st-h">Welcome to ICAI Bengaluru Branch (SIRC)</h2><ol class="timeline">{tl}</ol></div>
 </div></section>
 <section class="stats solo" aria-label="The branch in numbers"><div class="wrap">
-  <div class="stat"><b data-to="1962" data-plain>1962</b><span>Year the branch was set up</span></div>
-  <div class="stat"><b data-to="{digits(H["members"])}" data-suffix="+">{e(H["members"])}+</b><span>Members</span></div>
-  <div class="stat"><b data-to="{digits(H["students"])}" data-suffix="+">{e(H["students"])}+</b><span>CA students</span></div>
-  <div class="stat"><b data-to="3">3</b><span>Centres across the city</span></div>
+  {stats_html()}
 </div></section>
 <section class="events-sec" id="do" aria-labelledby="do-h"><div class="wrap">
   <div class="sec-head"><div><span class="rule" aria-hidden="true"></span><h2 id="do-h">Learning for the CA community, all year round</h2><p>The branch runs programmes on topics of current professional interest for Chartered Accountants and students.</p></div></div>
@@ -259,16 +256,60 @@ def media():
     page('media.html', f'Media corner | {BRANCH}', 'Newspaper coverage of ICAI Bengaluru Branch (SIRC).', 'about', body)
 
 
+def album_slug(title, used):
+    """Short address for an album page, made from its name: gallery-convocation-2023."""
+    base = re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', title.lower())).strip('-')[:60].rstrip('-') or 'album'
+    slug, n = base, 2
+    while slug in used:
+        slug, n = f'{base}-{n}', n + 1
+    used.add(slug)
+    return f'gallery-{slug}.html'
+
+
+def album_list():
+    """Each gallery entry is an album: a cover, a name, optional words about the event, and its photos."""
+    used, out = set(), []
+    for g in D['gallery']:
+        pics = [{'image': g['image'], 'alt': g.get('alt') or ''}] + [x for x in g.get('photos', []) if x.get('image')]
+        out.append({**g, 'page': album_slug(g['caption'], used), 'pics': pics})
+    return out
+
+
 def gallery():
-    items = ''.join(f'<a class="gi" href="{e(g["image"]["src"])}" data-lb data-cap="{e(g["caption"])}" data-text="{e(g["caption"].lower())}">{figimg(g["image"], g.get("alt") or ("Photo: " + g["caption"]))}<span aria-hidden="true">{e(g["caption"])}</span></a>' for g in D['gallery'])
-    body = hero('Branch gallery', [('About', 'about.html'), ('Gallery', None)], 'Seminars, conferences, celebrations and milestones: the branch in pictures.',
+    albums = album_list()
+    cards = ''.join(f'<a class="alb" href="{a["page"]}" data-text="{e(a["caption"].lower())}"><span class="alb-cv">{figimg(a["image"], "")}<span class="alb-n" aria-hidden="true">{ic("layers")}{len(a["pics"])}</span></span>'
+                    f'<span class="alb-tx"><b>{e(a["caption"])}</b><small>{len(a["pics"])} photo{"s" if len(a["pics"]) != 1 else ""}</small></span></a>' for a in albums)
+    total = sum(len(a['pics']) for a in albums)
+    body = hero('Branch gallery', [('About', 'about.html'), ('Gallery', None)], f'Seminars, conferences, celebrations and milestones: the branch in pictures. {len(albums)} albums, {total} photos.',
                 kick='Photo albums', tone='violet') + f'''
-<section aria-label="Photos"><div class="wrap">
-  <div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search albums</span><input type="search" placeholder="Search by event or name" data-search="#gal .gi"></label><span class="muted count" data-count-of="#gal .gi">{len(D["gallery"])} photos</span></div>
-  <div class="gal" id="gal">{items}</div>
-  <p class="empty-msg" hidden>No photos match your search.</p>
+<section aria-label="Photo albums"><div class="wrap">
+  <div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search albums</span><input type="search" placeholder="Search by event or name" data-search="#gal .alb"></label><span class="muted count" data-count-of="#gal .alb">{len(albums)} albums</span></div>
+  <div class="albs" id="gal">{cards}</div>
+  <p class="empty-msg" hidden>No albums match your search.</p>
 </div></section>'''
     page('gallery.html', f'Gallery | {BRANCH}', 'Photos from programmes and events of ICAI Bengaluru Branch (SIRC).', 'about', body)
+    for i, a in enumerate(albums):
+        name, n = a['caption'], len(a['pics'])
+        about = a.get('text') or f'{n} photo{"s" if n != 1 else ""} from the Branch.'
+        # Google shows about 60 characters of a title: the album name, cut at a word, then the Branch
+        t = name if len(name) <= 42 else name[:41].rsplit(' ', 1)[0].rstrip(' ,.-:') + '...'
+        k = 2
+        while any(v[0] == t + S for v in SEO.values()):
+            t = (name if len(name) <= 38 else name[:37].rsplit(' ', 1)[0].rstrip(' ,.-:') + '...') + f' ({k})'; k += 1
+        SEO[a['page']] = (t + S, (a.get('text') or f'Photos of {name}, at ICAI Bengaluru Branch (SIRC).')[:158])
+        pics = ''.join(f'<a class="gi" href="{e(x["image"]["src"])}" data-lb data-cap="{e(name)}">{figimg(x["image"], x.get("alt") or f"{name}, photo {k} of {n}")}</a>' for k, x in enumerate(a['pics'], 1))
+        nav = []
+        if i:
+            nav.append(f'<a class="btn btn-ghost btn-sm" href="{albums[i - 1]["page"]}">{ic("left")}Newer Album<span class="sr-only">: {e(albums[i - 1]["caption"])}</span></a>')
+        if i + 1 < len(albums):
+            nav.append(f'<a class="btn btn-ghost btn-sm" href="{albums[i + 1]["page"]}">Older Album{ic("right")}<span class="sr-only">: {e(albums[i + 1]["caption"])}</span></a>')
+        short = name if len(name) <= 40 else name[:38].rsplit(' ', 1)[0] + '...'
+        body = hero(name, [('About', 'about.html'), ('Gallery', 'gallery.html'), (short, None)], about, kick='Photo album', tone='violet') + f'''
+<section aria-label="Photos"><div class="wrap">
+  <div class="gal">{pics}</div>
+  <div class="act-row album-nav"><a class="btn btn-primary btn-sm" href="gallery.html">{ic("layers")}All Albums</a>{"".join(nav)}</div>
+</div></section>'''
+        page(a['page'], f'{name} | Gallery | {BRANCH}', SEO[a['page']][1], 'about', body)
 
 
 # ---------- Members ----------

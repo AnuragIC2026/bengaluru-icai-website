@@ -102,7 +102,7 @@ P = {
     'chevrons-left': '<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>',
     'chevrons-right': '<path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>',
     'expand': '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
-    'wa': '<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+    'wa': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.6 8.4c0 3.4 2.6 6 6 6l1.1-1.1a.7.7 0 0 0 0-1l-1.3-.9a.7.7 0 0 0-.9.1l-.5.5a5 5 0 0 1-2.5-2.5l.5-.5a.7.7 0 0 0 .1-.9l-.9-1.3a.7.7 0 0 0-1 0Z"/>',
     'mail': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
     'tv': '<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
     'briefcase': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
@@ -237,6 +237,28 @@ def initials(name):
     return (parts[0][0] + parts[-1][0]).upper() if len(parts) > 1 else parts[0][:2].upper()
 
 
+def whatsapp_link():
+    """The Branch WhatsApp channel, next to Facebook and YouTube. Shown once the link is filled in the admin (Home page text)."""
+    w = str(D['home'].get('whatsapp') or '').strip()
+    return f'<a href="{e(w)}" aria-label="WhatsApp channel">{ic("wa")}</a>' if re.match(r'^https://(whatsapp\.com/channel/|www\.whatsapp\.com/channel/|chat\.whatsapp\.com/|wa\.me/)[\w/-]+$', w) else ''
+
+
+def stats_html():
+    """The Branch in numbers, from the admin (Home page text, Numbers). A value like 23,000+ counts up to 23000 and keeps its +."""
+    out = []
+    for x in D['home'].get('stats') or []:
+        v = str(x.get('value', '')).strip()
+        m = re.match(r'^([^\d]*)([\d,]+)(.*)$', v)
+        if not m:
+            out.append(f'<div class="stat"><b>{e(v)}</b><span>{e(x.get("label", ""))}</span></div>')
+            continue
+        n = digits(m[2])
+        year = len(n) == 4 and ',' not in m[2] and not m[1] and not m[3]
+        attrs = f'data-to="{n}"' + (' data-plain' if year else '') + (f' data-suffix="{e(m[3])}"' if m[3] else '') + (f' data-prefix="{e(m[1])}"' if m[1] else '')
+        out.append(f'<div class="stat"><b {attrs}>{e(v)}</b><span>{e(x.get("label", ""))}</span></div>')
+    return '\n    '.join(out)
+
+
 def digits(t):
     return re.sub(r'\D', '', str(t)) or '0'
 
@@ -333,7 +355,7 @@ def topbar(active):
     <a href="live-tv.html">{ic("tv")}Live TV</a>
     <a href="http://jobportal.bangaloreicai.org/">{ic("briefcase")}Job portal</a>
     <a class="ssp" href="https://eservices.icai.org/">{ic("login")}SSP Login</a>
-    <span class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a></span>
+    <span class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a>{whatsapp_link()}</span>
   </div>
 </div></div>
 <header class="head">
@@ -369,7 +391,7 @@ def footer():
         <p class="foot-name">{BRANCH} <span>{INST}</span></p>
         <address>ICAI Bhawan, 16/O Millers Tank Bed Area,<br>Vasanth Nagar, Bengaluru 560052<br>
         <a href="tel:+918043944868">080 4394 4868</a> / 876<br><a href="mailto:bangalore@icai.org">bangalore@icai.org</a></address>
-        <div class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a><a href="https://play.google.com/store/apps/details?id=com.bangaloreicai.app" aria-label="Android app">{ic("android")}</a></div>
+        <div class="soc"><a href="https://www.facebook.com/bangaloreicai/" aria-label="Facebook">{ic("fb")}</a><a href="https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ" aria-label="YouTube">{ic("yt")}</a>{whatsapp_link()}<a href="https://play.google.com/store/apps/details?id=com.bangaloreicai.app" aria-label="Android app">{ic("android")}</a></div>
       </div>
       <div><h2>Quick links</h2><ul>{li(quick)}</ul></div>
       <div><h2>More</h2><ul>{li(more)}</ul></div>
@@ -567,10 +589,10 @@ def chair_section(H, chair):
   <div class="wrap">
     {photo}
     <div class="chair-card glass">
-      <small id="chair-h">From the {e(chair["role"])}</small>
+      <small id="chair-h">{e(chair["role"])}'s Desk</small>
       <blockquote>{e(H["chairQuote"])}</blockquote>
       <p class="who"><b>CA. {e(chair["name"])}</b>, {e(chair["role"])}, {e(H["term"])}</p>
-      <div class="s-btns"><a class="btn btn-light" href="chairperson.html">{e(chair["role"])}'s message</a><a class="btn btn-outline-light" href="committee.html">Meet the committee</a></div>
+      <div class="s-btns"><a class="btn btn-light" href="chairperson.html">Read the {e(chair["role"])}'s Communique</a><a class="btn btn-outline-light" href="committee.html">Meet the committee</a></div>
     </div>
   </div>
 </section>
@@ -686,10 +708,7 @@ def home():
 
 {chair_section(H, chair)}<section class="stats" aria-label="The branch in numbers">
   <div class="wrap">
-    <div class="stat"><b data-to="1962" data-plain>1962</b><span>Year the branch was founded</span></div>
-    <div class="stat"><b data-to="{digits(H["members"])}" data-suffix="+">{e(H["members"])}+</b><span>Members</span></div>
-    <div class="stat"><b data-to="{digits(H["students"])}" data-suffix="+">{e(H["students"])}+</b><span>CA students</span></div>
-    <div class="stat"><b data-to="3">3</b><span>Centres across the city</span></div>
+    {stats_html()}
   </div>
 </section>
 

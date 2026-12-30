@@ -1,11 +1,29 @@
 {
  "home": {
   "term": "2026-27",
-  "members": "20,000",
+  "members": "23,000",
   "students": "40,000",
   "chairQuote": "Work is accomplished through effort, not by wishing alone.",
   "teamVideo": "https://www.youtube.com/watch?v=8fpXksWP5gw",
-  "welcome": "The Bengaluru Branch of the Institute of Chartered Accountants of India was set up on 1 April 1962. From an initial membership of 110, it has grown into the largest branch of ICAI, with over 20,000 members and more than 40,000 Chartered Accountancy students.\n\nThe branch works under the Southern India Regional Council (SIRC), Chennai, and runs conferences, seminars, workshops and study circle meetings all year round."
+  "welcome": "The Bengaluru Branch of the Institute of Chartered Accountants of India was set up on 1 April 1962. From an initial membership of 110, it has grown into the largest branch of ICAI, with over 23,000 members and more than 40,000 Chartered Accountancy students.\n\nThe branch works under the Southern India Regional Council (SIRC), Chennai, and runs conferences, seminars, workshops and study circle meetings all year round.",
+  "stats": [
+   {
+    "value": "1962",
+    "label": "Year the Branch was founded"
+   },
+   {
+    "value": "23,000+",
+    "label": "Members"
+   },
+   {
+    "value": "40,000+",
+    "label": "CA students"
+   },
+   {
+    "value": "3",
+    "label": "Centres across the city"
+   }
+  ]
  },
  "notices": [
   {
@@ -1146,7 +1164,23 @@
     "src": "img/gallery/bd9d41e3-fcf8-4e23-982b-e87fdb714ce7.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/ed446780-2290-4c7a-9b16-eb63b142752e.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/046ecaa4-ed60-4f21-9774-ff2b04df8f48.webp",
+      "w": 448,
+      "h": 155
+     }
+    }
+   ]
   },
   {
    "caption": "Ayudha pooja",
@@ -1154,7 +1188,23 @@
     "src": "img/gallery/db2a4b1f-1455-4ee0-a1d0-e3da8c7cdb27.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a7be83a9-3c80-43ea-b1ea-dfe62dd1b762.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/00d1efa8-a8b1-4b47-aa93-20b70f2f923c.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Internal Auditors Interactive Meet 2023",
@@ -1162,7 +1212,16 @@
     "src": "img/gallery/8d86b261-f837-47d3-b0ea-ca72c572e4d9.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/48dabe79-eec1-427c-b95d-7856cace483c.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Search, Survey & Seizure under Income Tax Act & GST",
@@ -1170,7 +1229,23 @@
     "src": "img/gallery/8938abea-3592-4eca-9470-a23a9073e8e3.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/3aa95685-40c6-4aa8-afa9-07e1dadb162e.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/7b4eabcc-8b32-48f1-90e3-de784c434c49.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Round Table Interactive CFO Meet",
@@ -1178,7 +1253,23 @@
     "src": "img/gallery/4b856976-e72c-48ae-9712-bdc9df9ce017.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/e5b9c842-a287-4f1d-9246-171f63cb77e8.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0bdfca3c-2f98-41aa-95f7-e203f668ba1e.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "New Committe 2022-23",
@@ -1186,7 +1277,16 @@
     "src": "img/gallery/5e533632-99ef-434a-8cc0-f47110a7dea8.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/cbabd18e-57fc-46cb-b02a-b93b3bc5fb3f.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "Convocation 2023",
@@ -1194,7 +1294,44 @@
     "src": "img/gallery/dfa24649-fd64-4777-8012-0a011c01a9b7.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/1bb504c7-3387-4f90-a22e-bad5adf375aa.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/47e7cbe8-0074-4873-9e02-3f714b0e8f68.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0b2de621-04d9-4133-b50d-2c6218825673.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ddd1ee03-0cc0-4238-9387-99d8a8806bd3.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/6ccf9c20-d50a-46d5-9d76-1e28a622fed2.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "Convocation 2022",
@@ -1202,7 +1339,44 @@
     "src": "img/gallery/71a711d8-a36d-455e-893e-930d84d4e582.jpg",
     "w": 336,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a6231d7a-f034-445a-bb7c-0dd5d9e0cbe5.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2f67207f-3488-4cc2-beec-4d2386c6f2c5.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/958af20e-ab27-4d6d-aa7c-9f21bf47fd66.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/53b49014-132e-4743-8f82-2c8a66f1fad0.webp",
+      "w": 336,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/7e7d95b3-23a2-40c2-bab1-33b4d4bf6b8c.webp",
+      "w": 336,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "18th Karnataka State Level CAs' Conference",
@@ -1210,7 +1384,79 @@
     "src": "img/gallery/11d6ef0b-f1fa-42fa-b4cd-d3df39f8a598.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/22785e96-3056-40b5-b6b2-9f8a61a1bcdf.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2d8e48af-573b-4cea-b995-7ce20ca6fbf0.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/49688677-d51e-4558-8972-572225ded2a2.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2cf1130d-1d56-40be-8be0-e293b8c54cf6.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2a1cf2dc-e14a-4d0b-9be0-33acbf20a749.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/e116ce22-d9fa-44ac-8ee1-e45cf46d9e03.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/95cb764a-0b67-4e37-ab77-58b2ced7a160.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/155d58f2-0629-4866-8f83-193a15474c2c.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8478791b-c93b-4e76-9760-019f0426c457.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/68a94307-3dda-4ce0-a41c-5af643b6b158.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "National Biggest Financial & Tax Literacy Drive by ICAI",
@@ -1218,7 +1464,23 @@
     "src": "img/gallery/d5757e95-943f-423f-bd7c-b7ed375bc333.webp",
     "w": 448,
     "h": 188
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/de0e1891-c82c-4148-93a5-03d88bb4b88e.webp",
+      "w": 448,
+      "h": 113
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/48cda03a-63c8-4da4-b1c3-01a6773d1ba4.webp",
+      "w": 448,
+      "h": 188
+     }
+    }
+   ]
   },
   {
    "caption": "Ministry of Corporate Affairs Celebrates AZADI KA AMRIT MAHOTSAV ON 07.06.2022",
@@ -1226,7 +1488,16 @@
     "src": "img/gallery/8c3e239f-a446-49b5-89e6-1e775e75bc2c.webp",
     "w": 448,
     "h": 220
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/141390f0-0e31-461b-8713-a47bd13d5cfb.webp",
+      "w": 448,
+      "h": 220
+     }
+    }
+   ]
   },
   {
    "caption": "Yoga Day 2022.",
@@ -1234,7 +1505,30 @@
     "src": "img/gallery/865be499-c1d3-4382-87cd-a3b18eb92879.webp",
     "w": 448,
     "h": 318
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/cb3430d1-983f-4e43-b375-a58368fb6475.webp",
+      "w": 448,
+      "h": 271
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8d9c4f55-ab26-4930-9554-9a2e425e6ca9.webp",
+      "w": 448,
+      "h": 292
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9b89bf85-d350-429f-999a-6fdf2af4c177.webp",
+      "w": 448,
+      "h": 237
+     }
+    }
+   ]
   },
   {
    "caption": "MSME Day 2022",
@@ -1242,7 +1536,16 @@
     "src": "img/gallery/f6499cc0-f407-4800-ad0d-b37ba2a4f168.webp",
     "w": 448,
     "h": 230
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/cb4b34c6-bc2c-4785-b900-583971eb1d62.webp",
+      "w": 448,
+      "h": 230
+     }
+    }
+   ]
   },
   {
    "caption": "Two Day's Conference on Updates on Companies Act.",
@@ -1250,7 +1553,23 @@
     "src": "img/gallery/67349eca-cb9e-434d-bdff-b49bebd348ef.webp",
     "w": 448,
     "h": 240
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/5a880df2-a405-4d91-8048-90c31e81e683.webp",
+      "w": 448,
+      "h": 240
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/44eb1402-3515-4c86-96d3-9549d61665df.webp",
+      "w": 448,
+      "h": 239
+     }
+    }
+   ]
   },
   {
    "caption": "3 DAY Residential Refresher Course in Madikeri",
@@ -1267,7 +1586,58 @@
     "src": "img/gallery/5c771a4d-3f61-494b-ac63-d71f413e7c9b.jpg",
     "w": 448,
     "h": 255
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/51ca320e-9f8e-4323-a7a1-362467ab92b4.webp",
+      "w": 448,
+      "h": 268
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/b6a73710-d597-4fc9-afaa-05bc23b72eb4.webp",
+      "w": 448,
+      "h": 263
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/6a062e28-f463-4a75-ab1a-f3825b7e16e8.webp",
+      "w": 582,
+      "h": 348
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/5624e829-8346-4700-8534-c2ee5725e699.webp",
+      "w": 448,
+      "h": 123
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/4385fb37-22d5-45f5-a04e-3f6de8e5e311.webp",
+      "w": 448,
+      "h": 225
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/53525b15-20cd-42ff-a625-ad1bf572c282.webp",
+      "w": 448,
+      "h": 255
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/30428150-38b0-4d4c-83c4-e7e9baf41f45.webp",
+      "w": 448,
+      "h": 207
+     }
+    }
+   ]
   },
   {
    "caption": "ICAI Badminton 2022",
@@ -1275,7 +1645,23 @@
     "src": "img/gallery/c146582d-9fc6-486c-b336-53864e1ed30a.webp",
     "w": 448,
     "h": 229
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/6e0892e0-6688-4d31-80a4-d8aca9ec52a4.webp",
+      "w": 448,
+      "h": 184
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0c438bc0-d718-4dc4-8ee1-de0227aab2c3.webp",
+      "w": 448,
+      "h": 310
+     }
+    }
+   ]
   },
   {
    "caption": "Dr. Murugesh Rudrappa Nirani - the Minister of Large and Medium Industries of Karnataka",
@@ -1292,7 +1678,16 @@
     "w": 448,
     "h": 264
    },
-   "alt": "A second group photo of the participants at the Madikeri Residential Refresher Course"
+   "alt": "A second group photo of the participants at the Madikeri Residential Refresher Course",
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/76a887a1-8c9f-4ca3-8bdb-36df3922a92a.webp",
+      "w": 448,
+      "h": 264
+     }
+    }
+   ]
   },
   {
    "caption": "Shuttle Badminton Tournament CAs Jointly with Income Tax Department",
@@ -1300,7 +1695,30 @@
     "src": "img/gallery/a8618dfd-622c-48c0-bb44-03db8acc0118.webp",
     "w": 448,
     "h": 323
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/92723c6f-7b9e-4c35-8805-620a093524ec.webp",
+      "w": 448,
+      "h": 184
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ff7219fc-71e7-4b06-9b34-f053dbf28b79.webp",
+      "w": 448,
+      "h": 310
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8346e7bf-cd99-48eb-9e35-f93a7e0eec1b.webp",
+      "w": 448,
+      "h": 229
+     }
+    }
+   ]
   },
   {
    "caption": "Meet with the Rankers",
@@ -1308,7 +1726,23 @@
     "src": "img/gallery/4ce958e2-62e2-4125-bd35-15d10435ca28.webp",
     "w": 448,
     "h": 260
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/deac7110-625f-4295-88c6-8664e159bbe7.webp",
+      "w": 448,
+      "h": 196
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/20cc0829-0a4d-4d57-9af0-e07276da13ae.webp",
+      "w": 448,
+      "h": 260
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Complications & Issues Related to Virtual Digital Assets-23/4",
@@ -1316,7 +1750,23 @@
     "src": "img/gallery/fcf81209-d151-4623-aa6b-c1b08bde312a.webp",
     "w": 448,
     "h": 312
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/b2221777-7a3f-45f4-b1a8-55b31d260c9f.webp",
+      "w": 448,
+      "h": 312
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/786f01c2-20ae-48c3-9d1a-88e037f4705e.webp",
+      "w": 448,
+      "h": 284
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Bank Branch Audit for Members",
@@ -1324,7 +1774,30 @@
     "src": "img/gallery/1276d9b6-b25a-4e02-848c-62bd5127d00e.webp",
     "w": 448,
     "h": 232
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/bd5edef8-9b3b-45e6-a58f-8c218dc92083.webp",
+      "w": 448,
+      "h": 225
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/6391da4b-aa79-4c3f-baa8-9ce9e68f550a.webp",
+      "w": 448,
+      "h": 232
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/959a6f4d-f7d3-433b-b961-6e6157f6a17f.webp",
+      "w": 448,
+      "h": 254
+     }
+    }
+   ]
   },
   {
    "caption": "Orientation Programme for CA. Foundation Coaching Classes for May 2022 Exams",
@@ -1332,7 +1805,16 @@
     "src": "img/gallery/3fdf50c0-86f8-470a-b2de-4311bfff48c2.jpg",
     "w": 448,
     "h": 198
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/ecb6c1b2-0795-4145-becf-d1128afacd4e.webp",
+      "w": 448,
+      "h": 198
+     }
+    }
+   ]
   },
   {
    "caption": "Half Day Seminar on Companies Act, 2013",
@@ -1340,7 +1822,16 @@
     "src": "img/gallery/7427c8a2-7865-4e0a-b1db-f4847aaa8b85.webp",
     "w": 448,
     "h": 249
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/5500bcfa-d720-4959-a90b-f8e0ce7cd94c.webp",
+      "w": 448,
+      "h": 200
+     }
+    }
+   ]
   },
   {
    "caption": "-Half a Day Seminar on Indirect Tax proposals - Union Budget 2022",
@@ -1348,7 +1839,23 @@
     "src": "img/gallery/b0b98b67-7cbf-4179-999c-9681a8df6aa4.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/b6a85fbf-830e-4dfc-90e3-22aab985ab82.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ffe46f82-3d83-4a97-9100-f1511144e665.webp",
+      "w": 448,
+      "h": 312
+     }
+    }
+   ]
   },
   {
    "caption": "Convocation Ceremony 2022",
@@ -1364,7 +1871,16 @@
     "src": "img/gallery/1c1ac678-4275-4386-a537-ff824a42fc21.webp",
     "w": 448,
     "h": 263
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/975529c7-53c6-4420-a7f9-fbd730556b78.webp",
+      "w": 448,
+      "h": 263
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Bank Branch Audit",
@@ -1373,7 +1889,16 @@
     "w": 448,
     "h": 202
    },
-   "alt": "Speakers and office bearers in a group photo at the Bank Branch Audit seminar"
+   "alt": "Speakers and office bearers in a group photo at the Bank Branch Audit seminar",
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/e57c5d9d-2ae5-4659-8099-20f672ebc80f.webp",
+      "w": 448,
+      "h": 202
+     }
+    }
+   ]
   },
   {
    "caption": "GST Conference - News coverage for 10 & 11th Dec",
@@ -1389,7 +1914,72 @@
     "src": "img/gallery/8dd7c15e-dc82-4b11-89c8-fbeed2bf8c98.jpg",
     "w": 317,
     "h": 448
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/82374452-141a-4029-a9b3-95f53692982e.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/6c529765-c2ab-4369-bfee-cec6d500a998.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/7b529158-4cef-4ac7-8ce3-be458ce123e9.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/e5c5956f-cacd-4a80-97ce-3ac07c13c2f4.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/f8bd7056-0929-4a49-916b-b44794a57226.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/7adc355c-a24f-4810-a5b9-8f46f3dc4f86.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/fca33848-8113-4151-a3e5-8d2c3fcff229.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/5db762cf-e141-4ff4-ac65-156563428fa9.webp",
+      "w": 317,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c1b0dbc3-1f5b-42dc-94eb-ee7474faf66c.webp",
+      "w": 317,
+      "h": 448
+     }
+    }
+   ]
   },
   {
    "caption": "Badminton tournament for CA on 6.2.2021",
@@ -1397,7 +1987,37 @@
     "src": "img/gallery/c7057a9a-da17-4bdf-b4c6-1ba869b6b80d.jpg",
     "w": 960,
     "h": 640
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/077fcfe7-721d-41ab-95f0-1239933c80e3.webp",
+      "w": 960,
+      "h": 640
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/d4fb3af7-d067-4ace-a11b-07e4888c0beb.webp",
+      "w": 960,
+      "h": 640
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/423d20c6-020d-4d05-b1b7-c0bec3b8e1c2.webp",
+      "w": 960,
+      "h": 640
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/4b57c80e-80f5-436c-a8a0-27281abfdb1b.webp",
+      "w": 960,
+      "h": 640
+     }
+    }
+   ]
   },
   {
    "caption": "Cricket tournament for CA on 9.1.2021",
@@ -1413,7 +2033,37 @@
     "src": "img/gallery/2859a201-1b1f-4e03-81a2-1b1bb940e28a.jpg",
     "w": 677,
     "h": 960
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/4ff93ef2-f682-4264-99b6-72ed1869a1ad.webp",
+      "w": 677,
+      "h": 960
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/966f0f77-b557-41da-a43e-116431753d11.webp",
+      "w": 960,
+      "h": 539
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c5bb4a13-8c70-4d88-a392-779f64ae6469.webp",
+      "w": 960,
+      "h": 539
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/39f95d1b-d007-4599-aa2d-4e512868bf1a.webp",
+      "w": 960,
+      "h": 539
+     }
+    }
+   ]
   },
   {
    "caption": "17th karnataka state level conference on 23.1.2021",
@@ -1421,7 +2071,58 @@
     "src": "img/gallery/4f145f7f-c303-42bd-b6a0-1d11fe7bc40c.webp",
     "w": 960,
     "h": 640
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/6e76032a-991c-43a7-93bb-8cc50c3f6b2f.webp",
+      "w": 960,
+      "h": 539
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/10086f03-656a-45f8-b870-67351406df1b.webp",
+      "w": 960,
+      "h": 497
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/57c2c5b2-f692-4deb-bfad-66d0d738b170.webp",
+      "w": 960,
+      "h": 539
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c7212ccc-edad-4c50-a45b-57aab9032d64.webp",
+      "w": 960,
+      "h": 539
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/128d302b-1f03-417f-b6bb-19b4166e8b95.webp",
+      "w": 960,
+      "h": 539
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c61de944-0fef-46da-93b1-02bc48ddf109.webp",
+      "w": 960,
+      "h": 540
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0f37ea1b-90d0-400e-843e-d6c42d287b6f.webp",
+      "w": 960,
+      "h": 720
+     }
+    }
+   ]
   },
   {
    "caption": "72 nd Republic Day 2021",
@@ -1429,7 +2130,37 @@
     "src": "img/gallery/69b0e3a4-c62e-42b2-a4fb-7591776ba547.jpg",
     "w": 960,
     "h": 640
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/9a95b590-04d3-48d0-a7be-1ac74468e60a.webp",
+      "w": 960,
+      "h": 640
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/eb9a42ba-fcf2-4e49-805f-e67ef23ae7e8.webp",
+      "w": 960,
+      "h": 640
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/eb2fc65b-481b-4397-9405-cc6f489bd87b.webp",
+      "w": 960,
+      "h": 640
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/af90fa66-1bd0-4a9b-bd17-d141023ddc07.webp",
+      "w": 463,
+      "h": 593
+     }
+    }
+   ]
   },
   {
    "caption": "CA Women's conference on 23rd 24th Dec 2020",
@@ -1437,7 +2168,23 @@
     "src": "img/gallery/9148d574-fa23-4303-bede-9404d1cbb25a.jpg",
     "w": 230,
     "h": 448
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/be3e149f-ac92-499c-b9bd-94c7b8f06655.webp",
+      "w": 230,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2b6862ae-c137-4180-88ae-1efd399f54af.webp",
+      "w": 960,
+      "h": 706
+     }
+    }
+   ]
   },
   {
    "caption": "Kalaakruthi 2020 on 20.11.2020",
@@ -1445,7 +2192,37 @@
     "src": "img/gallery/09eff1b2-6f4f-4b56-80b4-d352a3462359.jpg",
     "w": 317,
     "h": 448
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/69757897-a6aa-4106-8fed-4c932f42c6b3.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/b75d65ab-f2bc-43d1-ab64-77f4f687ead8.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/a6e193ae-d8b3-4e76-9b98-211dced8f26d.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/1ff27b5e-3a8c-4f63-8df8-572e1dde16c7.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "Campus Placement Orientation Programme for Newly Qualified Chartered Accountants",
@@ -1453,7 +2230,58 @@
     "src": "img/gallery/1d5ff4ed-b27e-4deb-bc6b-639ef1df3364.webp",
     "w": 448,
     "h": 264
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/b21cae94-1170-4cb9-a8e2-b34d7de736fc.webp",
+      "w": 400,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/f4756e27-ce1f-4fe6-b994-7307c1048de0.webp",
+      "w": 419,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/a1a5a558-7216-4810-be20-eb7bec9cfff9.webp",
+      "w": 364,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/b9f11a56-c758-4c13-954f-744386dcf059.webp",
+      "w": 359,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/3756af4b-a52c-40d7-b7a4-a06f8fffd0b7.webp",
+      "w": 393,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2cdafba8-e346-46ae-b761-a2b09bb66bff.webp",
+      "w": 431,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/543a1c94-1f71-450e-ae64-986f6aac2e3f.webp",
+      "w": 448,
+      "h": 264
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Bank Branch Audit",
@@ -1462,7 +2290,23 @@
     "w": 448,
     "h": 204
    },
-   "alt": "Speakers and office bearers at the lamp lighting of the One Day Seminar on Bank Branch Audit"
+   "alt": "Speakers and office bearers at the lamp lighting of the One Day Seminar on Bank Branch Audit",
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/b2df26e4-4d2c-4fc1-bc61-244395fa3d8d.webp",
+      "w": 448,
+      "h": 204
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/73de79fd-a493-44df-858a-6b528e989a66.webp",
+      "w": 448,
+      "h": 254
+     }
+    }
+   ]
   },
   {
    "caption": "Vaccination Drive for Senior CA Members at Vikram Hospital",
@@ -1470,7 +2314,30 @@
     "src": "img/gallery/c9b5ce80-a17b-4e4c-8bbf-b38531d24354.webp",
     "w": 432,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/fdcb6daf-1677-4273-8f26-4eea0a9390f9.webp",
+      "w": 339,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/caf99ce2-bd7c-4d1c-bd90-96b1acfbb620.webp",
+      "w": 310,
+      "h": 448
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/00285e67-b51f-48dc-9d6e-eb216f66ce51.webp",
+      "w": 432,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Clause by Clause Discussion Union Budget 2020",
@@ -1478,7 +2345,16 @@
     "src": "img/gallery/2bda87d2-2c1f-43a4-a37e-383d4cddb48b.jpg",
     "w": 960,
     "h": 640
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/15442453-8648-4f27-a895-873102033e36.webp",
+      "w": 960,
+      "h": 640
+     }
+    }
+   ]
   },
   {
    "caption": "Best Branch Award 2020",
@@ -1494,7 +2370,72 @@
     "src": "img/gallery/9ffe17d5-20bf-440a-ab25-af46dc161a4c.jpg",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/ce5378b8-70a5-4e1f-95c1-ae9749269e6a.webp",
+      "w": 448,
+      "h": 252
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/7a9c4ab5-0dfc-4e8c-a233-a70d45465428.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/457c6782-9733-49da-8182-7cea1b542dbf.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/28f78f64-15df-4eb2-8734-f088bf8c6b70.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c957d683-8c35-4eab-9144-e1c8ca28a3f8.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/802d3ee1-6a15-413d-8de1-a8407d7d539d.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/f7ec6849-7dd6-4e00-867c-24023cb84992.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/af23384b-21b9-4480-9b48-47e423fc5d79.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/26649b80-9a82-4ceb-9c6b-5b41407d2eaa.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "Inaugaration of ITTLab and Members Launge",
@@ -1510,7 +2451,30 @@
     "src": "img/gallery/78aea00d-596c-4249-bb32-2b3e0a0e0766.jpg",
     "w": 299,
     "h": 448
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/5bc91846-02a0-4b4d-8c34-67915c12bf6a.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9f20506b-902e-439c-9d26-809834c3e709.webp",
+      "w": 448,
+      "h": 315
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8a335323-7e2a-4a3c-a5e2-ba2c9e0acb39.webp",
+      "w": 299,
+      "h": 448
+     }
+    }
+   ]
   },
   {
    "caption": "VISHARADA Three Day Workshop on Transfer Pricing - Case Studies & Practical Issues",
@@ -1518,7 +2482,37 @@
     "src": "img/gallery/d1b7508f-97c0-4a83-9e17-6565cc7f6fdc.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/aeee6055-03ef-4575-aee3-f0efb1907a14.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/5eb1970d-199d-4cb2-90bf-920447cc16bb.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/909e8ecc-60b3-4c43-a8b8-3ce774889b9e.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/1749b348-9467-4214-a293-4cd0b7c70bb1.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA One Day Seminar on Search, Survey & Settlement Commission",
@@ -1526,7 +2520,44 @@
     "src": "img/gallery/fbe0dc94-ed38-4042-b6ff-a41237acf0ee.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/adbe4c38-9338-4b11-b472-7e0725debc40.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8fd74b11-51c6-4de7-80eb-9450f7a51615.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/089da621-1736-4caf-96e1-c051e5bcd049.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/f8e0b3cf-f91d-4955-96e2-5cad88533c9a.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/a0c1ea19-4fb3-42a5-b0de-dd4b97411041.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Teachers Day & Centenary Meet Celebration - 2019",
@@ -1534,7 +2565,37 @@
     "src": "img/gallery/93d66fcc-45de-447b-b321-dd493455c1eb.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/54c366fa-cb27-42b4-868c-06b59f2bb9a7.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/1d4dddc5-4aba-46c2-a923-047a0bca013c.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c31a38bc-0610-464e-bcd6-f1e869bd7a81.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0cc22fd4-34fc-4bf6-828e-8c860f38f66d.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "VISHARADA Half Day Workshop on New simplified GST Returns Formats under the GST Law..",
@@ -1542,7 +2603,30 @@
     "src": "img/gallery/59ee5809-4613-4842-80b6-f0be964827f7.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/228690b4-293b-419e-9f6a-4077df602242.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9aadf12c-2b17-434f-8606-015b3733c6d3.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8d2ae6dc-a6e3-4379-a168-9bd0ed97a0ab.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "VISHARADA Half Day Workshop on New simplified GST Returns Formats under the GST Law",
@@ -1558,7 +2642,37 @@
     "src": "img/gallery/acdfd0a4-1934-4bdb-a411-ce9e7844c043.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/1ceef31f-7ebf-4a5c-9861-e23a494e27d0.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ee99d49b-6065-48a5-837f-07f6bcdc613a.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/5891f00b-f0cd-494a-9577-1522251bba3e.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/78f49b91-4e90-4396-ab78-4ca10427a82e.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA Half Day Seminar on Practical Issues in Capital Gains Loss Cases & Tips for Planning",
@@ -1566,7 +2680,37 @@
     "src": "img/gallery/18ea8c59-1708-4ebb-a169-509e922f4d92.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a6d8a16d-86ae-4717-888c-2d5584a17d11.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2bd83a27-7a31-4ecf-93ac-9bf536c5f1d1.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ea48c22c-8d94-4127-851c-d410efe850ae.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/f40d36bd-ba2c-4d45-bab7-324f0b4ca1e1.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Cricket Tournament for Chartered Accountants On the occasion of 73rd Independence Day Celebration dt. 11th August 2019 BEL Ground, Vidyaranyapura Road",
@@ -1574,7 +2718,44 @@
     "src": "img/gallery/0472be58-e280-4d88-bf84-7a59614b5c1b.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/500c43f7-00d6-4716-8735-2afb9eec0be4.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9c29e450-710f-4196-83a3-b75f7ca37edb.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2c9de51a-a393-4d69-920c-ca47aa61dc3e.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/83644a21-d02a-4585-bdc9-e1598ce6698e.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/76225137-7ecd-47f6-86bf-75934ede08dc.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "73rd Independence Day Celebration & VIDWATH SABHA Half Day Seminar on CA Practice Development",
@@ -1582,7 +2763,37 @@
     "src": "img/gallery/2598430a-aa64-49b5-b7d8-61a49d747cf6.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/7d596a05-d9cd-44f8-80ba-5474e0eba13c.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/3ac3cca0-f43a-43b1-bcc6-915f9bb87296.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2901e620-dd84-40e8-a8ed-0852921e57b9.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/507f3d4a-1544-44e5-ae9d-165fcf954880.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA One Day Seminar on Labour Law",
@@ -1598,7 +2809,30 @@
     "src": "img/gallery/4c038b27-c8b2-41b4-a096-bcd4c179c49b.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/4157a552-38f6-49b1-a3d1-f18099202198.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/fc86c258-886d-4575-b125-654b57de061a.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/8c2695c5-e20c-4706-84c4-614e8e87d8c8.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Union Financial Budget and Audit under GST ACT",
@@ -1606,7 +2840,23 @@
     "src": "img/gallery/a8bb35e8-739f-48d2-bd94-3249550ae9ce.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a89f1fd8-a7f3-42b9-ba49-6f98a72c23f9.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/1b79c10c-791d-4e74-8428-dd6f4177ef86.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "CHARCHA GOSHTI Clause by Clause Discussion on Union Budget 2019 - INDIRECT TAXES & DIRECT TAXES",
@@ -1614,7 +2864,30 @@
     "src": "img/gallery/b8cc3424-547c-4eb8-9d35-12034a9466e5.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/9d9de5d6-f718-4c2d-864f-69b88861b041.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/409a1c31-104b-4aad-a180-430698e10df7.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c4b00121-e77b-4fbe-919a-667626f7f03b.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "An Awareness Programme on Analysis of Union Budget 2019",
@@ -1622,7 +2895,51 @@
     "src": "img/gallery/e28f065e-7e5d-4eb2-93f9-4741f91f7df6.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/84208b42-d1b5-4c67-a98d-e73e861f1083.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/cc33ffe4-914a-4e66-b392-0e6eba42096f.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/3b440912-9849-4699-95fc-14e3a307ead9.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/286c0947-6e3d-46b6-b1fd-2b4daf2aa191.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9b890609-6628-4285-85b0-d534b648dd85.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/b2dd7816-d4b9-48f1-b653-bfa54da0b071.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "VISHARADA Two Days' Workshop on Co-operative Societies",
@@ -1630,7 +2947,30 @@
     "src": "img/gallery/653c5e85-dcf2-4024-8a25-46f68eeb7f33.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/5ad8b0c2-698b-4210-a791-2e32fbbf1374.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9aad9316-83a5-4053-abb0-ffd6556f7999.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2253da89-5859-416e-9120-6b9397c1b15f.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "TARKA SABHA One Day Seminar on International Taxation",
@@ -1638,7 +2978,37 @@
     "src": "img/gallery/269ef1f5-20da-48a2-9178-6e779a672943.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/97dbb526-220f-4b46-ae99-1ca5e6a2fd09.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/46a8898b-56f7-4038-a036-fc7741dcd77f.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9245c38c-7d69-4d36-b5d3-68405e59f07a.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/948ee20f-2c65-4667-9d90-68f35f9dc7f1.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "TARKA SABHA One Day Seminar on Annual Returns & GST Audit",
@@ -1646,7 +3016,37 @@
     "src": "img/gallery/4e39acd8-c52c-4b76-b33a-da3fec4fb3db.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/30d0f70a-fb24-49a7-90d2-d1fe1186440e.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/46a81051-652f-4dc0-8637-8eb30f77387c.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/fa206939-6986-455b-9594-c3b9150f24d3.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ddbdb54d-8a96-44c5-be0e-ec5daf0e3895.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "INTERNATIONAL YOGA DAY",
@@ -1654,7 +3054,37 @@
     "src": "img/gallery/a52336d6-8e14-4d16-aad1-e9a293fa151a.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a398c87f-e6a6-4163-8fdc-565ab284df46.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/988e87c7-f6ee-415d-b2a8-2bbbc5c95224.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/02d6387c-1fb2-4e6a-abb2-4cda0f9dce35.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/890e8784-213f-4b0a-acd9-5f0ff3caa559.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Chartered Accountants' Day Celebration",
@@ -1662,7 +3092,30 @@
     "src": "img/gallery/5a43e312-3704-4bf1-8c03-256a224459f0.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/8dd63b81-7fc0-4d0e-8011-2cba9cd14fcb.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/e8cf7a6e-c0e2-4505-80a1-84534eee8745.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/67a63a88-14f6-470f-bb45-f54662c3f0ad.webp",
+      "w": 1024,
+      "h": 768
+     }
+    }
+   ]
   },
   {
    "caption": "Samartha SLC 2019",
@@ -1670,7 +3123,65 @@
     "src": "img/gallery/a794409b-ec22-4b99-b1fe-6836b524c715.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/3019df26-c72f-462a-a1f8-a292fcc8f413.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/4074eac3-104d-40c2-9d79-e4327f9cb31a.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0f4b6698-0e64-466d-9c6c-2f0378cb85b3.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/722c2cf9-989a-4947-b156-f4688fa84b9b.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/403c6b71-5403-414d-84d2-798aa1c9c011.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/cc6878bc-758e-4c47-8dfb-25634f79d289.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/7f39bd21-ccf6-4947-ad59-add340fca235.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/5581755f-f1b4-4be0-82c1-0cdd6bb5625b.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA One Day Seminar on Changes in Audit Report and Companies Act.",
@@ -1678,7 +3189,37 @@
     "src": "img/gallery/dc093b5f-851e-4d82-9089-12ac1a2ea2c2.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/1c423808-60aa-48d7-97ea-eecbd24b140e.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2ff1c196-144b-4149-b558-ea14a9e8cc35.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/1d849006-7f2f-41cb-ba2e-8caabb502532.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/2ee4d581-26e9-4da9-b148-057d6d22d626.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA - One Day Seminar on Annual Returns GSTR 9 & Annual Audit 9C",
@@ -1687,7 +3228,23 @@
     "w": 448,
     "h": 336
    },
-   "alt": "Lamp lighting on stage at the Vidwath Sabha seminar on annual returns and GSTR 9"
+   "alt": "Lamp lighting on stage at the Vidwath Sabha seminar on annual returns and GSTR 9",
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/845ecdbb-45f6-4081-86a6-822c8736d184.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/52c08613-90be-4065-a68d-9a8aacb39d6e.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Half a day Awareness Programme on UDIN.",
@@ -1695,7 +3252,44 @@
     "src": "img/gallery/7015e7e1-c32e-4dbc-853f-7ccc1944a9a7.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/7ac12f41-95e2-4dc3-8122-cfabd18c1f97.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0dd2d837-d28f-404e-aae0-2e4ee0fea57b.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/aba492c3-6882-4208-a69c-013fb23d40e5.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/6af3a429-402a-49c5-aea3-f6c48b8523f0.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/bcaa7b75-2534-4c18-99d5-4d106c06bb5a.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "5th Annual Regional Residential Course on International Taxation.",
@@ -1703,7 +3297,51 @@
     "src": "img/gallery/9776a78c-4378-4d02-b16f-f810c96e9a59.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a3be7916-54a5-4247-a9e4-f742dbaa068d.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c30ad319-f601-4ee9-9017-5d73f304dc04.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/457f6a2b-5cd5-480a-aac5-38fb0f2aa5b0.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/83d40df3-2e7e-4f3c-a21b-ad0da55d1bc2.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/e1864706-7fa2-43c1-9d4b-ee932a4da9c9.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/969fc2a0-ab8f-45ff-bf8f-e9d512afa6fc.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA One Day Seminar on Recent Changes in GST impacting Real Estate Industry",
@@ -1711,7 +3349,30 @@
     "src": "img/gallery/6dfb658f-48e2-4fe3-b75a-9ce9b1ce73b3.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/939c9345-33ac-4bd1-a6eb-1082fdd280a6.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/049b9565-ee3e-45d7-8e42-9e773ca01683.webp",
+      "w": 1400,
+      "h": 933
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0230a40d-4477-4bd9-88f9-d950978550ca.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "VIDWATH SABHA One Day Seminar on Labour Law.",
@@ -1728,7 +3389,30 @@
     "w": 448,
     "h": 336
    },
-   "alt": "A second photo of the lamp lighting at the Vidwath Sabha GSTR 9 seminar"
+   "alt": "A second photo of the lamp lighting at the Vidwath Sabha GSTR 9 seminar",
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/61a1ad19-23ed-468f-bdf5-0f2221cd1e0f.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/9f9b3e40-b19c-487c-9ad7-b6338a5e1936.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/e0dc341e-c9f6-420d-a568-63a621534ac6.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "MANTHANA - Half day Seminar on Audit Quality Issues and Indicators.",
@@ -1736,7 +3420,44 @@
     "src": "img/gallery/d81d7c9e-6316-4b59-ad5b-ef07c68f06fc.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/5f47edb2-8dbb-4d45-a39b-7d8aea32200a.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c300fb7c-f6e8-44ba-b7d0-00a3ad511798.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/954bacd6-9479-415b-b4db-a6b90b410dba.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/a8f39acb-674a-4087-81ac-c76a07c5b4e9.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/33bcfe63-5e8b-41df-8410-6ff4460a1ebb.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Inaugration Additional ITT Classrooms.",
@@ -1744,7 +3465,37 @@
     "src": "img/gallery/eb8d4c21-307a-4de9-92ab-dba0c0d67cdf.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/551b77e1-f9a8-4586-9a4c-e286c5de0482.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/797be76e-c7d9-46fe-b3a7-a320fd73e5cf.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/f1626a3a-5ac2-4179-9dc1-a67396ff4800.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/0ec965e7-53e2-4961-b508-6945d165b8e5.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Half day Seminar on Income Tax aspects relating to Co-operative Society at TDCAA Premises",
@@ -1752,7 +3503,37 @@
     "src": "img/gallery/b0fda44c-4a3f-4a86-af63-adba7075b57d.webp",
     "w": 412,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/c09d378f-2224-43c7-9a53-6df3bc7701a2.webp",
+      "w": 864,
+      "h": 1152
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/b39b4f48-3c5e-4967-99ed-0cccb39725d2.webp",
+      "w": 1152,
+      "h": 864
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/adce958e-f141-4ba2-9200-d4ce2bdf82d4.webp",
+      "w": 1152,
+      "h": 864
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/203a9ea0-f3a6-4b38-9614-a5beab4a822e.webp",
+      "w": 412,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Investor Awareness Programme",
@@ -1760,7 +3541,37 @@
     "src": "img/gallery/1f8e77f7-eeae-412b-9f73-ff71acdc413f.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/47354e43-0978-470b-80e7-119c16ac7f8a.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ef35cabe-0245-41c6-bb0b-ec57f2b132b1.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/92773719-8add-4079-8d99-945c15c081ea.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ae2791e4-103a-4170-a335-872ab24a7119.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "One Day Seminar on Bank Branch Audit.",
@@ -1768,7 +3579,37 @@
     "src": "img/gallery/74522343-79fa-428f-a9ec-5e2469a70564.webp",
     "w": 448,
     "h": 299
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/bf416bda-fa3f-413f-9d39-383a965466cc.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/ce684743-dc9b-4a9e-b19e-970cb2da3b73.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/4a625929-7750-4af6-9ef3-038308141714.webp",
+      "w": 448,
+      "h": 299
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/4b0357f3-2e71-47ba-9266-95385ace9827.webp",
+      "w": 448,
+      "h": 299
+     }
+    }
+   ]
   },
   {
    "caption": "Manthana - Half day Seminar on TDS & Interaction with TDS Officials",
@@ -1776,7 +3617,30 @@
     "src": "img/gallery/b468459b-5e02-453a-b8dd-93d7e8947c8e.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/fc25ac62-491e-474c-b8b7-cc17091b11db.webp",
+      "w": 1400,
+      "h": 1050
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c331c319-3ee9-491d-9c95-5c9195d4125b.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/c87e7c7f-bb5c-4960-a762-ecaa35cc9473.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Half Day Seminar on \"How to Face CA Exams\"",
@@ -1784,7 +3648,30 @@
     "src": "img/gallery/bfac0f38-f3e8-4016-99b3-74c187e635f6.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/1c9d2160-4d81-4eeb-aff7-e31dcb1bce47.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/598080f3-c92a-4aab-ba39-23b7c5540eb1.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/4437704e-d294-4699-a30b-bf81942d5659.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Five Days Workshop on Bank Branch Audit",
@@ -1792,7 +3679,37 @@
     "src": "img/gallery/2d3d042a-a3a4-4d20-a69d-6756db350d6d.webp",
     "w": 448,
     "h": 336
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/a1df7589-7733-4e62-bdd5-1a2b305657a3.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/1ba6b9ba-a460-41de-ae4d-7b6bb1ab4c13.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/523efa94-cb9d-468f-9c2a-56a3b666e4a4.webp",
+      "w": 448,
+      "h": 336
+     }
+    },
+    {
+     "image": {
+      "src": "img/gallery/77e07d35-ff3a-4805-ac4c-3530e0d8d28b.webp",
+      "w": 448,
+      "h": 336
+     }
+    }
+   ]
   },
   {
    "caption": "Career Counseling Program",
@@ -1800,7 +3717,16 @@
     "src": "img/gallery/61ac13e3-5092-440e-9eeb-7afe103d76a2.webp",
     "w": 1152,
     "h": 528
-   }
+   },
+   "photos": [
+    {
+     "image": {
+      "src": "img/gallery/bddd0ff9-c881-4678-bee6-3e4a0b8050b5.webp",
+      "w": 540,
+      "h": 674
+     }
+    }
+   ]
   }
  ],
  "media": [
@@ -2458,7 +4384,7 @@
    {
     "tag": "Growth",
     "title": "The largest branch of ICAI",
-    "text": "From an initial membership of 110, the branch has grown into a community of over 20,000 members and more than 40,000 Chartered Accountancy students. It works under the Southern India Regional Council (SIRC), Chennai."
+    "text": "From an initial membership of 110, the branch has grown into a community of over 23,000 members and more than 40,000 Chartered Accountancy students. It works under the Southern India Regional Council (SIRC), Chennai."
    },
    {
     "tag": "Learning",

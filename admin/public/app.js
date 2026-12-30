@@ -350,8 +350,54 @@ function editor(f, v, id, bare) {
       return { el: h('div', {}, box, h('button', { class: 'btn sm', type: 'button', id, onclick: () => add('').focus() }, 'Add a line')), get: () => rows.map((r) => r.i.value) }
     }
     case 'rows': return rowsEditor(f, v, id)
+    case 'photos': return photosEditor(f, v, id)
   }
   throw new Error(f.type)
+}
+
+// The photos of a gallery album: pick many at once, each gets a box for what it shows
+function photosEditor(f, v, id) {
+  const grid = h('div', { class: 'photos' })
+  let items = []
+  const count = h('span', { class: 'muted' })
+  const redraw = () => { grid.replaceChildren(...items.map((x) => x.el)); count.textContent = `${items.length} ${items.length === 1 ? 'photo' : 'photos'}` }
+  const move = (x, by) => {
+    const i = items.indexOf(x)
+    if (!items[i + by]) return
+    items.splice(i + by, 0, items.splice(i, 1)[0])
+    redraw(); touch()
+  }
+  const add = (d) => {
+    const alt = h('input', { value: d.alt || '', maxlength: 250, placeholder: 'What the photo shows', 'aria-label': 'What the photo shows', oninput: touch })
+    const x = { image: d.image, alt }
+    x.el = h('figure', { class: 'ph' }, h('img', { src: d.image.src, alt: '' }), alt,
+      h('div', { class: 'ph-acts' },
+        h('button', { class: 'x', type: 'button', title: 'Move earlier', 'aria-label': 'Move this photo earlier', onclick: () => move(x, -1) }, '\u2190'),
+        h('button', { class: 'x', type: 'button', title: 'Move later', 'aria-label': 'Move this photo later', onclick: () => move(x, 1) }, '\u2192'),
+        h('button', { class: 'x', type: 'button', title: 'Remove', 'aria-label': 'Remove this photo', onclick: () => { items = items.filter((y) => y !== x); redraw(); touch() } }, '\u2715')))
+    items.push(x)
+  }
+  ;(v || []).forEach(add)
+  redraw()
+  const upload = busy(async () => {
+    const input = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true })
+    const files = await new Promise((ok) => { input.onchange = () => ok([...input.files]); input.click() })
+    if (!files.length) return
+    let done = 0
+    try {
+      for (const file of files) {
+        toast(`Uploading photo ${done + 1} of ${files.length}`)
+        add({ image: (await send('picture', file, 1400)).image })
+        done++
+        redraw()
+      }
+      toast(`${done} ${done === 1 ? 'photo' : 'photos'} added. Save to keep them.`)
+    } catch (e) {
+      toast(`${done} of ${files.length} photos added, then it stopped. ${e.message}`, true)
+    }
+    touch()
+  })
+  return { el: h('div', {}, grid, h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', id, onclick: upload }, 'Add photos'), count)), get: () => items.map((x) => ({ image: x.image, alt: x.alt.value })) }
 }
 
 function pageEditor(f, v, common) {
