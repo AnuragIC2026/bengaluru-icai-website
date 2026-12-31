@@ -388,7 +388,7 @@ function editor(f, v, id, bare) {
         i.value = r.link
         touch()
         showDet()
-        toast(savedText(what, r))
+        toast(savedText(what, r) + (r.removed ? ' Files attached inside it, or links to files on someone\'s computer, were taken out.' : ''))
       }) }, bare ? 'File' : 'Upload a PDF or PowerPoint')
       showDet()
       return { el: h('div', { class: 'linkbox' }, i, up, det), get: () => i.value }

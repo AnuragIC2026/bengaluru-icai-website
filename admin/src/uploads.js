@@ -118,16 +118,46 @@ async function finish(tmp, buf, kind, { optimizer = '', tool = '', details = {} 
 }
 
 export async function savePdf(tmp, dir, { clamscan = '', optimizer = '', tool = '', details = {} } = {}) {
-  const buf = await fs.readFile(tmp)
+  let buf = await fs.readFile(tmp)
   if (!looksWhole(buf, 'pdf')) throw bad('That is not a complete PDF file. Save it as a PDF and try again.')
-  // Newsletters and reports never need these. "#4a" style spellings of the same words are undone first.
+  // A quick look first. "#4a" style spellings of the same words are undone. This alone is not enough: names
+  // packed inside compressed object streams do not show here, so the full check below always runs too.
   const raw = buf.toString('latin1').replace(/#([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
-  if (/\/(JavaScript|JS|Launch|EmbeddedFile|RichMedia)\b(?![\w-])/.test(raw.replace(/stream\r?\n[\s\S]*?endstream/g, ''))) throw bad('This PDF has scripts or files hidden inside it, so it was refused. Print it to a new PDF and upload that one.')
+  if (/\/(JavaScript|JS|Launch|RichMedia)\b(?![\w-])/.test(raw.replace(/stream\r?\n[\s\S]*?endstream/g, ''))) throw bad('This PDF has scripts inside it, so it was refused. Print it to a new PDF and upload that one.')
+  // The full check opens the PDF and looks at every object in it. If it cannot run, the upload is refused:
+  // a PDF that was not checked never goes on the website.
+  if (!tool) throw later('PDF checking is not set up on this server yet.')
+  let removed = ''
+  const verdict = async (file) => {
+    try {
+      await run('python3', [tool, 'check-pdf', file], { timeout: 180_000, maxBuffer: 2 ** 20 })
+      return 0
+    } catch (e) {
+      if (e.code === 3) throw bad(String(e.stdout).trim() || 'This PDF was refused.')
+      if (e.code === 4) return 4
+      throw later('The PDF could not be checked. Please try again in a few minutes.')
+    }
+  }
+  if ((await verdict(tmp)) === 4) {
+    // Attached files (often a chart's Excel sheet from Word) are taken out, then the result is checked again
+    const out = `${tmp}.stripped`
+    try {
+      await run('python3', [tool, 'strip-pdf', tmp, out], { timeout: 180_000, maxBuffer: 2 ** 20 })
+      if ((await verdict(out)) !== 0) throw bad('This PDF has files attached inside it that could not be taken out. Print it to a new PDF and upload that one.')
+      buf = await fs.readFile(out)
+      removed = 'attached files'   // or links to files on someone's computer
+    } catch (e) {
+      if (e.status) throw e
+      throw later('The PDF could not be cleaned. Please try again in a few minutes.')
+    } finally {
+      await fs.rm(out, { force: true })
+    }
+  }
   await scan(tmp, clamscan)
   const out = await finish(tmp, buf, 'pdf', { optimizer, tool, details })
   const name = newName(details.slug, 'pdf')
   await fs.writeFile(path.join(dir, name), out, { mode: 0o644 })
-  return { name, bytes: out.length, before: buf.length, link: `media/${name}` }
+  return { name, bytes: out.length, before: (await fs.stat(tmp)).size, link: `media/${name}`, removed }
 }
 
 // PowerPoint (.pptx) only: the old .ppt and the macro kinds (.pptm, .ppsm) are refused.

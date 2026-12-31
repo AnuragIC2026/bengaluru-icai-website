@@ -109,6 +109,21 @@ Nothing large goes on the site as it was sent.
 - **Old files** from the old site went through the same script before upload (see above).
 - Fixed 31 Dec 2026: the admin keeps uploads under names with no extension while it works on them, and the optimizer chose PDF or PowerPoint by extension, so admin PDFs were saved as sent. It now goes by the file's first bytes, and the test uses a file with no extension.
 
+### Keeping harmful files out (31 Dec 2026)
+
+No check can promise that nothing harmful ever gets through, so there are layers:
+
+1. **Only three kinds of file.** Pictures (JPG, PNG, WebP), PDFs and PowerPoint (.pptx). Everything else is refused, SVG included (it can carry scripts). The file's first bytes decide, not its name.
+2. **Pictures are rebuilt, not checked.** Sharp decodes the pixels and writes a new WebP. Nothing hidden in the original (scripts, PHP, extra data) survives, because none of the original bytes are kept.
+3. **PDFs are opened and every object is looked at** (`tools/file_details.py check-pdf`, with pikepdf), including objects packed inside compressed object streams and dictionaries written inside other objects. Refused: JavaScript, XFA forms, Launch, SubmitForm, ImportData, GoToR and GoToE actions, media and 3D, links starting `javascript:`, `vbscript:` or `data:`, password protected and damaged files. Taken out automatically, with the pages untouched: attached files (Word often attaches a chart's Excel sheet) and links to files on someone's computer or network share (`file:///C:/Users/...`, `\\server\...`). Content Credentials (C2PA) records from Adobe and Canva stay: they are signed data, not code. If the checker cannot run, the PDF is refused (503): an unchecked PDF never reaches the website.
+   - The quick text search that came before misses names inside compressed object streams; a test PDF with JavaScript packed that way got through it. The full check catches it, and the tests now use PDFs built that way.
+4. **PowerPoints** are refused if they hold macros, ActiveX, inserted objects or links that run something (see above).
+5. **Virus scan** with ClamAV when `CLAMSCAN` is set in the env file. It is off until it is installed. ClamAV knows known malware; the checks above stop the kinds of content that can run at all, known or new.
+6. **Nothing uploaded is ever run.** Files are stored under new names with fixed types (`media/` sends only `.webp`, `.pdf` and `.pptx`, with `nosniff`), the server has no PHP, the admin runs as its own user under a locked down systemd unit, and Ghostscript runs in its safe mode.
+7. **Only staff can upload**, with two-step login on the live server. The likeliest way in is a staff member uploading something they were sent by email, which is what the checks are for.
+
+All 565 old PDFs pass the full check: none refused; 5 newsletters had something taken out (one an attached Excel 97 sheet from Word, checked with olevba: no macros; four had links to files on the author's own computer, one to a network share). The compressed set on `D:\ICAI New` (zips 41, 42, 46, 48 and 49) and `deploy/old-files-compressed.sha256` carry the cleaned copies. The earlier text search check of 30 Dec had missed these because of the object stream gap.
+
 ### Search details (optional, on every upload)
 
 When a file is picked, the admin asks for search details. Every box can be left empty.

@@ -3,6 +3,11 @@
 into PDF and PowerPoint files, where Google, answer engines and PDF readers look for them.
 
 Use:
+  python3 tools/file_details.py check-pdf <file>
+      exit 0 when the PDF holds nothing that can run; exit 3 and one line on stdout saying why not;
+      exit 4 when it only has attached files or links to local files, which strip-pdf takes out
+  python3 tools/file_details.py strip-pdf <in> <out>
+      takes attached files out of a PDF (Content Credentials, C2PA, stay: they are only a signed record of who made it)
   python3 tools/file_details.py check-pptx <file>
       exit 0 when the file is a plain PowerPoint; exit 3 and one line on stdout saying why not
   python3 tools/file_details.py write <in> <out> <details.json>
@@ -56,6 +61,119 @@ def check_pptx(path):
                     if re.match(r'(?i)(javascript|vbscript|data|file|ms-\w+):|\\\\', t):
                         return 'This PowerPoint has a link that would run something or open a file on the reader\'s computer, so it was refused.'
     return ''
+
+
+# PDF actions that run code, open other files or programs, or send data somewhere
+BAD_ACTIONS = {'/JavaScript', '/Launch', '/ImportData', '/SubmitForm', '/GoToE', '/GoToR', '/Rendition', '/RichMediaExecute', '/Movie', '/Sound', '/GoTo3DView'}
+BAD_KEYS = {'/JS', '/JavaScript', '/RichMedia', '/XFA'}
+FILE_KEYS = {'/EmbeddedFile', '/EmbeddedFiles', '/EF'}
+ATTACH = 'attached'
+
+
+def local_link(uri):
+    """A link to a file on someone's computer or network share (file:, smb:, \\\\server). Readers may open it, or
+    send the reader's Windows login to that server. In old newsletters these are slips, like file:///C:/Users/..."""
+    return bool(re.match(r'(?i)\s*(file|smb):|\s*\\\\', str(uri)))
+
+
+def is_c2pa(d):
+    """Content Credentials (C2PA): a signed record of how the file was made, added by Adobe and Canva exports. Data, not code."""
+    return str(d.get('/AFRelationship', '')) == '/C2PA_Manifest' or 'c2pa' in str(d.get('/Subtype', '')).lower()
+
+
+def every_dict(pdf):
+    """Every dictionary in the file: each numbered object, and the dictionaries written inside them
+    (a link's action usually sits inside the link, not as an object of its own)."""
+    import pikepdf
+    for obj in pdf.objects:
+        todo = [obj.stream_dict if isinstance(obj, pikepdf.Stream) else obj]
+        seen = 0
+        while todo:
+            o = todo.pop()
+            seen += 1
+            if seen > 100_000:
+                break
+            if isinstance(o, pikepdf.Dictionary):
+                yield o
+                kids = o.values()
+            elif isinstance(o, pikepdf.Array):
+                kids = o
+            else:
+                continue
+            for k in kids:
+                if isinstance(k, (pikepdf.Dictionary, pikepdf.Array)) and not k.is_indirect:
+                    todo.append(k)
+
+
+def check_pdf(path):
+    """Opens the PDF properly, compressed object streams included, and looks at every object in it.
+    A plain text search misses names packed inside object streams, which most PDFs made since 2010 use.
+    Gives '' (fine), ATTACH (only attached files, which strip_pdf removes) or the reason it is refused."""
+    import pikepdf
+    try:
+        pdf = pikepdf.open(path)
+    except pikepdf.PasswordError:
+        return 'This PDF needs a password to open, so it cannot be checked. Upload a copy without a password.'
+    except Exception:
+        return 'This PDF is damaged and could not be read. Print it to a new PDF and upload that one.'
+    attached = False
+    with pdf:
+        if len(pdf.pages) == 0:
+            return 'This PDF has no pages.'
+        if len(pdf.objects) > 2_000_000:
+            return 'This PDF is far too complex, so it was refused.'
+        for d in every_dict(pdf):
+            keys = set(d.keys())
+            if keys & BAD_KEYS:
+                if '/XFA' in keys:
+                    return 'This PDF is an XFA form, which can run code, so it was refused. Print it to a new PDF and upload that one.'
+                return 'This PDF has scripts inside it, so it was refused. Print it to a new PDF and upload that one.'
+            act = str(d.get('/S', ''))
+            if act in BAD_ACTIONS:
+                return 'This PDF has an action that runs something, opens another file or sends data, so it was refused. Print it to a new PDF and upload that one.'
+            if act == '/URI':
+                uri = str(d.get('/URI', '')).strip().lower()
+                if re.match(r'(javascript|vbscript|data|ms-[a-z-]+):', uri):
+                    return 'This PDF has a link that would run something on the reader\'s computer, so it was refused.'
+                if local_link(uri):
+                    attached = True   # usually a slip by the author; strip_pdf empties the link
+            sub = str(d.get('/Subtype', ''))
+            if sub in ('/Screen', '/RichMedia', '/Movie', '/Sound', '/3D'):
+                return 'This PDF has media or 3D content inside it, so it was refused. Print it to a new PDF and upload that one.'
+            if not is_c2pa(d) and (keys & FILE_KEYS or str(d.get('/Type', '')) == '/EmbeddedFile' or sub == '/FileAttachment'):
+                attached = True
+    return ATTACH if attached else ''
+
+
+def strip_pdf(src, dst):
+    """Takes attached files out: the attachments list, paperclip notes on pages, and files linked to the
+    document or its pages (/AF). C2PA records stay. The pages themselves are not touched."""
+    import pikepdf
+    with pikepdf.open(src) as pdf:
+        names = pdf.Root.get('/Names')
+        if names is not None and '/EmbeddedFiles' in names:
+            del names['/EmbeddedFiles']
+        def keep_af(holder):
+            if '/AF' in holder:
+                kept = [f for f in holder.AF if is_c2pa(f)]
+                if kept:
+                    holder.AF = pikepdf.Array(kept)
+                else:
+                    del holder['/AF']
+        keep_af(pdf.Root)
+        for page in pdf.pages:
+            keep_af(page.obj)
+            if '/Annots' in page.obj:
+                page.obj.Annots = pikepdf.Array([a for a in page.obj.Annots if str(a.get('/Subtype', '')) != '/FileAttachment'])
+        # Links to files on someone's computer go nowhere for readers anyway: empty them
+        for d in every_dict(pdf):
+            if str(d.get('/S', '')) == '/URI' and local_link(d.get('/URI', '')):
+                d.URI = pikepdf.String('')
+        pages = len(pdf.pages)
+        pdf.save(dst)
+    with pikepdf.open(dst) as check:
+        if len(check.pages) != pages:
+            raise SystemExit('the pages changed')
 
 
 def clean(t, n):
@@ -147,11 +265,17 @@ def write_pptx(src, dst, d):
 
 def main():
     a = sys.argv[1:]
-    if len(a) == 2 and a[0] == 'check-pptx':
-        why = check_pptx(a[1])
+    if len(a) == 2 and a[0] in ('check-pptx', 'check-pdf'):
+        why = (check_pptx if a[0] == 'check-pptx' else check_pdf)(a[1])
+        if why == ATTACH:
+            print('This PDF has files attached inside it, or links to files on someone\'s computer. They are taken out; the pages stay as they are.')
+            sys.exit(4)
         if why:
             print(why)
             sys.exit(3)
+        return
+    if len(a) == 3 and a[0] == 'strip-pdf':
+        strip_pdf(a[1], a[2])
         return
     if len(a) == 4 and a[0] == 'write':
         src, dst = a[1], a[2]

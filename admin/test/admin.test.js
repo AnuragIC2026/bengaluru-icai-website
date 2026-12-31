@@ -221,7 +221,8 @@ test('only real pictures and safe PDFs are accepted', async () => {
   assert.equal((await send('picture', '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><script/></svg>', 'x.png')).status, 400)
   assert.equal((await send('picture', '<%@ Page Language="C#" %>', 'logo.aspx')).status, 400)
   const pdf = (x) => `%PDF-1.4\n1 0 obj\n<< /Type /Catalog ${x} >>\nendobj\ntrailer << >>\n%%EOF\n`
-  const ok = await send('pdf', pdf(''), 'Newsletter.pdf')
+  const realPdf = execFileSync('python3', ['-c', 'import io, sys\nfrom PIL import Image\nb = io.BytesIO()\nImage.new("RGB", (300, 400), "white").save(b, "PDF")\nsys.stdout.buffer.write(b.getvalue())'])
+  const ok = await send('pdf', realPdf, 'Newsletter.pdf')
   assert.equal(ok.status, 201, ok.text)
   assert.equal((await c('POST', '/api/s/newsletters', { title: 'December 2026', link: ok.json.link })).status, 201)
   assert.equal((await send('pdf', pdf('/OpenAction << /S /JavaScript /JS (app.alert(1)) >>'), 'x.pdf')).status, 400)
