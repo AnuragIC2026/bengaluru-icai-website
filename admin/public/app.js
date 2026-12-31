@@ -314,10 +314,12 @@ function editor(f, v, id, bare) {
       const up = (f.pdf || bare) && h('button', { class: 'btn', type: 'button', onclick: busy(async () => {
         const file = await pick('application/pdf')
         if (!file) return
-        toast('Uploading the PDF')
-        i.value = (await send('pdf', file)).link
+        toast('Uploading the PDF and making it smaller. Big files take a minute.')
+        const r = await send('pdf', file)
+        i.value = r.link
         touch()
-        toast('PDF uploaded. Save to keep it.')
+        const mb = (b) => (b / 1048576).toFixed(1)
+        toast(r.before && r.bytes < r.before * 0.95 ? `PDF uploaded and made smaller: ${mb(r.before)} MB to ${mb(r.bytes)} MB. Save to keep it.` : 'PDF uploaded. Save to keep it.')
       }) }, bare ? 'PDF' : 'Upload a PDF')
       return { el: h('div', { class: 'linkbox' }, i, up), get: () => i.value }
     }

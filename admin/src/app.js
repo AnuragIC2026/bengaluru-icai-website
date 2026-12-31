@@ -288,7 +288,7 @@ export function createApp(cfg, db, log = console) {
     }
   })]
   api.post('/upload/picture', ...receive('picture', cfg.maxPictureMb, (req) => savePicture(req.file.path, media, Math.min(1600, Math.max(320, Number(req.query.size) || 1400)))))
-  api.post('/upload/pdf', ...receive('PDF', cfg.maxPdfMb, (req) => savePdf(req.file.path, media, cfg.clamscan)))
+  api.post('/upload/pdf', ...receive('PDF', cfg.maxPdfMb, (req) => savePdf(req.file.path, media, cfg.clamscan, cfg.pdfOptimizer)))
 
   // ---------- publish ----------
   let lastBuildDay = indiaDay()

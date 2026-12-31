@@ -95,6 +95,18 @@ Copy-Item -Recurse -Force .\deploy\old-files-fixed\* 'C:\old-files\'
 
 Upload the folder to `/var/lib/bengaluru-icai-website/old` on the VPS (owner `icaisite`), then scan it: `sudo clamscan -r -i /var/lib/bengaluru-icai-website/old`. The old hosting account had a backdoor, so don't skip the scan.
 
+## Uploads are made smaller
+
+Nothing large goes on the site as it was sent.
+
+- **Pictures** uploaded in the admin are drawn again as WebP (quality 84) at most 1400 px wide (1600 for banners), from files of up to 15 MB.
+- **PDFs** uploaded in the admin (up to 50 MB) go through `tools/optimize_files.py` before they are saved:
+  1. qpdf packs the file tighter, without touching anything you can see, and makes it "fast web view", so the first page shows while the rest loads (the book view uses this).
+  2. Ghostscript makes a second version with pictures at 200 dpi and high quality JPEG, without colour subsampling.
+  3. The second version is used only if it is at least 10% smaller, has the same pages and the same words, and up to 7 pages drawn at 150 dpi look the same as the original (a test file with pictures cut to 110 dpi fails this check). Otherwise the first version is kept. A file is never made bigger.
+  The admin shows the size before and after. It runs one PDF at a time at low priority, and keeps the PDF as sent if the tools are missing or anything fails. `OPTIMIZE_PDF=no` in the env file turns it off.
+- **Old files** from the old site went through the same script before upload (see below).
+
 ## Newsletter book view
 
 `newsletter-reader?f=<pdf>&t=<title>` shows a PDF from this site as a book whose pages turn. It uses pdf.js and St.PageFlip, served from `site/vendor/` (licences and versions in `site/vendor/README.md`), so nothing loads from outside and the strict CSP stays as it is (pdf.js uses its plain JavaScript image decoders, no WebAssembly). Only PDFs under `assets/uploads/`, `images/icons/`, `downloads/` or `media/` on this website open; anything else shows a message. The server sends PDFs in parts (range requests), so a phone downloads only the pages it shows. The Read buttons on the newsletter, SICASA, annual and activity report pages and the home page newsletter slide open it; Download keeps the PDF.
@@ -145,6 +157,8 @@ sudo install -m 600 ../deploy/website-forms.env.example /etc/bengaluru-icai-form
 sudo nano /etc/bengaluru-icai-forms.env        # set FORMS_KEY and the SMTP account
 
 # 3. Packages, then start. This also builds the public site for the first time
+#    (qpdf, ghostscript, poppler-utils and Pillow make uploaded PDFs smaller; see "Uploads are made smaller")
+sudo apt install -y qpdf ghostscript poppler-utils python3-pil
 sudo cp ../deploy/systemd/icai-website-admin.service ../deploy/systemd/icai-website-forms.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable icai-website-admin icai-website-forms
 sudo bash ../deploy/update-website.sh

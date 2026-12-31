@@ -19,6 +19,8 @@ export function loadConfig(env = process.env) {
     // The event list is copied into the pages at every build. An empty PORTAL_API switches that off.
     portalApi: (env.PORTAL_API ?? env.PORTAL_URL ?? 'https://event.bangaloreicai.org').replace(/\/$/, ''),
     clamscan: env.CLAMSCAN || '',
+    // Uploaded PDFs are made smaller by this script. OPTIMIZE_PDF=no keeps them exactly as sent.
+    pdfOptimizer: env.OPTIMIZE_PDF === 'no' ? '' : path.join(repo, 'tools', 'optimize_files.py'),
     sessionHours: 10,
     idleMinutes: 60,
     maxPdfMb: 50,
