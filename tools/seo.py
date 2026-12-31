@@ -103,6 +103,9 @@ def json_ld(name, crumbs):
         g.append({'@type': 'Course', 'name': title, 'description': SEO[name][1], 'url': page_url(name), 'inLanguage': 'en', 'provider': {'@type': 'Organization', '@id': ORG, 'name': BRANCH, 'url': SITE_URL + '/'},
                   'offers': {'@type': 'Offer', 'category': 'Paid', 'price': digits(D['fees'][fee]), 'priceCurrency': 'INR'},
                   'hasCourseInstance': [{'@type': 'CourseInstance', 'courseMode': 'Onsite', 'courseSchedule': {'@type': 'Schedule', 'repeatFrequency': 'Daily', 'repeatCount': 15}, 'location': CENTRE_PLACES[c]} for c in centres]})
+    if DOCS_LD:
+        # Documents on this page that have a summary from the admin. The same title and summary are shown on the page.
+        g.append({'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': d} for i, d in enumerate(DOCS_LD, 1)]})
     trail = [('Home', 'index.html')] + [(t, h) for t, h in crumbs[:-1] if h] + [(crumbs[-1][0], name)] if crumbs else []
     if trail:
         g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': t, 'item': page_url(h)} for i, (t, h) in enumerate(trail, 1)]})

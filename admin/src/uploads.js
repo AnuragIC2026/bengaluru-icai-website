@@ -1,6 +1,9 @@
 // Uploads: pictures (drawn again from scratch as WebP, which drops anything hidden in the file and makes
-// them small) and PDFs (checked, then made smaller when that does not change how they look).
-// Nothing else is accepted, names are random, and nothing in this folder is ever run.
+// them small), PDFs and PowerPoint files (checked, then made smaller when that does not change how they look).
+// Nothing else is accepted, nothing in this folder is ever run, and every name gets a random part.
+//
+// Search details are optional: a readable file name, and for PDFs and PowerPoints a title, a summary and
+// keywords written into the file itself (where Google and PDF readers look). Pictures get theirs as XMP.
 import crypto from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -10,63 +13,137 @@ import sharp from 'sharp'
 
 const run = promisify(execFile)
 const bad = (message) => Object.assign(new Error(message), { status: 400 })
+const later = (message) => Object.assign(new Error(message), { status: 503 })
 
-export async function savePicture(tmp, dir, size = 1400) {
+// "GST Workshop: Returns & Notices 2026" becomes "gst-workshop-returns-notices-2026"
+export function slugify(t) {
+  const s = String(t ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  if (s.length <= 60) return s
+  const cut = s.slice(0, 61)
+  return (cut.includes('-') ? cut.slice(0, cut.lastIndexOf('-')) : cut.slice(0, 60)).replace(/-+$/, '')
+}
+
+// Random part always, so names never clash and old addresses are never reused.
+export function newName(slug, ext) {
+  const s = slugify(slug)
+  return s ? `${s}-${crypto.randomBytes(4).toString('hex')}.${ext}` : `${crypto.randomBytes(12).toString('hex')}.${ext}`
+}
+
+const xmlText = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+function pictureXmp({ alt = '', title = '', keywords = '' }) {
+  if (!alt && !title && !keywords) return ''
+  const words = keywords.split(',').map((k) => k.trim()).filter(Boolean)
+  return `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">`
+    + `<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:Iptc4xmpCore="http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/">`
+    + (title ? `<dc:title><rdf:Alt><rdf:li xml:lang="x-default">${xmlText(title)}</rdf:li></rdf:Alt></dc:title>` : '')
+    + (alt ? `<dc:description><rdf:Alt><rdf:li xml:lang="x-default">${xmlText(alt)}</rdf:li></rdf:Alt></dc:description><Iptc4xmpCore:AltTextAccessibility><rdf:Alt><rdf:li xml:lang="x-default">${xmlText(alt)}</rdf:li></rdf:Alt></Iptc4xmpCore:AltTextAccessibility>` : '')
+    + (words.length ? `<dc:subject><rdf:Bag>${words.map((k) => `<rdf:li>${xmlText(k)}</rdf:li>`).join('')}</rdf:Bag></dc:subject>` : '')
+    + '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
+}
+
+export async function savePicture(tmp, dir, size = 1400, details = {}) {
   const opts = { limitInputPixels: 80_000_000, failOn: 'error' }
   let out
   try {
     const meta = await sharp(tmp, opts).metadata()
     if (!['jpeg', 'png', 'webp'].includes(meta.format)) throw new Error('format')
-    out = await sharp(tmp, opts).rotate().resize({ width: size, height: size * 2, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).webp({ quality: 84 }).toBuffer({ resolveWithObject: true })
+    let img = sharp(tmp, opts).rotate().resize({ width: size, height: size * 2, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' })
+    const xmp = pictureXmp(details)
+    if (xmp) img = img.withXmp(xmp)
+    out = await img.webp({ quality: 84 }).toBuffer({ resolveWithObject: true })
   } catch {
     throw bad('That file could not be read as a picture. Use a JPG, PNG or WebP file.')
   }
-  const name = `${crypto.randomBytes(12).toString('hex')}.webp`
+  const before = (await fs.stat(tmp)).size
+  const name = newName(details.slug, 'webp')
   await fs.writeFile(path.join(dir, name), out.data, { mode: 0o644 })
-  return { name, bytes: out.data.length, image: { src: `media/${name}`, w: out.info.width, h: out.info.height } }
+  return { name, bytes: out.data.length, before, image: { src: `media/${name}`, w: out.info.width, h: out.info.height } }
 }
 
-// Makes the PDF smaller and quick to open (tools/optimize_files.py: qpdf, Ghostscript, a page by page
-// check that it still looks the same). If anything goes wrong, the PDF is kept as it was sent.
-// One at a time, at low priority, so the website and portal on the same server stay quick.
+// One heavy job at a time, at low priority, so the website and portal on the same server stay quick.
 let queue = Promise.resolve()
-function smallerPdf(tmp, buf, optimizer) {
-  const job = queue.then(() => shrink(tmp, buf, optimizer))
+function inTurn(fn) {
+  const job = queue.then(fn)
   queue = job.catch(() => {})
   return job
 }
-async function shrink(tmp, buf, optimizer) {
-  if (!optimizer) return buf
-  const out = `${tmp}.small.pdf`
+const python = (args, timeout) => (process.platform === 'linux' ? run('nice', ['-n', '10', 'python3', ...args], { timeout, maxBuffer: 2 ** 20 }) : run('python3', args, { timeout, maxBuffer: 2 ** 20 }))
+const looksWhole = (buf, kind) => (kind === 'pdf' ? buf.subarray(0, 5).toString('latin1') === '%PDF-' && buf.subarray(-2048).includes('%%EOF') : buf.subarray(0, 4).toString('latin1') === 'PK\u0003\u0004')
+
+// Runs one step (tools/optimize_files.py or tools/file_details.py) on a copy. If anything goes wrong, or the
+// result looks broken, the file goes on as it was: a step that fails never loses the upload.
+async function step(tmp, buf, kind, args, { smaller = false } = {}) {
+  const src = `${tmp}.in.${kind}`
+  const out = `${tmp}.out.${kind}`
   try {
-    const nice = process.platform === 'linux' ? ['nice', ['-n', '10', 'python3', optimizer, tmp, out]] : ['python3', [optimizer, tmp, out]]
-    await run(nice[0], nice[1], { timeout: 360_000, maxBuffer: 2 ** 20 })
-    const small = await fs.readFile(out)
-    const ok = small.subarray(0, 5).toString('latin1') === '%PDF-' && small.subarray(-2048).includes('%%EOF')
-    return ok && small.length <= buf.length ? small : buf
+    await fs.writeFile(src, buf)
+    await python([...args(src, out)], 360_000)
+    const next = await fs.readFile(out)
+    if (!looksWhole(next, kind) || (smaller && next.length > buf.length)) return buf
+    return next
   } catch {
     return buf
   } finally {
+    await fs.rm(src, { force: true })
     await fs.rm(out, { force: true })
   }
 }
 
-export async function savePdf(tmp, dir, clamscan, optimizer = '') {
+async function scan(tmp, clamscan) {
+  if (!clamscan) return
+  try {
+    await run(clamscan, ['--no-summary', '--fdpass', tmp].filter((a) => a !== '--fdpass' || /clamdscan/.test(clamscan)), { timeout: 120_000 })
+  } catch (e) {
+    if (e.code === 1) throw bad('The virus scanner stopped this file.')
+    throw later('The virus scanner did not answer. Please try again in a few minutes.')
+  }
+}
+
+// Makes the file smaller, then writes the title, summary and keywords into it.
+async function finish(tmp, buf, kind, { optimizer = '', tool = '', details = {} }) {
+  return inTurn(async () => {
+    let out = optimizer ? await step(tmp, buf, kind, (a, b) => [optimizer, a, b], { smaller: true }) : buf
+    const words = { title: details.title || '', summary: details.summary || '', keywords: details.keywords || '' }
+    if (tool && (words.title || words.summary || words.keywords)) {
+      const json = `${tmp}.details.json`
+      try {
+        await fs.writeFile(json, JSON.stringify(words))
+        out = await step(tmp, out, kind, (a, b) => [tool, 'write', a, b, json])
+      } finally {
+        await fs.rm(json, { force: true })
+      }
+    }
+    return out
+  })
+}
+
+export async function savePdf(tmp, dir, { clamscan = '', optimizer = '', tool = '', details = {} } = {}) {
   const buf = await fs.readFile(tmp)
-  if (buf.subarray(0, 5).toString('latin1') !== '%PDF-' || !buf.subarray(-2048).includes('%%EOF')) throw bad('That is not a complete PDF file. Save it as a PDF and try again.')
+  if (!looksWhole(buf, 'pdf')) throw bad('That is not a complete PDF file. Save it as a PDF and try again.')
   // Newsletters and reports never need these. "#4a" style spellings of the same words are undone first.
   const raw = buf.toString('latin1').replace(/#([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
   if (/\/(JavaScript|JS|Launch|EmbeddedFile|RichMedia)\b(?![\w-])/.test(raw.replace(/stream\r?\n[\s\S]*?endstream/g, ''))) throw bad('This PDF has scripts or files hidden inside it, so it was refused. Print it to a new PDF and upload that one.')
-  if (clamscan) {
-    try {
-      await run(clamscan, ['--no-summary', '--fdpass', tmp].filter((a) => a !== '--fdpass' || /clamdscan/.test(clamscan)), { timeout: 120_000 })
-    } catch (e) {
-      if (e.code === 1) throw bad('The virus scanner stopped this file.')
-      throw Object.assign(new Error('The virus scanner did not answer. Please try again in a few minutes.'), { status: 503 })
-    }
+  await scan(tmp, clamscan)
+  const out = await finish(tmp, buf, 'pdf', { optimizer, tool, details })
+  const name = newName(details.slug, 'pdf')
+  await fs.writeFile(path.join(dir, name), out, { mode: 0o644 })
+  return { name, bytes: out.length, before: buf.length, link: `media/${name}` }
+}
+
+// PowerPoint (.pptx) only: the old .ppt and the macro kinds (.pptm, .ppsm) are refused.
+export async function savePptx(tmp, dir, { clamscan = '', optimizer = '', tool = '', details = {} } = {}) {
+  const buf = await fs.readFile(tmp)
+  if (!looksWhole(buf, 'pptx')) throw bad('That is not a PowerPoint (.pptx) file. Old .ppt files: open them and save as .pptx or PDF.')
+  if (!tool) throw later('PowerPoint uploads are not set up on this server yet.')
+  try {
+    await run('python3', [tool, 'check-pptx', tmp], { timeout: 120_000, maxBuffer: 2 ** 20 })
+  } catch (e) {
+    if (e.code === 3) throw bad(String(e.stdout).trim() || 'This PowerPoint was refused.')
+    throw later('The PowerPoint could not be checked. Please try again in a few minutes.')
   }
-  const small = await smallerPdf(tmp, buf, optimizer)
-  const name = `${crypto.randomBytes(12).toString('hex')}.pdf`
-  await fs.writeFile(path.join(dir, name), small, { mode: 0o644 })
-  return { name, bytes: small.length, before: buf.length, link: `media/${name}` }
+  await scan(tmp, clamscan)
+  const out = await finish(tmp, buf, 'pptx', { optimizer, tool, details })
+  const name = newName(details.slug, 'pptx')
+  await fs.writeFile(path.join(dir, name), out, { mode: 0o644 })
+  return { name, bytes: out.length, before: buf.length, link: `media/${name}` }
 }

@@ -138,8 +138,13 @@ def figimg(im, alt, cls='', lazy=True):
 
 
 def files(items):
-    """List of downloads: title and link."""
-    return '<ul class="course-list">' + ''.join(f'<li><a href="{e(url(x["link"]))}">{ic("file")}<span>{e(x["title"])}</span>{"<small class=pdf>PDF</small>" if x["link"].lower().endswith(".pdf") else ""}</a></li>' for x in items) + '</ul>'
+    """List of downloads: title and link, and the file's summary when it has one."""
+    def one(x):
+        doc_ld(x['title'], x['link'])
+        low = x['link'].lower()
+        tag = '<small class=pdf>PDF</small>' if low.endswith('.pdf') else '<small class=pdf>PPTX</small>' if low.endswith('.pptx') else ''
+        return f'<li><a href="{e(url(x["link"]))}"{" download" if low.endswith(".pptx") else ""}>{ic("file")}<span>{e(x["title"])}{doc_summary(x["link"])}</span>{tag}</a></li>'
+    return '<ul class="course-list">' + ''.join(one(x) for x in items) + '</ul>'
 
 
 # ---------- About ----------
@@ -189,7 +194,7 @@ def committee():
     term = D['home']['term']
 
     def card(m, grp=''):
-        ph = figimg(m['photo'], 'CA. ' + m['name']) if m.get('photo') else f'<span class="ph-none" aria-hidden="true">{e(initials(m["name"]))}</span>'
+        ph = figimg(m['photo'], file_alt(m['photo']) or 'CA. ' + m['name']) if m.get('photo') else f'<span class="ph-none" aria-hidden="true">{e(initials(m["name"]))}</span>'
         return f'<article class="pcard" data-grp="{grp}"><div class="pcard-ph">{ph}</div><div class="pcard-tx"><span class="role">{e(m["role"])}</span><h3>CA. {e(m["name"])}</h3></div></article>'
     bear = ''.join(card(m) for m in D['committee'] if m['group'] == 'bearer')
     others = [m for m in D['committee'] if m['group'] != 'bearer']
@@ -228,7 +233,7 @@ def roll():
 
 def chairperson():
     L = D['chairperson']
-    photo = figimg(L['photo'], 'CA. ' + L['name'], 'lh-ph', lazy=False) if L.get('photo') else ''
+    photo = figimg(L['photo'], file_alt(L['photo']) or 'CA. ' + L['name'], 'lh-ph', lazy=False) if L.get('photo') else ''
     main = f'''<article class="letter">
   <header class="letter-head">{photo}<div><span class="role">{e(L["role"])}</span><h2>CA. {e(L["name"])}</h2><p class="muted">{e(L["source"])}</p></div></header>
   <div class="prose letter-body">{md(L["letter"])}</div>
@@ -245,7 +250,7 @@ def media():
 
     def clip(m):
         day = nice_date(m['date'])
-        return f'<a class="clip" href="{e(m["image"]["src"])}" data-lb data-cap="{e(m["paper"])}, {day}" data-grp="{e(m["paper"])}">{figimg(m["image"], m.get("alt") or (m["paper"] + " clipping, " + day))}<span class="clip-tx"><b>{e(m["paper"])}</b><small>{day}</small></span></a>'
+        return f'<a class="clip" href="{e(m["image"]["src"])}" data-lb data-cap="{e(m["paper"])}, {day}" data-grp="{e(m["paper"])}">{figimg(m["image"], m.get("alt") or file_alt(m["image"]) or (m["paper"] + " clipping, " + day))}<span class="clip-tx"><b>{e(m["paper"])}</b><small>{day}</small></span></a>'
     cards = ''.join(clip(m) for m in D['media'])
     body = hero('Media corner', [('About', 'about.html'), ('Media corner', None)], 'The branch in the press: newspaper clippings from Deccan Herald, Times of India and more.',
                 kick='In the news', tone='teal') + f'''
@@ -297,7 +302,7 @@ def gallery():
         while any(v[0] == t + S for v in SEO.values()):
             t = (name if len(name) <= 38 else name[:37].rsplit(' ', 1)[0].rstrip(' ,.-:') + '...') + f' ({k})'; k += 1
         SEO[a['page']] = (t + S, (a.get('text') or f'Photos of {name}, at ICAI Bengaluru Branch (SIRC).')[:158])
-        pics = ''.join(f'<a class="gi" href="{e(x["image"]["src"])}" data-lb data-cap="{e(name)}">{figimg(x["image"], x.get("alt") or f"{name}, photo {k} of {n}")}</a>' for k, x in enumerate(a['pics'], 1))
+        pics = ''.join(f'<a class="gi" href="{e(x["image"]["src"])}" data-lb data-cap="{e(name)}">{figimg(x["image"], x.get("alt") or file_alt(x["image"]) or f"{name}, photo {k} of {n}")}</a>' for k, x in enumerate(a['pics'], 1))
         nav = []
         if i:
             nav.append(f'<a class="btn btn-ghost btn-sm" href="{albums[i - 1]["page"]}">{ic("left")}Newer Album<span class="sr-only">: {e(albums[i - 1]["caption"])}</span></a>')
@@ -423,7 +428,7 @@ def policies():
 # ---------- Students ----------
 def sicasa():
     S, term = D['pSicasa'], D['home']['term']
-    team = ''.join(f'<article class="scard">{figimg(m["photo"], m["name"]) if m.get("photo") else ""}<div><span class="role">{e(m["role"])}</span><h3>{e(m["name"])}</h3></div></article>' for m in D['sicasaTeam'])
+    team = ''.join(f'<article class="scard">{figimg(m["photo"], file_alt(m["photo"]) or m["name"]) if m.get("photo") else ""}<div><span class="role">{e(m["role"])}</span><h3>{e(m["name"])}</h3></div></article>' for m in D['sicasaTeam'])
     act = ''.join(f'<li>{ic("cap")}{e(a)}</li>' for a in S['activities'])
     body = hero('About SICASA', [('Students', None), ('SICASA', None)], 'The students wing of the Southern India Regional Council of ICAI, run from the Bengaluru Branch.',
                 kick=f'SICASA {term}', ctas=[('Meet the team', '#team'), ('Students events', 'student-events.html')], tone='teal') + f'''
@@ -440,7 +445,7 @@ def sicasa():
 
 def sicasa_message():
     S, term = D['sicasaChairman'], D['home']['term']
-    photo = figimg(S['photo'], 'CA. ' + S['name'], 'lh-ph', lazy=False) if S.get('photo') else ''
+    photo = figimg(S['photo'], file_alt(S['photo']) or 'CA. ' + S['name'], 'lh-ph', lazy=False) if S.get('photo') else ''
     text = f'''<div class="prose letter-body">{md(S["message"])}</div>
 <p class="sign">Yours,<br><b>CA. {e(S["name"])}</b><br>Chairman, SICASA</p>''' if S.get('message', '').strip() else note(f"The Chairman's message for {e(term)} has not been published yet. Meanwhile, see the latest SICASA newsletter and upcoming student events.")
     main = f'''<article class="letter"><header class="letter-head">{photo}<div><span class="role">Chairman, SICASA</span><h2>CA. {e(S["name"])}</h2><p class="muted">Bengaluru Branch of SICASA, {e(term)}</p></div></header>
@@ -596,7 +601,10 @@ def doc_card(it):
     what = {'PDF': 'PDF', 'PPTX': 'PowerPoint', 'PPT': 'PowerPoint'}.get(ext, 'Link')
     when = nice_date(it['date'], True) if it.get('date') else 'Background material'
     badge = f'<span class="doc-ic doc-x{" pp" if ext.startswith("PP") else ""}" aria-hidden="true">{ext}</span>' if ext else f'<span class="doc-ic">{ic("file")}</span>'
-    return f'<a class="doc" href="{e(link)}"{" download" if ext in ("PPTX", "PPT", "DOCX", "XLSX") else ""}>{badge}<span><b>{e(it["title"])}</b><small>{when}<span class="sr-only">, {what}</span></small></span></a>'
+    info = file_info(it['link'])
+    doc_ld(it['title'], it['link'])
+    find = f' data-text="{search_text(it["title"], when, info.get("summary"), info.get("keywords"))}"' if info else ''
+    return f'<a class="doc" href="{e(link)}"{" download" if ext in ("PPTX", "PPT", "DOCX", "XLSX") else ""}{find}>{badge}<span><b>{e(it["title"])}</b><small>{when}<span class="sr-only">, {what}</span></small>{doc_summary(it["link"])}</span></a>'
 
 
 def lib_page(fname, kind, items, title, intro, kick, label):
@@ -622,16 +630,20 @@ def lib_page(fname, kind, items, title, intro, kick, label):
     cards = []
     for it in items:
         name, link = it['title'], url(it['link'])
-        cover = figimg(it['cover'], f'{label} {name}') if it.get('cover') else f'<span class="cover-ph"><b>{e(name)}</b><small>{e(label)}</small></span>'
+        cover = figimg(it['cover'], file_alt(it['cover']) or f'{label} {name}') if it.get('cover') else f'<span class="cover-ph"><b>{e(name)}</b><small>{e(label)}</small></span>'
+        info = file_info(it['link'])
+        doc_ld(f'{name} {label}', it['link'])
+        sm = doc_summary(it['link'], 'book-sum')
+        find = f' data-text="{search_text(label, name, info.get("summary"), info.get("keywords"))}"' if info else ''
         read = reader_link(it['link'], f'{name} {label}') if kind in ('branch', 'sicasa', 'annual', 'activity') else ''
         if read:
             # The cover and Read open the book view. Download keeps the PDF itself.
-            cards.append(f'<div class="book has-read"><a class="book-cv" href="{e(read)}" tabindex="-1" aria-hidden="true">{cover}</a><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b>'
+            cards.append(f'<div class="book has-read"{find}><a class="book-cv" href="{e(read)}" tabindex="-1" aria-hidden="true">{cover}</a><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b>{sm}'
                          f'<span class="book-btns"><a class="btn btn-primary btn-sm" href="{e(read)}">{ic("book")}Read<span class="sr-only"> {e(label)} {e(name)} as a book</span></a>'
                          f'<a class="btn btn-ghost btn-sm" href="{e(link)}" download>{ic("download")}Download<span class="sr-only"> {e(label)} {e(name)}, PDF</span></a></span></span></div>')
             continue
-        kind_lbl = 'Download PDF' if link.lower().endswith('.pdf') else 'Open'
-        cards.append(f'<a class="book" href="{e(link)}"><span class="book-cv">{cover}</span><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b><span class="dl">{kind_lbl} {ic("right")}</span></span></a>')
+        kind_lbl = 'Download PDF' if link.lower().endswith('.pdf') else 'Download PowerPoint' if link.lower().endswith('.pptx') else 'Open'
+        cards.append(f'<a class="book" href="{e(link)}"{" download" if link.lower().endswith(".pptx") else ""}{find}><span class="book-cv">{cover}</span><span class="book-tx"><small>{e(label)}</small><b>{e(name)}</b>{sm}<span class="dl">{kind_lbl} {ic("right")}</span></span></a>')
     grid = f'<div class="books">{"".join(cards)}</div>'
     main = f'''<div class="tool-row"><label class="search">{ic("search")}<span class="sr-only">Search</span><input type="search" placeholder="Search by keyword" data-search="#lib .book, #lib .doc"></label><span class="muted count" data-count-of="#lib .book, #lib .doc">{len(items)} items</span></div>
 <div id="lib">{grid}</div><p class="empty-msg" hidden>Nothing matches your search.</p>
@@ -671,7 +683,7 @@ def library():
 
 
 def tube():
-    cards = ''.join(f'<a class="album" href="{e(url(a["link"]))}"><span class="album-cv">{figimg(a["image"], a["title"]) if a.get("image") else ""}<span class="play">{ic("yt")}</span></span><span class="album-tx"><b>{e(a["title"])}</b><small>{f'{int(a["count"]):,} videos' if a.get("count") else "Videos"}</small></span></a>' for a in D['albums'])
+    cards = ''.join(f'<a class="album" href="{e(url(a["link"]))}"><span class="album-cv">{figimg(a["image"], file_alt(a["image"]) or a["title"]) if a.get("image") else ""}<span class="play">{ic("yt")}</span></span><span class="album-tx"><b>{e(a["title"])}</b><small>{f'{int(a["count"]):,} videos' if a.get("count") else "Videos"}</small></span></a>' for a in D['albums'])
     main = f'''<div class="sec-head flat"><div><h2>Video albums</h2><p>Workshops, seminars and study circle meetings, recorded by the branch.</p></div></div>
 <div class="albums" id="albums">{cards}</div>{ctas(("Open the YouTube channel", "https://www.youtube.com/channel/UC3P24xZySPcyEz3YJmw3qQQ"), ("Live TV", "live-tv.html"))}'''
     body = hero('ICAI Tube', [('Resources', None), ('ICAI Tube', None)], 'Watch the workshops, seminars and study circle meetings of the branch, organised in albums.',

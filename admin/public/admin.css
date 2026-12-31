@@ -184,3 +184,4 @@ dialog .acts { margin-top: 20px; justify-content: flex-end; }
 .photos .ph img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--line-2); }
 .photos .ph input { border: 0; border-top: 1px solid var(--line-2); border-radius: 0; font-size: 13.5px; padding: 8px 10px; }
 .photos .ph-acts { display: flex; justify-content: flex-end; gap: 2px; padding: 2px 4px 4px; }
+dialog .help.gap { margin-top: 14px; }

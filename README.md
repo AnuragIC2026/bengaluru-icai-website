@@ -103,9 +103,21 @@ Nothing large goes on the site as it was sent.
 - **PDFs** uploaded in the admin (up to 50 MB) go through `tools/optimize_files.py` before they are saved:
   1. qpdf packs the file tighter, without touching anything you can see, and makes it "fast web view", so the first page shows while the rest loads (the book view uses this).
   2. Ghostscript makes a second version with pictures at 200 dpi and high quality JPEG, without colour subsampling.
-  3. The second version is used only if it is at least 10% smaller, has the same pages and the same words, and up to 7 pages drawn at 150 dpi look the same as the original (a test file with pictures cut to 110 dpi fails this check). Otherwise the first version is kept. A file is never made bigger.
-  The admin shows the size before and after. It runs one PDF at a time at low priority, and keeps the PDF as sent if the tools are missing or anything fails. `OPTIMIZE_PDF=no` in the env file turns it off.
-- **Old files** from the old site went through the same script before upload (see below).
+  3. The second version is used only if it is at least 10% smaller, has the same pages and the same words, and up to 7 pages drawn at 150 dpi look the same as the original (a test file with pictures cut to 110 dpi fails this check). Otherwise the first version is kept. The squeezing step never makes a file bigger.
+- **PowerPoint (.pptx)** uploads (up to 50 MB, added 31 Dec 2026) are checked first by `tools/file_details.py check-pptx` and refused if they hold macros, ActiveX, an inserted object (another file or program inside), or a link that would run something or open a file on the reader's computer. A chart linked to the author's own Excel file is allowed (PowerPoint only asks "update links?"). Old .ppt and macro kinds (.pptm) are refused. Then pictures inside over 200 KB are saved again at high quality, kept only where smaller. Of the 53 old PowerPoints, 4 would be refused (inserted objects).
+- The admin shows the size before and after. It runs one file at a time at low priority, and keeps the file as sent if the tools are missing or anything fails. `OPTIMIZE_FILES=no` in the env file turns the squeezing off.
+- **Old files** from the old site went through the same script before upload (see above).
+- Fixed 31 Dec 2026: the admin keeps uploads under names with no extension while it works on them, and the optimizer chose PDF or PowerPoint by extension, so admin PDFs were saved as sent. It now goes by the file's first bytes, and the test uses a file with no extension.
+
+### Search details (optional, on every upload)
+
+When a file is picked, the admin asks for search details. Every box can be left empty.
+
+- **PDF and PowerPoint:** title, short summary, keywords and a file name. The title, summary and keywords are written into the file (PDF: document info and XMP, and the browser tab shows the title; PowerPoint: the document properties), by `tools/file_details.py write`, which needs pikepdf for PDFs. The summary is shown under the document's title on the Library pages, the notices (when the notice has no line of its own) and course page file lists, and goes into the page's structured data as a `DigitalDocument` with the same title and summary. Keywords are written into the file and the search box on the page finds them; they are left out of the structured data because they are not shown on the page.
+- **Pictures:** what the picture shows (alt text), keywords and a file name. Alt text and keywords are written into the WebP as XMP. The alt text is used on the website wherever the page has no words of its own for the picture (a gallery photo's own caption box or a banner's "What the picture shows" box still win).
+- **File name:** `gst-workshop-2026-1a2b3c4d.pdf` instead of random letters; made from the title when left empty, always with a random end so names never clash. Only plain a to z, 0 to 9 and hyphens.
+- **Changing them later:** the Search details button next to an uploaded file. The website follows at the next Publish (the overview lists "Search details of files"). What was written into the file and its name stay as uploaded, because browsers keep uploaded files for 30 days: upload again to change those.
+- Honest limits: Google gives keywords little or no weight; the visible title and summary matter more. A scanned PDF with no real text stays hard for Google and AI answer tools to read whatever details it has.
 
 ## Newsletter book view
 
@@ -158,7 +170,7 @@ sudo nano /etc/bengaluru-icai-forms.env        # set FORMS_KEY and the SMTP acco
 
 # 3. Packages, then start. This also builds the public site for the first time
 #    (qpdf, ghostscript, poppler-utils and Pillow make uploaded PDFs smaller; see "Uploads are made smaller")
-sudo apt install -y qpdf ghostscript poppler-utils python3-pil unzip
+sudo apt install -y qpdf ghostscript poppler-utils python3-pil python3-pikepdf unzip
 sudo cp ../deploy/systemd/icai-website-admin.service ../deploy/systemd/icai-website-forms.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable icai-website-admin icai-website-forms
 sudo bash ../deploy/update-website.sh

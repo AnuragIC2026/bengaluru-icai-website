@@ -72,6 +72,42 @@ TODAY = os.environ.get('SITE_TODAY') or (datetime.datetime.now(datetime.timezone
 D = tidy(json.loads(Path(os.environ.get('SITE_CONTENT') or ROOT / 'data' / 'content.json').read_text(encoding='utf-8')))
 
 
+# Search details of uploaded files, from the admin: { 'media/name.pdf': { title, summary, keywords, alt } }. All optional.
+FILES = D.get('files') or {}
+
+
+def file_info(link):
+    return FILES.get(str(link or '').strip()) or {}
+
+
+def file_alt(im):
+    return file_info((im or {}).get('src')).get('alt', '')
+
+
+# Documents shown on a page that have search details, for its structured data (seo.py). Filled while a page is drawn.
+DOCS_LD = []
+
+
+def doc_ld(title, link):
+    """Remembers a document for the page's structured data. Only what the page shows: its title and summary."""
+    info = file_info(link)
+    if not info.get('summary'):
+        return
+    u = str(link).strip()
+    kind = 'application/pdf' if u.lower().endswith('.pdf') else 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    DOCS_LD.append({'@type': 'DigitalDocument', 'name': title, 'description': info['summary'], 'url': u if re.match(r'https?://', u) else f'{SITE_URL}/{u}', 'encodingFormat': kind, 'inLanguage': 'en-IN'})
+
+
+def doc_summary(link, cls='doc-sum'):
+    s = file_info(link).get('summary', '')
+    return f'<span class="{cls}">{e(s)}</span>' if s else ''
+
+
+def search_text(*parts):
+    """What the search box on a page matches: the words shown plus the file's keywords."""
+    return e(' '.join(str(p) for p in parts if p).lower())
+
+
 def url(h):
     """Only normal links get through. Anything else, such as javascript:, becomes a dead link."""
     h = str(h or '').strip()
@@ -426,7 +462,7 @@ def space_between(html_text):
 SMALL = {'a', 'an', 'the', 'and', 'or', 'nor', 'but', 'for', 'of', 'in', 'on', 'at', 'to', 'by', 'with', 'as', 'via', 'vs', 'per', 'from', 'into', 'over'}
 TITLE_TAGS = {'h1', 'h2', 'h3', 'h4', 'button', 'nav', 'th'}
 TITLE_CLASS = re.compile(r'\b(btn|kick|s-kick|drop-h|util|foot-col|tabs|seg|book-btns|rd-bar)\b')
-NO_TITLE_CLASS = re.compile(r'\b(ev-list|ev-row|sr-only|q-text|person)\b')
+NO_TITLE_CLASS = re.compile(r'\b(ev-list|ev-row|sr-only|q-text|person|doc-sum|book-sum)\b')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
@@ -506,6 +542,7 @@ def page(name, title, desc, active, body, events=False, scripts=''):
     (OUT / name).write_text(doc, encoding='utf-8')
     PAGES[name] = main
     CRUMBS.clear()
+    DOCS_LD.clear()
 
 
 # ---------- home ----------
@@ -540,7 +577,7 @@ def home_slides(H, team, chair):
     for b in D['banners']:
         btn = f'<div class="s-btns"><a class="btn btn-grad" href="{e(url(b["link"]))}">{e(b["button"] or "Know more")}</a></div>' if b.get('link') else ''
         im = b.get('image')
-        art = f'<div class="art"><figure class="banner glass"><img src="{e(im["src"])}" alt="{e(b.get("alt") or b["title"])}" width="{int(im["w"])}" height="{int(im["h"])}" {'fetchpriority="high"' if b.get('first') and not first else 'loading="lazy"'}></figure></div>' if im else ''
+        art = f'<div class="art"><figure class="banner glass"><img src="{e(im["src"])}" alt="{e(b.get("alt") or file_alt(im) or b["title"])}" width="{int(im["w"])}" height="{int(im["h"])}" {'fetchpriority="high"' if b.get('first') and not first else 'loading="lazy"'}></figure></div>' if im else ''
         (first_tabs if b.get('first') else tabs).append(b['tab'])
         # Banners before the Welcome slide (the ICAI leadership) get the wide layout: the picture across the slide, the words below it
         (first if b.get('first') else out).append(('s-wofa s-wide' if b.get('first') and im else 's-wofa', f'''        <div>
@@ -610,7 +647,7 @@ def home():
         tabs.append(f'<button role="tab" id="t-{key}" aria-controls="p-{key}" aria-selected="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{e(label)}</button>')
         cards = ''.join(f'<a class="task{" student" if key == "student" else ""}" href="{e(h)}"><span class="ic">{ic(icon)}</span><span><b>{e(t)}</b><small>{e(s)}</small></span></a>' for icon, t, s, h in items)
         tasks.append(f'<div class="tasks" role="tabpanel" id="p-{key}" aria-labelledby="t-{key}"{"" if i == 0 else " hidden"}>{cards}</div>')
-    notices = ''.join(f'<li><a href="{e(url(n["link"]))}"><span class="ic">{ic("mega")}</span><span><b>{e(n["title"])}</b>{"<span class=new>New</span>" if n.get("isNew") else ""}<small>{e(n["text"])}</small></span>{ic("right", "chev")}</a></li>' for n in D['notices'])
+    notices = ''.join(f'<li><a href="{e(url(n["link"]))}"><span class="ic">{ic("mega")}</span><span><b>{e(n["title"])}</b>{"<span class=new>New</span>" if n.get("isNew") else ""}<small>{e(n["text"] or file_info(n["link"]).get("summary", ""))}</small></span>{ic("right", "chev")}</a></li>' for n in D['notices'])
     courses = ''.join(f'<li><a href="{e(h)}"><b>{e(t)}</b><span class="fee">{f}</span><small>{e(s)}</small><small class="dur">15 days</small></a></li>' for t, f, s, h in COURSES)
     quick = ''.join(f'<a href="{e(h)}"><span class="ic">{ic(icon)}</span>{e(t)}</a>' for icon, t, h in QUICK)
     team = [m for m in D['committee'] if m.get('onHome')]

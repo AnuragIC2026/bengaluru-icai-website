@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { savePdf } from '../src/uploads.js'
+import { savePdf, slugify } from '../src/uploads.js'
 
 const optimizer = fileURLToPath(new URL('../../tools/optimize_files.py', import.meta.url))
 const have = (cmd) => { try { execFileSync('which', [cmd], { stdio: 'ignore' }); return true } catch { return false } }
@@ -35,10 +35,12 @@ pages[0].save(${JSON.stringify(file)}, 'PDF', resolution=400, save_all=True, app
 test('an uploaded PDF is made smaller and still opens', { skip: !tools && 'qpdf, ghostscript or poppler missing' }, async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfsmall-'))
   try {
-    const src = bigPdf(dir)
+    // The admin's uploads wait under names with no extension: the optimizer must not need one
+    const src = path.join(dir, 'upload')
+    fs.renameSync(bigPdf(dir), src)
     const media = path.join(dir, 'media')
     fs.mkdirSync(media)
-    const r = await savePdf(src, media, '', optimizer)
+    const r = await savePdf(src, media, { optimizer })
     assert.equal(r.before, fs.statSync(src).size)
     assert.ok(r.bytes < r.before * 0.9, `${r.bytes} should be well under ${r.before}`)
     const saved = path.join(media, r.name)
@@ -53,12 +55,21 @@ test('without the optimizer the PDF is saved exactly as sent', async () => {
   try {
     const src = path.join(dir, 'a.pdf')
     fs.writeFileSync(src, '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n')
-    const r = await savePdf(src, dir, '', '')
+    const r = await savePdf(src, dir)
     assert.deepEqual(fs.readFileSync(path.join(dir, r.name)), fs.readFileSync(src))
     // A broken optimizer path also keeps the original
-    const r2 = await savePdf(src, dir, '', path.join(dir, 'missing.py'))
+    const r2 = await savePdf(src, dir, { optimizer: path.join(dir, 'missing.py'), tool: path.join(dir, 'missing.py'), details: { title: 'Kept as sent' } })
     assert.deepEqual(fs.readFileSync(path.join(dir, r2.name)), fs.readFileSync(src))
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('readable file names', () => {
+  assert.equal(slugify('GST Workshop: Returns & ITC, Dec 2026'), 'gst-workshop-returns-and-itc-dec-2026')
+  assert.equal(slugify('Café Résumé'), 'cafe-resume')
+  assert.equal(slugify('हिंदी'), '')
+  assert.equal(slugify('../../etc/passwd'), 'etc-passwd')
+  const long = slugify('a very long title about the union budget and its effect on chartered accountants in practice')
+  assert.ok(long.length <= 60 && !long.endsWith('-'), long)
 })

@@ -231,6 +231,97 @@ test('only real pictures and safe PDFs are accepted', async () => {
   assert.deepEqual(fs.readdirSync(path.join(dir, 'tmp')), [])
 })
 
+// A small PowerPoint made on the spot. extra: more files inside it, such as a macro.
+function pptx(extra = {}) {
+  const out = path.join(dir, `p${Math.random().toString(36).slice(2)}.pptx`)
+  execFileSync('python3', ['-c', `
+import json, sys, zipfile
+z = zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED)
+z.writestr('[Content_Types].xml', '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/></Types>')
+z.writestr('_rels/.rels', '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>')
+z.writestr('ppt/presentation.xml', '<?xml version="1.0"?><p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"/>')
+for k, v in json.loads(sys.argv[2]).items():
+    z.writestr(k, v)
+z.close()
+`, out, JSON.stringify(extra)])
+  return fs.readFileSync(out)
+}
+
+test('uploads carry optional search details to the file and the pages', async () => {
+  const c = await login('editor@example.com')
+  const send = (kind, buf, name, details = {}) => {
+    const f = new FormData()
+    for (const [k, v] of Object.entries(details)) f.append(k, v)
+    f.append('file', new Blob([buf]), name)
+    return c('POST', `/api/upload/${kind}`, f)
+  }
+  // A real one page PDF (with a proper cross-reference table), as people upload
+  const pdf = execFileSync('python3', ['-c', 'import io, sys\nfrom PIL import Image\nb = io.BytesIO()\nImage.new("RGB", (300, 400), "white").save(b, "PDF")\nsys.stdout.buffer.write(b.getvalue())'])
+  const up = await send('pdf', pdf, 'gst.pdf', { title: 'GST Workshop 2026', summary: 'Notes on GST returns and input tax credit, from the Branch workshop \u2014 December.', keywords: 'GST, ITC; GST', slug: 'GST Workshop: Returns & ITC' })
+  assert.equal(up.status, 201, up.text)
+  assert.match(up.json.link, /^media\/gst-workshop-returns-and-itc-[a-f0-9]{8}\.pdf$/)
+  assert.equal(up.json.details.keywords, 'GST, ITC')
+  assert.equal(up.json.details.summary, 'Notes on GST returns and input tax credit, from the Branch workshop - December.')
+  const name = up.json.name
+  const inside = execFileSync('python3', ['-c', 'import sys\ntry:\n import pikepdf\nexcept ImportError:\n print("skip"); sys.exit()\np = pikepdf.open(sys.argv[1]); print(p.docinfo.get("/Title"), "|", p.docinfo.get("/Keywords"))', path.join(dir, up.json.link)]).toString().trim()
+  if (inside !== 'skip') assert.equal(inside, 'GST Workshop 2026 | GST, ITC')
+  assert.equal((await c('GET', `/api/files/${name}`)).json.title, 'GST Workshop 2026')
+  assert.equal((await c('GET', '/api/files/..%2Fsite.db')).status, 404)
+  assert.equal((await send('pdf', pdf, 'x.pdf', { summary: 'x'.repeat(301) })).status, 400)
+
+  // The summary shows under the title, and in the page's structured data
+  assert.equal((await c('POST', '/api/s/background', { title: 'GST workshop notes', date: '2026-12-20', link: up.json.link })).status, 201)
+  assert.ok((await c('GET', '/api/overview')).json.changed.some((x) => x.key === 'files'))
+  assert.equal((await c('POST', '/api/publish')).status, 200)
+  let page = livePage('background-materials.html')
+  assert.ok(page.includes('<span class="doc-sum">Notes on GST returns and input tax credit, from the Branch workshop - December.</span>'))
+  assert.ok(page.includes('"@type": "DigitalDocument", "name": "GST workshop notes"'))
+  assert.ok(page.includes('data-text="gst workshop notes'), 'keywords and summary are searchable')
+  assert.equal((await c('GET', '/api/overview')).json.changed.length, 0)
+
+  // Changed later: the page follows at the next publish
+  assert.equal((await c('PUT', `/api/files/${name}`, { title: 'GST Workshop 2026', summary: 'Updated summary.', keywords: '', alt: '' })).status, 200)
+  assert.deepEqual((await c('GET', '/api/overview')).json.changed.map((x) => x.label), ['Search details of files'])
+  await c('POST', '/api/publish')
+  page = livePage('background-materials.html')
+  assert.ok(page.includes('Updated summary.') && !page.includes('input tax credit, from the Branch'))
+
+  // A picture's words for what it shows are used where the page has none of its own
+  const png = await sharp({ create: { width: 500, height: 500, channels: 3, background: '#E8710A' } }).png().toBuffer()
+  const pic = await send('picture', png, 'IMG_2201.png', { alt: 'CA. Asha Rao at the investiture', keywords: 'investiture', slug: 'Asha Rao' })
+  assert.equal(pic.status, 201, pic.text)
+  assert.match(pic.json.image.src, /^media\/asha-rao-[a-f0-9]{8}\.webp$/)
+  assert.ok(fs.readFileSync(path.join(dir, pic.json.image.src)).includes('CA. Asha Rao at the investiture'), 'written into the picture as XMP')
+  assert.equal((await c('POST', '/api/s/committee', { name: 'Asha Rao', role: 'Member', group: 'committee', photo: pic.json.image })).status, 201)
+  await c('POST', '/api/publish')
+  assert.ok(livePage('committee.html').includes('alt="CA. Asha Rao at the investiture"'))
+})
+
+test('PowerPoint files are checked, and macros are refused', async () => {
+  const c = await login('editor@example.com')
+  const send = (buf, name, details = {}) => {
+    const f = new FormData()
+    for (const [k, v] of Object.entries(details)) f.append(k, v)
+    f.append('file', new Blob([buf]), name)
+    return c('POST', '/api/upload/pptx', f)
+  }
+  const ok = await send(pptx(), 'Budget talk.pptx', { title: 'Budget 2027 talk', keywords: 'budget' })
+  assert.equal(ok.status, 201, ok.text)
+  assert.match(ok.json.link, /^media\/budget-2027-talk-[a-f0-9]{8}\.pptx$/)
+  const core = execFileSync('python3', ['-c', 'import sys, zipfile; print(zipfile.ZipFile(sys.argv[1]).read("docProps/core.xml").decode())', path.join(dir, ok.json.link)]).toString()
+  assert.ok(core.includes('<dc:title>Budget 2027 talk</dc:title>') && core.includes('<cp:keywords>budget</cp:keywords>'), core)
+  for (const [extra, why] of [[{ 'ppt/vbaProject.bin': 'x' }, /macros/], [{ 'ppt/embeddings/oleObject1.bin': 'x' }, /embedded/], [{ 'ppt/slides/_rels/slide1.xml.rels': '<Relationships><Relationship Id="r1" Type="x/hyperlink" Target="file:///C:/Windows/calc.exe" TargetMode="External"/></Relationships>' }, /link/]]) {
+    const r = await send(pptx(extra), 'bad.pptx')
+    assert.equal(r.status, 400, JSON.stringify(extra))
+    assert.match(r.json.error, why)
+  }
+  // A chart linked to the author's own Excel file is fine
+  assert.equal((await send(pptx({ 'ppt/charts/_rels/chart1.xml.rels': '<Relationships><Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject" Target="file:///C:\\Budget\\Slides.xlsx" TargetMode="External"/></Relationships>' }), 'chart.pptx')).status, 201)
+  assert.equal((await send('PK\u0003\u0004 not a zip', 'x.pptx')).status, 400)
+  assert.equal((await send(pdfLike(), 'x.pptx')).status, 400)
+})
+const pdfLike = () => '%PDF-1.4\n%%EOF\n'
+
 test('an item comes off the website after its last day, drafts stay drafts', async () => {
   const c = await login('editor@example.com')
   const day = (n) => new Date(Date.now() + 5.5 * 3_600_000 + n * 86_400_000).toISOString().slice(0, 10)

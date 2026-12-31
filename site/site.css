@@ -822,6 +822,9 @@ dialog.lb::backdrop { background: rgba(10,12,34,.88); backdrop-filter: blur(6px)
 .doc .doc-x, .doc:nth-child(n) .doc-x { font-size: 11px; font-weight: 800; letter-spacing: .04em; background: var(--blue); }
 .doc .doc-x.pp, .doc:nth-child(n) .doc-x.pp { background: var(--orange-ink); }
 .doc b { overflow-wrap: anywhere; }
+/* Summary of a file, written in the admin's search details */
+.doc-sum, .book-sum { display: block; color: var(--muted); font-weight: 400; font-size: 14px; line-height: 1.45; margin-top: 4px; }
+.course-list span.doc-sum { flex: none; }
 .yr-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
 .yr-jump a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
 .yr-jump a:hover, .yr-jump a:focus-visible { border-color: var(--blue); color: var(--blue); }

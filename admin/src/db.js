@@ -19,6 +19,11 @@ export function openDb(file) {
     CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, who TEXT NOT NULL, ip TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, original TEXT NOT NULL, kind TEXT NOT NULL, bytes INTEGER NOT NULL, at TEXT NOT NULL, who TEXT NOT NULL);
   `)
+  // Search details of uploaded files (added 31 Dec 2026). Older databases get the columns here.
+  const have = new Set(db.prepare('PRAGMA table_info(files)').all().map((c) => c.name))
+  for (const c of ['title', 'summary', 'keywords', 'alt']) if (!have.has(c)) db.exec(`ALTER TABLE files ADD COLUMN ${c} TEXT NOT NULL DEFAULT ''`)
+  if (!have.has('before')) db.exec('ALTER TABLE files ADD COLUMN before INTEGER NOT NULL DEFAULT 0')
+  for (const c of ['details_at', 'details_by']) if (!have.has(c)) db.exec(`ALTER TABLE files ADD COLUMN ${c} TEXT NOT NULL DEFAULT ''`)
   process.umask(umask)
   const cache = new Map()
   const q = (sql) => {

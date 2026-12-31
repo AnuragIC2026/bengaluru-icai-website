@@ -83,7 +83,9 @@ export const SECTIONS = [
 export const byKey = Object.fromEntries(SECTIONS.map((s) => [s.key, s]))
 
 const LINK = /^(https?:\/\/[^\s"'<>\\]+|mailto:[^\s"'<>\\]+@[^\s"'<>\\]+|tel:\+?[\d-]+|#[\w-]*|[a-z0-9-]+\.html(#[\w-]*)?|(media|img)\/[\w./-]+)$/i
-const IMAGE = /^(media\/[a-f0-9]{24}\.webp|img\/[\w./-]+\.(?:jpe?g|png|webp))$/
+// An uploaded file: a random name, or a readable name with a random end (see uploads.js)
+export const MEDIA_NAME = /^(?:[a-f0-9]{24}|[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8})\.(?:webp|pdf|pptx)$/
+const IMAGE = /^(media\/(?:[a-f0-9]{24}|[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8})\.webp|img\/[\w./-]+\.(?:jpe?g|png|webp))$/
 const EN = '\u2013'
 const EM = '\u2014'
 
@@ -170,5 +172,19 @@ export function check(section, data) {
   const errs = {}
   const value = Object.fromEntries(section.fields.map((f) => [f.name, field(f, data?.[f.name], errs, f.name)]))
   if (section.kind === 'list') value.hidden = data?.hidden === true
+  return { value, errs }
+}
+
+// Search details of one uploaded file. All optional. Keywords are kept as "a, b, c".
+export const DETAILS = { title: 200, summary: 300, keywords: 200, alt: 250 }
+export function checkDetails(data) {
+  const errs = {}
+  const value = {}
+  for (const [k, max] of Object.entries(DETAILS)) {
+    let t = cleanText(data?.[k])
+    if (k === 'keywords') t = [...new Set(t.split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean))].slice(0, 20).join(', ')
+    if (t.length > max) errs[k] = `Too long: ${t.length} characters, the limit is ${max}.`
+    value[k] = t
+  }
   return { value, errs }
 }

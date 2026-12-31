@@ -6,10 +6,10 @@ import path from 'node:path'
 import express from 'express'
 import multer from 'multer'
 import qrcode from 'qrcode-generator'
-import { GROUPS, SECTIONS, byKey, check } from './schema.js'
+import { DETAILS, GROUPS, MEDIA_NAME, SECTIONS, byKey, check, checkDetails } from './schema.js'
 import { exportContent, listItems, loadContent, newId } from './db.js'
 import { checkPassword, createLimiter, hashPassword, newSecret, otpauthUrl, passwordProblem, seal, sha, tempPassword, unseal, verifyCode } from './auth.js'
-import { savePdf, savePicture } from './uploads.js'
+import { savePdf, savePicture, savePptx } from './uploads.js'
 import { createPublisher } from './publish.js'
 import { KEEP_MONTHS, openQueries } from './queries.js'
 
@@ -202,14 +202,28 @@ export function createApp(cfg, db, log = console) {
     return [s.key, s.kind === 'list' ? d.map((x) => check(s, x).value) : check(s, d).value]
   }))
   const drafts = () => shape(exportContent(db))
+  // Search details of uploaded files, for the pages: { 'media/name.pdf': { title, summary, keywords, alt } }
+  const fileDetails = () => Object.fromEntries(db.q("SELECT name, title, summary, keywords, alt FROM files WHERE title || summary || keywords || alt != '' ORDER BY name").all()
+    .map((r) => [`media/${r.name}`, Object.fromEntries(Object.keys(DETAILS).map((k) => [k, r[k]]).filter(([, v]) => v))]))
+  const forBuild = () => ({ ...drafts(), files: fileDetails() })
   const live = () => db.q('SELECT * FROM releases ORDER BY id DESC LIMIT 1').get()
+  const liveContent = () => {
+    const c = JSON.parse(live().content)
+    return { ...shape(c), files: c.files ?? {} }
+  }
   const changed = () => {
     const a = drafts()
-    const b = shape(JSON.parse(live().content))
-    return SECTIONS.filter((s) => JSON.stringify(a[s.key]) !== JSON.stringify(b[s.key])).map((s) => {
+    const old = JSON.parse(live().content)
+    const b = shape(old)
+    const list = SECTIONS.filter((s) => JSON.stringify(a[s.key]) !== JSON.stringify(b[s.key])).map((s) => {
       const last = db.q('SELECT updated_at, updated_by FROM items WHERE section = ? ORDER BY updated_at DESC LIMIT 1').get(s.key)
       return { key: s.key, label: s.label, at: last?.updated_at || '', by: last?.updated_by || '' }
     })
+    if (JSON.stringify(fileDetails()) !== JSON.stringify(old.files ?? {})) {
+      const last = db.q("SELECT details_at, details_by FROM files WHERE details_at != '' ORDER BY details_at DESC LIMIT 1").get()
+      list.push({ key: 'files', label: 'Search details of files', at: last?.details_at || '', by: last?.details_by || '' })
+    }
+    return list
   }
   const releaseList = (n) => db.q('SELECT id, at, who, note FROM releases ORDER BY id DESC LIMIT ?').all(n)
 
@@ -275,20 +289,47 @@ export function createApp(cfg, db, log = console) {
   })
 
   // ---------- uploads ----------
-  const upload = (mb) => multer({ dest: path.join(cfg.dataDir, 'tmp'), limits: { fileSize: mb * 2 ** 20, files: 1, fields: 0, parts: 2 } }).single('file')
+  // The file, plus its optional search details: title, summary, keywords, alt and a readable file name (slug)
+  const upload = (mb) => multer({ dest: path.join(cfg.dataDir, 'tmp'), limits: { fileSize: mb * 2 ** 20, files: 1, fields: 5, fieldSize: 2000, parts: 6 } }).single('file')
   const receive = (kind, mb, save) => [upload(mb), wrap(async (req, res) => {
     if (!req.file) throw fail(400, 'Choose a file.')
     try {
-      const r = await save(req)
-      db.q('INSERT INTO files (name, original, kind, bytes, at, who) VALUES (?, ?, ?, ?, ?, ?)').run(r.name, String(req.file.originalname).slice(0, 200), kind, r.bytes, now(), req.user.email)
+      const { value, errs } = checkDetails(req.body)
+      if (Object.keys(errs).length) throw fail(400, 'Some boxes need fixing.', { fields: errs })
+      const details = { ...value, slug: String(req.body?.slug || value.title || '').slice(0, 200) } // no file name given: made from the title
+      const r = await save(req, details)
+      const has = Object.values(value).some(Boolean)
+      db.q('INSERT INTO files (name, original, kind, bytes, before, at, who, title, summary, keywords, alt, details_at, details_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(r.name, String(req.file.originalname).slice(0, 200), kind, r.bytes, r.before || r.bytes, now(), req.user.email, value.title, value.summary, value.keywords, value.alt, has ? now() : '', has ? req.user.email : '')
       audit(req, `Uploaded a ${kind}`, req.file.originalname)
-      res.status(201).json(r)
+      res.status(201).json({ ...r, details: value })
     } finally {
       fs.rm(req.file.path, { force: true }, () => {})
     }
   })]
-  api.post('/upload/picture', ...receive('picture', cfg.maxPictureMb, (req) => savePicture(req.file.path, media, Math.min(1600, Math.max(320, Number(req.query.size) || 1400)))))
-  api.post('/upload/pdf', ...receive('PDF', cfg.maxPdfMb, (req) => savePdf(req.file.path, media, cfg.clamscan, cfg.pdfOptimizer)))
+  const docOpts = (details) => ({ clamscan: cfg.clamscan, optimizer: cfg.optimizer, tool: cfg.fileTool, details })
+  api.post('/upload/picture', ...receive('picture', cfg.maxPictureMb, (req, d) => savePicture(req.file.path, media, Math.min(1600, Math.max(320, Number(req.query.size) || 1400)), d)))
+  api.post('/upload/pdf', ...receive('PDF', cfg.maxPdfMb, (req, d) => savePdf(req.file.path, media, docOpts(d))))
+  api.post('/upload/pptx', ...receive('PowerPoint', cfg.maxPdfMb, (req, d) => savePptx(req.file.path, media, docOpts(d))))
+
+  // Search details can be changed later. The pages follow at the next publish; what was written into the
+  // file at upload stays, because browsers keep uploaded files for 30 days.
+  const fileRow = (req) => {
+    const name = String(req.params.name)
+    const r = MEDIA_NAME.test(name) && db.q('SELECT * FROM files WHERE name = ?').get(name)
+    if (!r) throw fail(404, 'That file is not in the list of uploads.')
+    return r
+  }
+  const fileOut = (r) => ({ name: r.name, kind: r.kind, original: r.original, bytes: r.bytes, before: r.before, at: r.at, title: r.title, summary: r.summary, keywords: r.keywords, alt: r.alt })
+  api.get('/files/:name', (req, res) => res.json(fileOut(fileRow(req))))
+  api.put('/files/:name', (req, res) => {
+    const r = fileRow(req)
+    const { value, errs } = checkDetails(req.body)
+    if (Object.keys(errs).length) throw fail(400, 'Some boxes need fixing.', { fields: errs })
+    db.q('UPDATE files SET title = ?, summary = ?, keywords = ?, alt = ?, details_at = ?, details_by = ? WHERE name = ?').run(value.title, value.summary, value.keywords, value.alt, now(), req.user.email, r.name)
+    audit(req, 'Changed search details', r.original)
+    res.json(fileOut(db.q('SELECT * FROM files WHERE name = ?').get(r.name)))
+  })
 
   // ---------- publish ----------
   let lastBuildDay = indiaDay()
@@ -301,11 +342,11 @@ export function createApp(cfg, db, log = console) {
     builds.hit(req.user.email)
     next()
   }
-  api.post('/preview', limitBuilds, wrap(async (_req, res) => res.json({ url: `/preview/${await pub.preview(drafts())}/` })))
+  api.post('/preview', limitBuilds, wrap(async (_req, res) => res.json({ url: `/preview/${await pub.preview(forBuild())}/` })))
   api.post('/publish', limitBuilds, wrap(async (req, res) => {
     const what = changed().map((c) => c.label)
     if (!what.length) throw fail(400, 'There is nothing new to publish.')
-    const content = drafts()
+    const content = forBuild()
     await goLive(content)
     db.q('INSERT INTO releases (at, who, note, content) VALUES (?, ?, ?, ?)').run(now(), req.user.email, what.join(', ').slice(0, 300), JSON.stringify(content))
     db.q('DELETE FROM releases WHERE id NOT IN (SELECT id FROM releases ORDER BY id DESC LIMIT 60)').run()
@@ -409,7 +450,7 @@ export function createApp(cfg, db, log = console) {
     const changed = await pub.refreshEvents()
     if (!changed && indiaDay() === lastBuildDay) return false
     lastBuildDay = '' // a failed build is tried again next time
-    await goLive(shape(JSON.parse(live().content)))
+    await goLive(liveContent())
     return true
   }
 
@@ -426,7 +467,7 @@ export function createApp(cfg, db, log = console) {
     }
     await pub.refreshEvents()
     try {
-      await goLive(shape(JSON.parse(live().content)))
+      await goLive(liveContent())
     } catch (e) {
       log.error('The live site could not be rebuilt, the last version stays up.', e.cause || e)
       if (!(await pub.isLive())) throw e

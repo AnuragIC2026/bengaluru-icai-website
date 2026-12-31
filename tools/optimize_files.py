@@ -182,11 +182,27 @@ def optimize_pptx(src, dst):
     return res
 
 
+def kind_of(path):
+    """What the file really is, from its first bytes. The admin's uploads wait under names with no extension."""
+    with open(path, 'rb') as f:
+        head = f.read(8)
+    if head.startswith(b'%PDF-'):
+        return 'pdf'
+    if head.startswith(b'PK\x03\x04'):
+        try:
+            with zipfile.ZipFile(path) as z:
+                if 'ppt/presentation.xml' in z.namelist():
+                    return 'pptx'
+        except zipfile.BadZipFile:
+            pass
+    return ''
+
+
 def optimize(src, dst):
-    ext = src.lower().rsplit('.', 1)[-1]
-    if ext == 'pdf':
+    kind = kind_of(src)
+    if kind == 'pdf':
         return optimize_pdf(src, dst)
-    if ext == 'pptx':
+    if kind == 'pptx':
         return optimize_pptx(src, dst)
     shutil.copyfile(src, dst)
     return {'file': os.path.basename(src), 'before': os.path.getsize(src), 'after': os.path.getsize(dst), 'method': 'original'}

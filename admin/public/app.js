@@ -259,14 +259,15 @@ async function listScreen(s) {
   async function bulk() {
     const files = h('input', { id: 'b-files', type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true, required: true })
     const cap = h('input', { id: 'b-cap', maxlength: 300, required: true })
-    const ok = await ask('Add photos', 'Pick one or more photos from the same event. They share this caption.', 'Upload', { result: () => ({ files: [...files.files], caption: cap.value }), body: [h('div', { class: 'f' }, h('label', { for: 'b-files' }, 'Photos'), files), h('div', { class: 'f' }, h('label', { for: 'b-cap' }, 'Caption'), cap)] })
+    const kw = h('input', { id: 'b-kw', maxlength: 200, placeholder: 'For example: investiture, Bengaluru' })
+    const ok = await ask('Add photos', 'Pick one or more photos from the same event. They share this caption, and their file names are made from it.', 'Upload', { result: () => ({ files: [...files.files], caption: cap.value, keywords: kw.value }), body: [h('div', { class: 'f' }, h('label', { for: 'b-files' }, 'Photos'), files), h('div', { class: 'f' }, h('label', { for: 'b-cap' }, 'Caption'), cap), h('div', { class: 'f' }, h('label', { for: 'b-kw' }, 'Keywords', h('span', { class: 'opt' }, ' (optional)')), kw, h('p', { class: 'help' }, 'With commas between them. Written into the picture files.'))] })
     if (!ok) return
     let done = 0
     try {
       // Last one first, because each new photo goes to the top.
       for (const f of ok.files.reverse()) {
         toast(`Uploading photo ${done + 1} of ${ok.files.length}`)
-        const up = await send('picture', f, 1400)
+        const up = await send('picture', f, 1400, { slug: ok.caption, alt: ok.caption, keywords: ok.keywords })
         await api('POST', `/s/${s.key}`, { image: up.image, caption: ok.caption })
         done++
       }
@@ -284,12 +285,72 @@ async function listScreen(s) {
 }
 
 // ---------- forms ----------
-async function send(kind, file, size) {
-  const max = kind === 'pdf' ? schema.maxPdfMb : schema.maxPictureMb
+async function send(kind, file, size, details = {}) {
+  const max = kind === 'picture' ? schema.maxPictureMb : schema.maxPdfMb
   if (file.size > max * 1048576) throw new Error(`That file is too big. The limit is ${max} MB.`)
   const f = new FormData()
+  for (const [k, v] of Object.entries(details)) if (v) f.append(k, v)
   f.append('file', file)
   return api('POST', `/upload/${kind}${size ? `?size=${size}` : ''}`, f)
+}
+const mb = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`)
+const savedText = (what, r) => (r.before && r.bytes < r.before * 0.95 ? `${what} uploaded and made smaller: ${mb(r.before)} to ${mb(r.bytes)}. Save to keep it.` : `${what} uploaded. Save to keep it.`)
+const DOC_TYPES = '.pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation'
+const docKind = (file) => (/\.pptx$/i.test(file.name) ? 'pptx' : /\.pdf$/i.test(file.name) || file.type === 'application/pdf' ? 'pdf' : '')
+const mediaName = (link) => (String(link || '').match(/^media\/([a-z0-9-]+\.(?:pdf|pptx|webp))$/) || [])[1] || ''
+// "GST_workshop-final (2).pdf" becomes "GST workshop final", a starting point for the title
+const fromFileName = (n) => n.replace(/\.[a-z0-9]+$/i, '').replace(/[_+]+/g, ' ').replace(/\s*\(\d+\)$/, '').replace(/\s+/g, ' ').trim()
+
+// The optional search details of one file. kind: 'doc', 'picture' or 'photos' (many pictures at once).
+// With a name it edits a file already uploaded, where the file name can no longer change.
+function detailsBox(kind, preset = {}, existing = false) {
+  const n = ++uid
+  const box = (key, label, input, help) => { input.id = `d-${key}-${n}`; return h('div', { class: 'f' }, h('label', { for: input.id }, label, h('span', { class: 'opt' }, ' (optional)')), input, help && h('p', { class: 'help' }, help)) }
+  const ins = {}
+  const parts = []
+  if (kind === 'doc') {
+    ins.title = h('input', { value: preset.title || '', maxlength: 200 })
+    parts.push(box('title', 'Title', ins.title, 'Shown in the browser tab and in Google results for the file. Written into the file.'))
+    ins.summary = h('textarea', { class: 'area', value: preset.summary || '', maxlength: 300, rows: 3 })
+    parts.push(box('summary', 'Short summary', ins.summary, 'One or two plain sentences on what the reader will find. Shown under the title on the website, and read by Google and AI answer tools.'))
+  }
+  if (kind === 'picture') {
+    ins.alt = h('input', { value: preset.alt || '', maxlength: 250 })
+    parts.push(box('alt', 'What the picture shows', ins.alt, 'For Google Images and for visitors who cannot see the picture. Used where the page has no words of its own for it.'))
+  }
+  ins.keywords = h('input', { value: preset.keywords || '', maxlength: 200, placeholder: 'For example: GST, input tax credit, GSTR-9' })
+  parts.push(box('keywords', 'Keywords', ins.keywords, kind === 'doc' ? 'With commas between them. Written into the file and used by the search box on the page. Google gives them little weight, so the title and summary matter more.' : 'With commas between them. Written into the picture file.'))
+  if (!existing) {
+    ins.slug = h('input', { value: preset.slug || '', maxlength: 100, placeholder: kind === 'doc' ? 'Made from the title if left empty' : 'For example: investiture ceremony 2026' })
+    const shown = h('p', { class: 'help' })
+    const ext = kind === 'doc' ? (preset.ext || 'pdf') : 'webp'
+    const show = () => {
+      const base = (ins.slug.value || ins.title?.value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '')
+      shown.textContent = base ? `The address will end in ${base}-xxxx.${ext}${kind === 'photos' ? ', one per photo' : ''}` : 'Left empty, the file gets a random name.'
+    }
+    ins.slug.addEventListener('input', show)
+    ins.title?.addEventListener('input', show)
+    show()
+    parts.push(h('div', { class: 'f' }, h('label', { for: (ins.slug.id = `d-slug-${n}`) }, kind === 'photos' ? 'File names start with' : 'File name', h('span', { class: 'opt' }, ' (optional)')), ins.slug, shown))
+  } else {
+    parts.push(h('p', { class: 'help gap' }, 'Changes show on the website after the next Publish. What was written into the file and its name stay as they were uploaded: to change those, upload the file again.'))
+  }
+  return { body: parts, get: () => Object.fromEntries(Object.entries(ins).map(([k, i]) => [k, i.value.trim()])) }
+}
+// Asks for the details before an upload. Gives back the details, or null when the upload is cancelled.
+async function askDetails(kind, file, preset = {}) {
+  const what = kind === 'doc' ? (docKind(file) === 'pptx' ? 'PowerPoint' : 'PDF') : 'picture'
+  const box = detailsBox(kind, { ...preset, ext: docKind(file) || 'pdf' })
+  const r = await ask(`Upload ${file.name}`, `Search details help Google and AI answer tools find this ${what}. All boxes are optional: leave them empty to upload it as it is.`, 'Upload', { body: box.body, result: box.get })
+  return r || null
+}
+async function editDetails(name, kind) {
+  const cur = await api('GET', `/files/${encodeURIComponent(name)}`)
+  const box = detailsBox(kind, cur, true)
+  const r = await ask('Search details', `${cur.original}, ${mb(cur.bytes)}${cur.before > cur.bytes ? ` (was ${mb(cur.before)})` : ''}`, 'Save details', { body: box.body, result: box.get })
+  if (!r) return
+  await api('PUT', `/files/${encodeURIComponent(name)}`, r)
+  toast('Search details saved. They show on the website after the next Publish.')
 }
 const pick = (accept) => new Promise((done) => {
   const i = h('input', { type: 'file', accept, onchange: () => done(i.files[0]), oncancel: () => done(null) })
@@ -311,17 +372,26 @@ function editor(f, v, id, bare) {
     case 'page': return pageEditor(f, v, common)
     case 'link': {
       const i = h('input', { ...common, value: v ?? '', placeholder: 'https://' })
+      const det = h('button', { class: 'btn', type: 'button', title: 'Title, summary and keywords of this file', onclick: busy(() => editDetails(mediaName(i.value), 'doc')) }, bare ? 'Details' : 'Search details')
+      const showDet = () => { det.hidden = !/\.(pdf|pptx)$/.test(mediaName(i.value)) }
+      i.addEventListener('input', showDet)
       const up = (f.pdf || bare) && h('button', { class: 'btn', type: 'button', onclick: busy(async () => {
-        const file = await pick('application/pdf')
+        const file = await pick(DOC_TYPES)
         if (!file) return
-        toast('Uploading the PDF and making it smaller. Big files take a minute.')
-        const r = await send('pdf', file)
+        const kind = docKind(file)
+        if (!kind) throw new Error('Choose a PDF or a PowerPoint (.pptx) file. Old .ppt files: save them as .pptx or PDF first.')
+        const details = await askDetails('doc', file, { title: fromFileName(file.name) })
+        if (!details) return
+        const what = kind === 'pptx' ? 'PowerPoint' : 'PDF'
+        toast(`Uploading the ${what} and making it smaller. Big files take a minute.`)
+        const r = await send(kind, file, 0, details)
         i.value = r.link
         touch()
-        const mb = (b) => (b / 1048576).toFixed(1)
-        toast(r.before && r.bytes < r.before * 0.95 ? `PDF uploaded and made smaller: ${mb(r.before)} MB to ${mb(r.bytes)} MB. Save to keep it.` : 'PDF uploaded. Save to keep it.')
-      }) }, bare ? 'PDF' : 'Upload a PDF')
-      return { el: h('div', { class: 'linkbox' }, i, up), get: () => i.value }
+        showDet()
+        toast(savedText(what, r))
+      }) }, bare ? 'File' : 'Upload a PDF or PowerPoint')
+      showDet()
+      return { el: h('div', { class: 'linkbox' }, i, up, det), get: () => i.value }
     }
     case 'image': {
       let cur = v?.src ? v : null
@@ -329,12 +399,15 @@ function editor(f, v, id, bare) {
       const draw = () => el.replaceChildren(...[cur && h('img', { src: cur.src, alt: 'Current picture' }), h('div', { class: 'acts' }, h('button', { class: 'btn', type: 'button', id, onclick: busy(async () => {
         const file = await pick('image/jpeg,image/png,image/webp')
         if (!file) return
+        const details = await askDetails('picture', file)
+        if (!details) return
         toast('Uploading the picture')
-        cur = (await send('picture', file, f.size)).image
+        const r = await send('picture', file, f.size, details)
+        cur = r.image
         touch()
         draw()
-        toast('Picture uploaded. Save to keep it.')
-      }) }, cur ? 'Change picture' : 'Upload a picture'), cur && !f.required && h('button', { class: 'btn danger', type: 'button', onclick: () => { cur = null; touch(); draw() } }, 'Remove'))].filter(Boolean))
+        toast(savedText('Picture', r))
+      }) }, cur ? 'Change picture' : 'Upload a picture'), cur && mediaName(cur.src) && h('button', { class: 'btn', type: 'button', onclick: busy(() => editDetails(mediaName(cur.src), 'picture')) }, 'Search details'), cur && !f.required && h('button', { class: 'btn danger', type: 'button', onclick: () => { cur = null; touch(); draw() } }, 'Remove'))].filter(Boolean))
       draw()
       return { el, get: () => cur }
     }
@@ -385,11 +458,14 @@ function photosEditor(f, v, id) {
     const input = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true })
     const files = await new Promise((ok) => { input.onchange = () => ok([...input.files]); input.click() })
     if (!files.length) return
+    const box = detailsBox('photos')
+    const details = await ask(`Upload ${files.length} ${files.length === 1 ? 'photo' : 'photos'}`, 'Optional. The words under each photo, for what it shows, go in the boxes under the photos after the upload.', 'Upload', { body: box.body, result: box.get })
+    if (!details) return
     let done = 0
     try {
       for (const file of files) {
         toast(`Uploading photo ${done + 1} of ${files.length}`)
-        add({ image: (await send('picture', file, 1400)).image })
+        add({ image: (await send('picture', file, 1400, details)).image })
         done++
         redraw()
       }
