@@ -83,17 +83,17 @@ Commit the built `site/` folder after a change. On the VPS the admin runs this b
 
 ClamAV (virus signatures) could not run here because its update site was not reachable. Run it on the server after copying: it checks for known viruses, which the checks above do not.
 
-The background materials list came from the old site's Background Materials page (713 entries). Left out: 148 ZIP files, and Word, Excel, old .ppt and other files, since the server only serves PDF and PowerPoint (.pptx) from the old folders. If the Branch wants any of those back, unpack or convert them to PDF and upload them through the admin. One old link pointed at the wrong folder (Article on FEMA, September 2011); it now points at the file's real place. On the Windows computer with the backup, this copies just those files, keeping their folders, into `C:\old-files`, then puts the cleaned files from `deploy\old-files-fixed` over them:
+The background materials list came from the old site's Background Materials page (713 entries). Left out: 148 ZIP files, and Word, Excel, old .ppt and other files, since the server only serves PDF and PowerPoint (.pptx) from the old folders. If the Branch wants any of those back, unpack or convert them to PDF and upload them through the admin. One old link pointed at the wrong folder (Article on FEMA, September 2011); it now points at the file's real place.
 
-```powershell
-$src = 'D:\ICAI\2accab07-11e2-4cbb-9726-0dca01731861\bangaloreicai.org\httpdocs'
-Get-Content .\deploy\old-files.txt | Where-Object { $_ -and -not $_.StartsWith('#') } | ForEach-Object {
-  $to = Join-Path 'C:\old-files' $_; New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
-  Copy-Item (Join-Path $src $_) $to }
-Copy-Item -Recurse -Force .\deploy\old-files-fixed\* 'C:\old-files\'
-```
+**Made smaller on 31 Dec 2026.** All 618 files went through `tools/optimize_files.py` (the same checks the admin uses for new uploads): 1,638 MB down to 1,305 MB, about 20% less, and 563 of the 565 PDFs now open page by page while they download. A PDF was only made smaller where every page still looks the same, the words match and the page count is equal; otherwise only the lossless step was used, or the file was left as it was. PowerPoint pictures were re-saved at high quality and only kept where that saved space. The cleaned NBFC file is the one in the set.
 
-Upload the folder to `/var/lib/bengaluru-icai-website/old` on the VPS (owner `icaisite`), then scan it: `sudo clamscan -r -i /var/lib/bengaluru-icai-website/old`. The old hosting account had a backdoor, so don't skip the scan.
+The compressed set is on the office computer in `D:\ICAI New` as 54 zip files, `old-files-01.zip` to `old-files-54.zip` (about 1.27 GB). One newsletter, `assets/uploads/newsletters/ca9b3824-719d-40b1-a09d-435c393067dd.pdf` (30.7 MB), could not be made smaller without a visible change and was too big to send, so copy it as it is from the backup: `D:\ICAI\2accab07-11e2-4cbb-9726-0dca01731861\bangaloreicai.org\httpdocs\assets\uploads\newsletters\`.
+
+To put them on the VPS:
+1. Upload the 54 zips and that one PDF into one folder on the VPS, for example `/root/old-upload`.
+2. From the repo folder run `sudo sh tools/unpack_old_files.sh /root/old-upload`. It unpacks everything into `/var/lib/bengaluru-icai-website/old`, checks all 618 files against `deploy/old-files-compressed.sha256`, and sets the owner to `icaisite`. If any file is missing or damaged it stops and names it.
+3. Scan it: `sudo clamscan -r -i /var/lib/bengaluru-icai-website/old`. The old hosting account had a backdoor, so don't skip the scan.
+4. Delete `/root/old-upload`.
 
 ## Uploads are made smaller
 
@@ -158,7 +158,7 @@ sudo nano /etc/bengaluru-icai-forms.env        # set FORMS_KEY and the SMTP acco
 
 # 3. Packages, then start. This also builds the public site for the first time
 #    (qpdf, ghostscript, poppler-utils and Pillow make uploaded PDFs smaller; see "Uploads are made smaller")
-sudo apt install -y qpdf ghostscript poppler-utils python3-pil
+sudo apt install -y qpdf ghostscript poppler-utils python3-pil unzip
 sudo cp ../deploy/systemd/icai-website-admin.service ../deploy/systemd/icai-website-forms.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable icai-website-admin icai-website-forms
 sudo bash ../deploy/update-website.sh
